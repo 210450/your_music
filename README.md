@@ -76,6 +76,7 @@ AI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
 AI_MODEL=deepseek-v4-pro
 AI_ENABLE_THINKING=false
 NCM_API_BASE_URL=http://127.0.0.1:3000
+VITE_API_BASE_URL=
 ```
 
 说明：
@@ -84,6 +85,27 @@ NCM_API_BASE_URL=http://127.0.0.1:3000
 - `AI_BASE_URL` / `AI_MODEL`：兼容 OpenAI 接口格式的 AI 服务地址和模型名。
 - `AI_ENABLE_THINKING`：是否开启模型思考参数。
 - `NCM_API_BASE_URL`：部分服务请求的网易云 API 基础地址。
+- `VITE_API_BASE_URL`：前端线上环境访问的后端 API 地址，例如 `https://your-api.example.com`。
+
+## GitHub Pages 部署
+
+这个仓库已经支持把前端自动发布到 GitHub Pages。
+
+注意：
+
+- GitHub Pages 只能托管静态前端，不能运行 `src/server` 里的 Express 服务。
+- 所以页面可以上线到 GitHub，但登录、收藏、AI、播放地址、评论等依赖 `/api/...` 的功能，仍然需要单独部署后端。
+- 推荐把后端部署到 Vercel、Render、Railway 或你自己的服务器，然后把后端地址配置到仓库变量 `VITE_API_BASE_URL`。
+
+部署步骤：
+
+1. 把仓库推送到 GitHub。
+2. 打开仓库 `Settings -> Pages`，把 `Source` 设为 `GitHub Actions`。
+3. 打开仓库 `Settings -> Secrets and variables -> Actions -> Variables`，新增变量 `VITE_API_BASE_URL`，值填你的后端地址。
+4. 向 `main` 分支推送代码，GitHub Actions 会自动构建并发布 `dist`。
+5. 发布地址通常是 `https://<GitHub 用户名>.github.io/<仓库名>/`，当前仓库对应 `https://songruide.github.io/your_music/`。
+
+如果你只想验证静态页面是否能发布，可以先不配 `VITE_API_BASE_URL`。这样页面会打开，但接口功能会请求失败。
 
 ## 登录说明
 
@@ -99,6 +121,7 @@ NCM_API_BASE_URL=http://127.0.0.1:3000
 ```bash
 npm run dev        # 启动 Vite 开发服务，并挂载本地 API
 npm run build      # TypeScript 检查并构建生产产物
+npm run build:github-pages # 构建 GitHub Pages 发布产物
 npm run preview    # 预览 dist 产物
 npm run test       # 构建后运行项目健康检查
 npm run dev:server # 单独启动 Express API 服务
