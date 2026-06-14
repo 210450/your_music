@@ -1,3 +1,5 @@
+import { COOKIE_SAME_SITE, COOKIE_SECURE } from '../config.js'
+
 const AUTH_COOKIE_NAME = 'your_music_ncm_session'
 const AUTH_COOKIE_CHUNKS_NAME = `${AUTH_COOKIE_NAME}.chunks`
 const AUTH_COOKIE_CHUNK_SIZE = 3000
@@ -5,7 +7,8 @@ const AUTH_COOKIE_MAX_CHUNKS = 12
 
 const AUTH_COOKIE_OPTIONS = {
   httpOnly: true,
-  sameSite: 'lax',
+  sameSite: COOKIE_SAME_SITE,
+  secure: COOKIE_SECURE,
   path: '/',
   maxAge: 1000 * 60 * 60 * 24 * 30,
 }
@@ -69,6 +72,7 @@ export function clearAuthCookie(res) {
   const options = {
     httpOnly: AUTH_COOKIE_OPTIONS.httpOnly,
     sameSite: AUTH_COOKIE_OPTIONS.sameSite,
+    secure: AUTH_COOKIE_OPTIONS.secure,
     path: AUTH_COOKIE_OPTIONS.path,
   }
 

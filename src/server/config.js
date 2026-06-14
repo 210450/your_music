@@ -41,7 +41,21 @@ function injectEnvFile(filePath) {
 injectEnvFile(path.resolve(process.cwd(), '.env.local'))
 injectEnvFile(path.resolve(process.cwd(), '.env'))
 
-export const PORT = 3001
+function parseCsvList(rawValue) {
+  return String(rawValue ?? '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean)
+}
+
+export const PORT = Number(process.env.PORT ?? 3001)
+
+export const CORS_ALLOW_ORIGINS = parseCsvList(process.env.CORS_ALLOW_ORIGINS)
+export const APP_BASE_URL = String(process.env.APP_BASE_URL ?? '').trim()
+export const COOKIE_SECURE =
+  String(process.env.COOKIE_SECURE ?? '').trim().toLowerCase() === 'true' ||
+  APP_BASE_URL.startsWith('https://')
+export const COOKIE_SAME_SITE = COOKIE_SECURE ? 'none' : 'lax'
 
 export const NCM_BASE_URL = process.env.NCM_API_BASE_URL ?? 'http://127.0.0.1:3000'
 export const DASHSCOPE_API_KEY = process.env.DASHSCOPE_API_KEY ?? ''

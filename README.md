@@ -77,6 +77,9 @@ AI_MODEL=deepseek-v4-pro
 AI_ENABLE_THINKING=false
 NCM_API_BASE_URL=http://127.0.0.1:3000
 VITE_API_BASE_URL=
+APP_BASE_URL=
+CORS_ALLOW_ORIGINS=
+COOKIE_SECURE=
 ```
 
 说明：
@@ -86,6 +89,9 @@ VITE_API_BASE_URL=
 - `AI_ENABLE_THINKING`：是否开启模型思考参数。
 - `NCM_API_BASE_URL`：部分服务请求的网易云 API 基础地址。
 - `VITE_API_BASE_URL`：前端线上环境访问的后端 API 地址，例如 `https://your-api.example.com`。
+- `APP_BASE_URL`：当前后端对外访问地址，例如 `https://your-music-api.onrender.com`。
+- `CORS_ALLOW_ORIGINS`：允许访问后端的前端域名，多个域名用英文逗号分隔。
+- `COOKIE_SECURE`：部署到 HTTPS 域名时建议设为 `true`，用于跨站登录 Cookie。
 
 ## GitHub Pages 部署
 
@@ -106,6 +112,61 @@ VITE_API_BASE_URL=
 5. 发布地址通常是 `https://<GitHub 用户名>.github.io/<仓库名>/`，当前仓库对应 `https://songruide.github.io/your_music/`。
 
 如果你先不配 `VITE_API_BASE_URL`，GitHub Pages 会进入静态演示模式：首页会自动使用内置示例数据，搜索、登录、评论、播放等依赖 `/api` 的功能会提示你还需要单独部署后端服务。
+
+## 后端部署到 Render / Railway
+
+这个项目的后端是 `src/server` 下的 Express 服务，已经补好了云部署需要的 `PORT`、跨域和跨站 Cookie 配置。
+
+### Render
+
+仓库里已经提供了 [render.yaml](/D:/your-music/render.yaml)。
+
+创建方式：
+
+1. 在 Render 新建 `Blueprint` 或 `Web Service`，连接这个 GitHub 仓库。
+2. Build Command 填 `npm ci`。
+3. Start Command 填 `node src/server/index.js`。
+4. 在环境变量里配置：
+
+```env
+APP_BASE_URL=https://你的-render-服务地址.onrender.com
+CORS_ALLOW_ORIGINS=https://songruide.github.io
+COOKIE_SECURE=true
+NCM_API_BASE_URL=https://你的-网易云-api-地址
+DASHSCOPE_API_KEY=
+AI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
+AI_MODEL=deepseek-v4-pro
+AI_ENABLE_THINKING=false
+```
+
+### Railway
+
+仓库里已经提供了 [nixpacks.toml](/D:/your-music/nixpacks.toml)。
+
+创建方式：
+
+1. 在 Railway 里 `New Project -> Deploy from GitHub Repo`。
+2. 选这个仓库后，Railway 会按 `nixpacks.toml` 自动安装并启动。
+3. 同样配置上面的环境变量。
+
+### 前端接回 API
+
+后端部署成功后，把后端地址填到 GitHub 仓库变量：
+
+1. 打开 `GitHub -> your_music -> Settings -> Secrets and variables -> Actions -> Variables`。
+2. 新增或修改 `VITE_API_BASE_URL`，例如：
+
+```env
+VITE_API_BASE_URL=https://你的后端地址
+```
+
+3. 再次向 `main` 推送一次代码，GitHub Pages 会自动重新构建。
+
+说明：
+
+- `CORS_ALLOW_ORIGINS` 这里建议至少填 `https://songruide.github.io`。
+- 如果你的前端只从 `https://songruide.github.io/your_music/` 打开，浏览器传给后端的 Origin 仍然是 `https://songruide.github.io`。
+- 登录态依赖 Cookie，线上部署时后端最好是 HTTPS，并把 `COOKIE_SECURE=true`。
 
 ## 登录说明
 
