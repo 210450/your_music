@@ -11,6 +11,7 @@ import AuthDialog from '@/components/AuthDialog.vue'
 import { useAssistantStore } from '@/stores/assistant'
 import { useAuthStore } from '@/stores/auth'
 import { usePlayerStore } from '@/stores/player'
+import { IS_STATIC_PREVIEW } from '@/config/runtime'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -19,7 +20,12 @@ const playerStore = usePlayerStore()
 const { isPanelOpen } = storeToRefs(assistantStore)
 const { isDetailVisible } = storeToRefs(playerStore)
 
-void authStore.initialize()
+if (!IS_STATIC_PREVIEW) {
+  void authStore.initialize()
+}
+
+const staticPreviewMessage =
+  'GitHub Pages 当前为静态演示模式：首页使用示例数据，登录、搜索、播放和评论等功能需要单独部署 API 服务。'
 
 function goBack() {
   if (typeof window !== 'undefined' && window.history.length > 1) {
@@ -61,6 +67,9 @@ function goBack() {
 
       <div class="layout__view">
         <div class="layout__view-scroll">
+          <div v-if="IS_STATIC_PREVIEW" class="layout__notice">
+            {{ staticPreviewMessage }}
+          </div>
           <RouterView />
         </div>
       </div>
@@ -370,6 +379,22 @@ function goBack() {
   background-clip: padding-box;
 }
 
+.layout__notice {
+  margin: 0 0 18px;
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
+    rgba(20, 14, 54, 0.48);
+  color: rgba(244, 240, 255, 0.86);
+  font-size: 13px;
+  line-height: 1.65;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 12px 28px rgba(10, 7, 31, 0.12);
+}
+
 @media (max-width: 960px) {
   .layout {
     --layout-player-bottom: 0px;
@@ -414,6 +439,10 @@ function goBack() {
     height: auto;
     padding-right: 0;
     overflow: visible;
+  }
+
+  .layout__notice {
+    margin-bottom: 14px;
   }
 
   .layout__aside {

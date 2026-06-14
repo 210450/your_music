@@ -1,4 +1,5 @@
 import { request } from '@/utils/request'
+import { API_BASE_URL, IS_STATIC_PREVIEW, STATIC_PREVIEW_API_MESSAGE } from '@/config/runtime'
 import type { AssistantRequestPayload, AssistantResponsePayload } from '@/types/ai'
 
 interface AssistantStreamHandlers {
@@ -6,8 +7,6 @@ interface AssistantStreamHandlers {
   onResult?: (payload: AssistantResponsePayload) => void
   onTextDelta?: (text: string) => void
 }
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.trim() ?? ''
 
 function buildApiUrl(path: string) {
   const url = new URL(path, API_BASE_URL || window.location.origin)
@@ -86,6 +85,10 @@ function processSseBlock(block: string, handlers: AssistantStreamHandlers) {
 }
 
 export function requestAssistantReply(payload: AssistantRequestPayload, signal?: AbortSignal) {
+  if (IS_STATIC_PREVIEW) {
+    return Promise.reject(new Error(STATIC_PREVIEW_API_MESSAGE))
+  }
+
   return request<AssistantResponsePayload>('/api/ai/chat', {
     method: 'POST',
     body: payload as unknown as Record<string, unknown>,
@@ -98,6 +101,10 @@ export async function streamAssistantReply(
   handlers: AssistantStreamHandlers,
   signal?: AbortSignal,
 ) {
+  if (IS_STATIC_PREVIEW) {
+    throw new Error(STATIC_PREVIEW_API_MESSAGE)
+  }
+
   const response = await fetch(buildApiUrl('/api/ai/stream'), {
     method: 'POST',
     credentials: 'include',

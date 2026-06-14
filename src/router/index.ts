@@ -1,5 +1,6 @@
 import { createRouter, createWebHashHistory, createWebHistory } from 'vue-router'
 import type { RouteRecordRaw } from 'vue-router'
+import { IS_GITHUB_PAGES_BUILD } from '@/config/runtime'
 import { useAuthStore } from '@/stores/auth'
 
 // 所有页面都挂在 MainLayout 下面，
@@ -76,10 +77,9 @@ const routes: Array<RouteRecordRaw> = [
   },
 ]
 
-const history =
-  import.meta.env.MODE === 'github-pages'
-    ? createWebHashHistory(import.meta.env.BASE_URL)
-    : createWebHistory(import.meta.env.BASE_URL)
+const history = IS_GITHUB_PAGES_BUILD
+  ? createWebHashHistory(import.meta.env.BASE_URL)
+  : createWebHistory(import.meta.env.BASE_URL)
 
 const router = createRouter({
   history,

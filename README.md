@@ -105,7 +105,7 @@ VITE_API_BASE_URL=
 4. 向 `main` 分支推送代码，GitHub Actions 会自动构建并发布 `dist`。
 5. 发布地址通常是 `https://<GitHub 用户名>.github.io/<仓库名>/`，当前仓库对应 `https://songruide.github.io/your_music/`。
 
-如果你只想验证静态页面是否能发布，可以先不配 `VITE_API_BASE_URL`。这样页面会打开，但接口功能会请求失败。
+如果你先不配 `VITE_API_BASE_URL`，GitHub Pages 会进入静态演示模式：首页会自动使用内置示例数据，搜索、登录、评论、播放等依赖 `/api` 的功能会提示你还需要单独部署后端服务。
 
 ## 登录说明
 

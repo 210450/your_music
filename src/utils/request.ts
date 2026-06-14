@@ -1,4 +1,5 @@
 import axios, { type AxiosRequestConfig } from 'axios'
+import { API_BASE_URL, IS_STATIC_PREVIEW, STATIC_PREVIEW_API_MESSAGE } from '@/config/runtime'
 
 export type QueryValue = string | number | boolean | null | undefined
 
@@ -17,8 +18,6 @@ interface ApiEnvelope<T> {
   data?: T
   message?: string | null
 }
-
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.trim() ?? ''
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
   return Object.prototype.toString.call(value) === '[object Object]'
@@ -138,6 +137,10 @@ function readJsonPayload<T>(rawPayload: unknown, contentType: string, path: stri
 }
 
 export async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  if (IS_STATIC_PREVIEW && path.startsWith('/api/')) {
+    throw new Error(STATIC_PREVIEW_API_MESSAGE)
+  }
+
   const { params, body, headers: rawHeaders, credentials = 'include', ...config } = options
   const headers = createHeaders(rawHeaders)
   const data = resolveData(body, headers)
