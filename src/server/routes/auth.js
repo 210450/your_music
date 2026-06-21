@@ -18,7 +18,6 @@ router.get(
   createRouteHandler(async (req, res) => {
     const data = await createLoginQrKey({
       timestamp: req.query.timestamp,
-      ua: 'pc',
     })
 
     sendOk(res, data)
@@ -34,7 +33,6 @@ router.get(
       qrimg: req.query.qrimg !== 'false',
       platform: req.query.platform,
       cookie: readAuthCookie(req),
-      ua: 'pc',
     })
 
     sendOk(res, data)
@@ -49,7 +47,6 @@ router.get(
       key,
       timestamp: req.query.timestamp,
       cookie: readAuthCookie(req),
-      ua: 'pc',
     })
 
     if (result.authorized && result.cookie) {
@@ -78,11 +75,21 @@ router.get(
       return
     }
 
-    const session = await getLoginSession({
-      cookie,
-      timestamp: req.query.timestamp,
-      ua: 'pc',
-    })
+    let session
+
+    try {
+      session = await getLoginSession({
+        cookie,
+        timestamp: req.query.timestamp,
+      })
+    } catch {
+      clearAuthCookie(res)
+      sendOk(res, {
+        loggedIn: false,
+        profile: null,
+      })
+      return
+    }
 
     if (!session.loggedIn) {
       clearAuthCookie(res)
@@ -96,6 +103,7 @@ router.post(
   '/api/auth/captcha/send',
   createRouteHandler(async (req, res) => {
     const phone = String(req.body?.phone ?? '').trim()
+    const ctcode = String(req.body?.ctcode ?? req.query.ctcode ?? '86').trim() || '86'
 
     if (!phone) {
       throw new HttpError(400, '手机号不能为空')
@@ -103,7 +111,7 @@ router.post(
 
     const result = await sendCellphoneCaptcha({
       phone,
-      ua: 'pc',
+      ctcode,
     })
 
     sendOk(res, result)
@@ -115,6 +123,7 @@ router.post(
   createRouteHandler(async (req, res) => {
     const phone = String(req.body?.phone ?? '').trim()
     const captcha = String(req.body?.captcha ?? '').trim()
+    const countrycode = String(req.body?.countrycode ?? req.query.countrycode ?? '86').trim() || '86'
 
     if (!phone) {
       throw new HttpError(400, '手机号不能为空')
@@ -127,7 +136,7 @@ router.post(
     const result = await loginWithCellphone({
       phone,
       captcha,
-      ua: 'pc',
+      countrycode,
     })
 
     writeAuthCookie(res, result.cookie)
@@ -143,7 +152,6 @@ router.post(
     if (cookie) {
       await logoutSession({
         cookie,
-        ua: 'pc',
       })
     }
 

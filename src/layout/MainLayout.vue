@@ -50,10 +50,10 @@ function goBack() {
     </button>
 
     <div class="layout__aurora">
-      <span class="light light--pink"></span>
-      <span class="light light--cyan"></span>
-      <span class="light light--violet"></span>
-      <span class="light light--blue"></span>
+      <span class="light light--willow"></span>
+      <span class="light light--lantern"></span>
+      <span class="light light--mist"></span>
+      <span class="light light--water"></span>
     </div>
 
     <aside class="layout__aside">
@@ -97,40 +97,44 @@ function goBack() {
 
 <style scoped lang="scss">
 .layout {
-  --layout-player-height: 62px;
+  --layout-scene-image: url('/jiangnan/jiangnan-banner-1.png');
+  --layout-player-height: 76px;
   --layout-player-bottom: 0px;
   position: relative;
   height: 100dvh;
   min-height: 100vh;
-  padding: 18px 24px 26px 18px;
+  padding: 14px 20px 20px 16px;
   display: grid;
-  grid-template-columns: 125px minmax(0, 1fr);
+  grid-template-columns: 240px minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   grid-template-areas: 'aside main';
-  column-gap: 42px;
+  column-gap: 20px;
   row-gap: 0;
   align-items: stretch;
   overflow: hidden;
   isolation: isolate;
-  background: var(--app-panel-bg);
+  background: #04120f;
 }
 
 .layout__back-button {
   position: absolute;
-  top: 26px;
-  left: 185px;
+  top: 24px;
+  left: 276px;
   z-index: 8;
-  width: 24px;
-  height: 24px;
+  width: 34px;
+  height: 34px;
   padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 0;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.54);
+  border: 1px solid var(--app-border);
+  border-radius: 50%;
+  background: rgba(9, 28, 24, 0.74);
+  backdrop-filter: blur(12px);
+  color: rgba(235, 226, 198, 0.72);
   cursor: pointer;
   transition:
+    background 180ms ease,
     color 180ms ease,
     opacity 180ms ease,
     transform 180ms ease;
@@ -140,37 +144,30 @@ function goBack() {
 .layout__back-button:focus-visible {
   outline: none;
   transform: translateY(-1px);
-  color: rgba(255, 255, 255, 0.82);
+  background: rgba(21, 53, 44, 0.92);
+  color: rgba(255, 242, 209, 0.92);
   opacity: 1;
 }
 
 .layout__back-icon {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
 }
 
 .layout::before {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: -6%;
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.42) 0 1px, transparent 1.8px),
-    radial-gradient(circle at 46% 10%, rgba(100, 190, 255, 0.46) 0 1px, transparent 1.9px),
-    radial-gradient(circle at 69% 16%, rgba(255, 255, 255, 0.34) 0 1px, transparent 1.7px),
-    radial-gradient(circle at 86% 24%, rgba(174, 124, 255, 0.38) 0 1px, transparent 1.8px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.008) 18%, rgba(0, 5, 22, 0.3) 100%),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 0%, transparent 14%, transparent 86%, rgba(255, 255, 255, 0.035) 100%);
-  background-size:
-    280px 220px,
-    360px 260px,
-    420px 300px,
-    520px 340px,
-    auto,
-    auto;
+    linear-gradient(90deg, rgba(2, 11, 9, 0.58) 0%, rgba(4, 20, 16, 0.16) 42%, rgba(2, 10, 8, 0.58) 100%),
+    linear-gradient(180deg, rgba(4, 17, 15, 0.08) 0%, rgba(5, 20, 17, 0.18) 52%, rgba(1, 8, 7, 0.68) 100%),
+    var(--layout-scene-image) center center / cover no-repeat;
   transform-origin: center center;
-  opacity: 0.74;
+  opacity: 0.78;
+  filter: blur(16px) saturate(0.68) brightness(0.56) contrast(1.06);
+  transform: scale(1.02);
 }
 
 .layout::after {
@@ -180,18 +177,22 @@ function goBack() {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 54% 18%, rgba(92, 229, 255, 0.18), transparent 28%),
-    radial-gradient(circle at center, transparent 48%, rgba(1, 5, 24, 0.45) 100%);
-  opacity: 0.9;
+    radial-gradient(ellipse at 77% 19%, rgba(224, 162, 79, 0.1), transparent 16%),
+    radial-gradient(ellipse at 35% 88%, rgba(182, 196, 161, 0.08), transparent 24%),
+    linear-gradient(90deg, rgba(3, 15, 13, 0.34) 0%, rgba(3, 16, 13, 0.03) 34%, rgba(3, 14, 12, 0.32) 100%),
+    linear-gradient(180deg, rgba(7, 27, 23, 0.08) 0%, rgba(6, 23, 20, 0.01) 40%, rgba(1, 9, 8, 0.56) 100%),
+    var(--layout-scene-image) center center / contain no-repeat;
+  opacity: 0.98;
+  filter: saturate(0.82) brightness(0.84) contrast(0.98);
 }
 
 .layout__aurora {
   position: absolute;
-  inset: -18% -12%;
+  inset: -14% -12%;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  filter: saturate(1.08);
+  filter: saturate(0.84);
 }
 
 .layout__aurora::before {
@@ -199,11 +200,12 @@ function goBack() {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 53% 14%, rgba(74, 221, 255, 0.46), transparent 28%),
-    radial-gradient(ellipse at 64% 26%, rgba(80, 119, 255, 0.28), transparent 34%),
-    radial-gradient(circle at 92% 82%, rgba(227, 67, 225, 0.36), transparent 26%),
-    radial-gradient(circle at 9% 80%, rgba(93, 70, 255, 0.18), transparent 24%);
-  opacity: 0.78;
+    linear-gradient(175deg, rgba(226, 232, 205, 0.08) 0 1px, transparent 1px 40px),
+    repeating-linear-gradient(0deg, rgba(214, 227, 207, 0.035) 0 1px, transparent 1px 16px),
+    radial-gradient(ellipse at 76% 14%, rgba(224, 168, 84, 0.16), transparent 20%),
+    radial-gradient(circle at 12% 82%, rgba(97, 133, 109, 0.18), transparent 22%);
+  background-size: 100% 40px, 100% 16px, auto, auto;
+  opacity: 0.52;
 }
 
 .layout__aurora::after {
@@ -211,22 +213,21 @@ function goBack() {
   position: absolute;
   inset: -10%;
   background:
-    linear-gradient(104deg, transparent 30%, rgba(78, 215, 255, 0.1) 41%, rgba(124, 115, 255, 0.28) 48%, transparent 61%),
-    linear-gradient(76deg, transparent 38%, rgba(66, 209, 255, 0.22) 47%, rgba(255, 255, 255, 0.08) 51%, transparent 62%),
-    linear-gradient(124deg, transparent 56%, rgba(224, 72, 239, 0.3) 72%, transparent 88%);
-  filter: blur(20px);
-  opacity: 0.74;
-  mix-blend-mode: screen;
+    linear-gradient(112deg, transparent 32%, rgba(202, 218, 190, 0.11) 48%, transparent 64%),
+    linear-gradient(132deg, transparent 56%, rgba(214, 164, 84, 0.1) 72%, transparent 88%),
+    radial-gradient(ellipse at 48% 72%, rgba(159, 190, 170, 0.09), transparent 30%);
+  filter: blur(34px);
+  opacity: 0.34;
 }
 
 .light {
   position: absolute;
   top: -18%;
   bottom: -18%;
-  width: 260px;
+  width: 240px;
   border-radius: 999px;
   filter: blur(96px);
-  opacity: 0.16;
+  opacity: 0.1;
   mix-blend-mode: screen;
 }
 
@@ -265,32 +266,32 @@ function goBack() {
   );
 }
 
-.light--pink {
-  right: -4%;
-  width: 360px;
-  opacity: 0.34;
-  background: linear-gradient(90deg, rgba(228, 95, 255, 0), rgba(228, 95, 255, 0.78) 50%, rgba(228, 95, 255, 0));
+.light--willow {
+  left: -4%;
+  width: 380px;
+  opacity: 0.12;
+  background: linear-gradient(90deg, rgba(78, 120, 92, 0), rgba(104, 145, 112, 0.7) 50%, rgba(78, 120, 92, 0));
 }
 
-.light--cyan {
-  left: 44%;
-  width: 420px;
-  opacity: 0.4;
-  background: linear-gradient(90deg, rgba(56, 220, 255, 0), rgba(56, 220, 255, 0.86) 50%, rgba(56, 220, 255, 0));
-}
-
-.light--violet {
-  right: 20%;
+.light--lantern {
+  right: -3%;
   width: 300px;
-  opacity: 0.26;
-  background: linear-gradient(90deg, rgba(121, 92, 255, 0), rgba(121, 92, 255, 0.66) 50%, rgba(121, 92, 255, 0));
+  opacity: 0.16;
+  background: linear-gradient(90deg, rgba(219, 166, 86, 0), rgba(219, 166, 86, 0.68) 50%, rgba(219, 166, 86, 0));
 }
 
-.light--blue {
+.light--mist {
+  left: 46%;
+  width: 520px;
+  opacity: 0.07;
+  background: linear-gradient(90deg, rgba(205, 215, 197, 0), rgba(205, 215, 197, 0.44) 50%, rgba(205, 215, 197, 0));
+}
+
+.light--water {
   left: 58%;
   width: 520px;
-  opacity: 0.24;
-  background: linear-gradient(90deg, rgba(34, 132, 255, 0), rgba(34, 132, 255, 0.66) 50%, rgba(34, 132, 255, 0));
+  opacity: 0.08;
+  background: linear-gradient(90deg, rgba(56, 103, 96, 0), rgba(74, 121, 112, 0.44) 50%, rgba(56, 103, 96, 0));
 }
 
 .layout__aside,
@@ -303,21 +304,21 @@ function goBack() {
   grid-area: aside;
   min-height: 0;
   height: 100%;
-  padding-bottom: calc(var(--layout-player-height) + var(--layout-player-bottom) + 8px);
-  padding-top: 8px;
+  padding-bottom: calc(var(--layout-player-height) + var(--layout-player-bottom) + 10px);
+  padding-top: 0;
 }
 
 .layout__main {
   grid-area: main;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
   min-width: 0;
   min-height: 0;
-  width: min(1420px, 100%);
+  width: min(1480px, 100%);
   justify-self: start;
   padding-bottom: calc(var(--layout-player-height) + var(--layout-player-bottom) + 12px);
-  padding-top: 8px;
+  padding-top: 0;
   padding-right: 8px;
   overflow: hidden;
 }
@@ -328,13 +329,13 @@ function goBack() {
   display: flex;
   justify-content: flex-end;
   flex: 0 0 auto;
-  padding: 0 0 12px;
+  padding: 0;
 }
 
 .layout__player {
   position: fixed;
-  left: 18px;
-  right: 24px;
+  left: 16px;
+  right: 20px;
   bottom: var(--layout-player-bottom);
   z-index: 3;
 }
@@ -375,44 +376,52 @@ function goBack() {
 .layout__view-scroll::-webkit-scrollbar-thumb {
   border: 2px solid transparent;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(222, 207, 166, 0.16);
   background-clip: padding-box;
 }
 
 .layout__notice {
   margin: 0 0 18px;
   padding: 14px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 18px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
-    rgba(20, 14, 54, 0.48);
-  color: rgba(244, 240, 255, 0.86);
+    linear-gradient(180deg, rgba(239, 228, 191, 0.045), rgba(239, 228, 191, 0.015)),
+    rgba(10, 31, 27, 0.72);
+  color: var(--app-ink-soft);
   font-size: 13px;
   line-height: 1.65;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 12px 28px rgba(10, 7, 31, 0.12);
+  box-shadow: 0 10px 24px rgba(0, 10, 7, 0.18);
 }
 
 @media (max-width: 960px) {
   .layout {
     --layout-player-bottom: 0px;
     height: auto;
-    overflow: visible;
+    overflow-x: hidden;
+    overflow-y: visible;
     grid-template-columns: 1fr;
     grid-template-rows: auto;
     grid-template-areas:
       'aside'
       'main'
       'player';
-    row-gap: 18px;
-    padding: 16px 14px 20px;
+    row-gap: 16px;
+    padding: 14px 12px 18px;
+  }
+
+  .layout__aurora {
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .light {
+    filter: blur(72px);
   }
 
   .layout__back-button {
-    top: 18px;
-    left: 14px;
+    top: 12px;
+    left: 12px;
   }
 
   .layout__main {
@@ -447,7 +456,7 @@ function goBack() {
 
   .layout__aside {
     padding-bottom: 0;
-    padding-top: 30px;
+    padding-top: 44px;
   }
 
   .layout__player {

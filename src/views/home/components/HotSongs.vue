@@ -1,16 +1,16 @@
 <template>
      <section class="block">
-        <div class="block__head">
-          <div>
-            <span class="block__eyebrow">Tracks</span>
-            <h2>热门单曲</h2>
-          </div>
+    <div class="block__head">
+      <div>
+        <span class="block__eyebrow">今天值得直接点开的曲目</span>
+        <h2>热门歌曲榜单</h2>
+      </div>
           <button
             class="block__action"
             type="button"
             @click="openDiscoverPage"
           >
-            更多曲目
+            更多
           </button>
         </div>
 
@@ -227,7 +227,9 @@ function openDiscoverPage() {
 .song-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
 }
 
 // 每首歌做成整块按钮，而不是只让播放图标可点，
@@ -240,10 +242,11 @@ function openDiscoverPage() {
   padding: 10px;
   width: 100%;
   border: 0;
-  border-radius: 20px;
+  border: 1px solid rgba(232, 220, 184, 0.055);
+  border-radius: var(--app-radius-lg);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015)),
-    rgba(28, 18, 76, 0.34);
+    radial-gradient(circle at 8% 0%, rgba(214, 168, 102, 0.026), transparent 34%),
+    linear-gradient(180deg, rgba(10, 38, 32, 0.16), rgba(5, 19, 16, 0.1));
   color: inherit;
   font: inherit;
   text-align: left;
@@ -258,19 +261,20 @@ function openDiscoverPage() {
 .song-item:hover {
   transform: translateY(-2px);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.025)),
-    rgba(38, 25, 92, 0.5);
-  box-shadow: 0 14px 26px rgba(8, 5, 27, 0.18);
+    radial-gradient(circle at 8% 0%, rgba(214, 168, 102, 0.044), transparent 34%),
+    linear-gradient(180deg, rgba(12, 46, 39, 0.22), rgba(5, 19, 16, 0.12));
+  box-shadow: 0 10px 22px rgba(0, 10, 7, 0.11);
 }
 
 // 当前播放歌曲高亮，形成“列表选择”和“底部播放器”之间的联动。
 .song-item--active {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03)),
-    rgba(54, 23, 92, 0.68);
+    linear-gradient(90deg, rgba(214, 168, 102, 0.075), rgba(133, 169, 146, 0.05)),
+    rgba(15, 47, 39, 0.2);
+  border-color: rgba(214, 168, 102, 0.18);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 12px 26px rgba(17, 10, 46, 0.22);
+    inset 0 0 0 1px rgba(226, 216, 184, 0.025),
+    0 9px 20px rgba(0, 10, 7, 0.12);
 }
 
 .song-item--disabled {
@@ -281,14 +285,17 @@ function openDiscoverPage() {
 }
 
 .song-item:focus-visible {
-  outline: 2px solid rgba(255, 151, 224, 0.92);
+  outline: 2px solid rgba(214, 168, 102, 0.72);
   outline-offset: 2px;
 }
 
 .song-item__cover {
   width: 50px;
   height: 50px;
-  border-radius: 14px;
+  border-radius: var(--app-radius-md);
+  border: 1px solid rgba(232, 220, 184, 0.08);
+  filter: saturate(0.76) brightness(0.88) contrast(0.94);
+  object-fit: cover;
 }
 
 .song-item__body {
@@ -303,14 +310,14 @@ function openDiscoverPage() {
 }
 
 .song-item__name {
-  color: rgba(252, 249, 255, 0.94);
+  color: rgba(248, 241, 220, 0.9);
   font-size: 14px;
   font-weight: 600;
 }
 
 .song-item__artists {
   margin-top: 5px;
-  color: rgba(213, 221, 255, 0.56);
+  color: rgba(180, 192, 174, 0.62);
   font-size: 12px;
 }
 
@@ -328,15 +335,15 @@ function openDiscoverPage() {
 .song-item__artist-link:hover,
 .song-item__artist-link:focus-visible {
   outline: none;
-  color: rgba(252, 249, 255, 0.9);
+  color: rgba(255, 241, 204, 0.9);
 }
 
 .song-item__artist-separator {
-  color: rgba(213, 221, 255, 0.34);
+  color: rgba(213, 198, 156, 0.34);
 }
 
 .song-item__duration {
-  color: rgba(246, 244, 255, 0.54);
+  color: rgba(180, 192, 174, 0.58);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }

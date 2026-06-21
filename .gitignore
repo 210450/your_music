@@ -13,6 +13,9 @@ dist-ssr
 *.local
 .history/
 .codex/
+tmp-*
+output/
+chrouter-imagegen/
 
 # Editor directories and files
 .vscode/*

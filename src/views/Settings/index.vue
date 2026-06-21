@@ -599,10 +599,10 @@ function handleLogout() {
 .settings-card {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(201, 210, 255, 0.13);
+  border: 1px solid rgba(226, 216, 184, 0.13);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.02)),
-    rgba(8, 15, 45, var(--app-glass-alpha));
+    linear-gradient(180deg, rgba(248, 238, 211, 0.075), rgba(248, 238, 211, 0.02)),
+    rgba(10, 33, 28, var(--app-glass-alpha));
   backdrop-filter: blur(var(--app-glass-blur));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
@@ -616,8 +616,8 @@ function handleLogout() {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(circle at 44% 12%, rgba(72, 204, 255, 0.16), transparent 32%),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04), transparent 18%, transparent 82%, rgba(255, 255, 255, 0.035));
+    radial-gradient(circle at 44% 12%, rgba(216, 168, 102, 0.13), transparent 32%),
+    linear-gradient(90deg, rgba(248, 238, 211, 0.04), transparent 18%, transparent 82%, rgba(248, 238, 211, 0.035));
 }
 
 .account-strip {
@@ -629,9 +629,9 @@ function handleLogout() {
   gap: 22px;
   border-radius: 18px;
   background:
-    radial-gradient(circle at 46% 50%, rgba(54, 216, 255, 0.42), transparent 22%),
-    radial-gradient(circle at 10% 70%, rgba(255, 93, 215, 0.18), transparent 24%),
-    linear-gradient(90deg, rgba(42, 31, 100, 0.9), rgba(16, 21, 68, 0.9) 62%, rgba(38, 16, 77, 0.92));
+    radial-gradient(circle at 46% 50%, rgba(216, 168, 102, 0.08), transparent 22%),
+    radial-gradient(circle at 10% 70%, rgba(101, 142, 116, 0.08), transparent 24%),
+    linear-gradient(90deg, rgba(16, 45, 39, 0.36), rgba(7, 26, 22, 0.48) 62%, rgba(4, 16, 14, 0.56));
 }
 
 .account-strip__avatar,
@@ -650,12 +650,12 @@ function handleLogout() {
   overflow: visible;
   border-radius: 999px;
   background:
-    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.45), transparent 38%),
-    linear-gradient(135deg, rgba(255, 130, 218, 0.9), rgba(89, 152, 255, 0.88));
-  color: #fff;
+    radial-gradient(circle at 30% 24%, rgba(255, 246, 220, 0.22), transparent 38%),
+    linear-gradient(135deg, rgba(216, 168, 102, 0.62), rgba(101, 142, 116, 0.56));
+  color: #10221c;
   font-size: 30px;
   font-weight: 800;
-  box-shadow: 0 16px 34px rgba(8, 8, 34, 0.26);
+  box-shadow: 0 12px 26px rgba(0, 10, 7, 0.14);
 }
 
 .account-strip__avatar::after {
@@ -667,10 +667,10 @@ function handleLogout() {
   height: 32px;
   display: grid;
   place-items: center;
-  border: 3px solid rgba(19, 17, 64, 0.88);
+  border: 3px solid rgba(8, 25, 21, 0.5);
   border-radius: 999px;
-  background: #f13f48;
-  color: #fff;
+  background: rgba(216, 168, 102, 0.76);
+  color: #10221c;
   font-size: 16px;
   font-weight: 900;
 }
@@ -754,15 +754,15 @@ function handleLogout() {
 
 .settings-card--quality {
   background:
-    radial-gradient(circle at 10% 6%, rgba(98, 122, 255, 0.18), transparent 32%),
-    rgba(8, 15, 45, var(--app-glass-alpha));
+    radial-gradient(circle at 10% 6%, rgba(216, 168, 102, 0.06), transparent 32%),
+    rgba(10, 33, 28, 0.34);
 }
 
 .settings-card--tuner {
   background:
-    radial-gradient(circle at 74% 74%, rgba(217, 72, 255, 0.24), transparent 34%),
-    radial-gradient(circle at 28% 16%, rgba(66, 187, 255, 0.12), transparent 28%),
-    rgba(8, 15, 45, var(--app-glass-alpha));
+    radial-gradient(circle at 74% 74%, rgba(216, 168, 102, 0.07), transparent 34%),
+    radial-gradient(circle at 28% 16%, rgba(101, 142, 116, 0.07), transparent 28%),
+    rgba(10, 33, 28, 0.34);
 }
 
 .card-heading,
@@ -820,23 +820,23 @@ function handleLogout() {
 }
 
 .card-heading__icon--pink {
-  color: #ffd5f6;
-  background: linear-gradient(135deg, rgba(255, 98, 218, 0.72), rgba(121, 82, 255, 0.68));
+  color: rgba(255, 242, 204, 0.94);
+  background: linear-gradient(135deg, rgba(216, 168, 102, 0.26), rgba(101, 142, 116, 0.24));
 }
 
 .card-heading__icon--blue {
-  color: #dfe9ff;
-  background: linear-gradient(135deg, rgba(76, 153, 255, 0.72), rgba(112, 86, 255, 0.62));
+  color: rgba(255, 242, 204, 0.94);
+  background: linear-gradient(135deg, rgba(101, 142, 116, 0.28), rgba(216, 168, 102, 0.2));
 }
 
 .card-heading__icon--violet {
-  color: #f0e3ff;
-  background: linear-gradient(135deg, rgba(159, 105, 255, 0.74), rgba(83, 62, 214, 0.7));
+  color: rgba(255, 242, 204, 0.94);
+  background: linear-gradient(135deg, rgba(216, 168, 102, 0.22), rgba(101, 142, 116, 0.22));
 }
 
 .card-heading__icon--cyan {
-  color: #ddfff8;
-  background: linear-gradient(135deg, rgba(58, 214, 224, 0.7), rgba(80, 145, 255, 0.66));
+  color: rgba(255, 242, 204, 0.94);
+  background: linear-gradient(135deg, rgba(101, 142, 116, 0.26), rgba(216, 168, 102, 0.22));
 }
 
 .setting-line {
@@ -940,7 +940,7 @@ button.setting-line:hover {
 }
 
 .settings-switch.is-on {
-  background: linear-gradient(135deg, rgba(255, 107, 218, 0.96), rgba(117, 83, 255, 0.94));
+  background: linear-gradient(135deg, #d6a866, #85a992);
 }
 
 .settings-switch.is-on::before {
@@ -957,7 +957,7 @@ button.setting-line:hover {
   outline: none;
   cursor: pointer;
   background:
-    linear-gradient(90deg, #fa65df 0%, #7b6cff var(--settings-progress), rgba(255, 255, 255, 0.15) var(--settings-progress), rgba(255, 255, 255, 0.15) 100%);
+    linear-gradient(90deg, #d6a866 0%, #85a992 var(--settings-progress), rgba(239, 229, 193, 0.16) var(--settings-progress), rgba(239, 229, 193, 0.16) 100%);
 }
 
 .settings-range::-webkit-slider-thumb {
@@ -967,7 +967,7 @@ button.setting-line:hover {
   border: 0;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(241, 81, 223, 0.18);
+  box-shadow: 0 0 0 4px rgba(216, 168, 102, 0.16);
 }
 
 .settings-range::-moz-range-thumb {
@@ -976,7 +976,7 @@ button.setting-line:hover {
   border: 0;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 0 0 4px rgba(241, 81, 223, 0.18);
+  box-shadow: 0 0 0 4px rgba(216, 168, 102, 0.16);
 }
 
 .settings-segment {
@@ -1006,9 +1006,9 @@ button.setting-line:hover {
 
 .settings-segment button.is-active,
 .preset-row button.is-active {
-  background: linear-gradient(135deg, rgba(111, 130, 255, 0.84), rgba(204, 75, 238, 0.82));
-  color: #fff;
-  box-shadow: 0 8px 18px rgba(119, 77, 255, 0.2);
+  background: linear-gradient(135deg, rgba(216, 168, 102, 0.28), rgba(101, 142, 116, 0.24));
+  color: rgba(255, 242, 204, 0.96);
+  box-shadow: 0 8px 18px rgba(0, 10, 7, 0.18);
 }
 
 .select-pill,

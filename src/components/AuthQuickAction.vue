@@ -7,7 +7,7 @@ const authStore = useAuthStore()
 const rootRef = ref<HTMLElement | null>(null)
 const menuOpen = ref(false)
 
-const buttonLabel = computed(() => (authStore.loggedIn ? authStore.displayName : '登录'))
+const buttonLabel = computed(() => (authStore.loggedIn ? authStore.displayName : '登录 / 注册'))
 
 function closeMenu() {
   menuOpen.value = false
@@ -137,18 +137,22 @@ onBeforeUnmount(() => {
 }
 
 .auth-quick__button {
-  min-width: 66px;
+  min-width: 96px;
   max-width: min(152px, 100vw - 40px);
   width: auto;
-  height: 30px;
-  padding: 0 10px;
+  height: 44px;
+  padding: 0 15px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-  background: rgba(17, 11, 45, 0.34);
-  color: #fff;
+  border: 1px solid rgba(226, 210, 166, 0.18);
+  border-radius: var(--app-radius-lg);
+  background:
+    linear-gradient(180deg, rgba(239, 229, 193, 0.08), rgba(239, 229, 193, 0.025)),
+    rgba(10, 31, 27, 0.62);
+  color: rgba(248, 240, 215, 0.94);
+  box-shadow: 0 10px 22px rgba(0, 10, 7, 0.16);
+  backdrop-filter: blur(var(--app-glass-blur));
   cursor: pointer;
   transition:
     background-color 0.2s ease,
@@ -158,8 +162,10 @@ onBeforeUnmount(() => {
 
 .auth-quick__button:hover {
   transform: translateY(-1px);
-  background: rgba(24, 16, 59, 0.48);
-  border-color: rgba(255, 255, 255, 0.12);
+  background:
+    linear-gradient(180deg, rgba(239, 229, 193, 0.12), rgba(239, 229, 193, 0.04)),
+    rgba(16, 45, 39, 0.74);
+  border-color: rgba(221, 183, 108, 0.3);
 }
 
 .auth-quick__avatar,
@@ -170,8 +176,8 @@ onBeforeUnmount(() => {
   color: #fff;
   font-weight: 700;
   background:
-    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.28), transparent 36%),
-    linear-gradient(135deg, rgba(244, 109, 255, 0.82), rgba(91, 136, 255, 0.78));
+    radial-gradient(circle at 28% 22%, rgba(255, 244, 207, 0.28), transparent 36%),
+    linear-gradient(135deg, rgba(214, 168, 102, 0.82), rgba(99, 139, 104, 0.78));
 }
 
 .auth-quick__avatar {
@@ -194,20 +200,20 @@ onBeforeUnmount(() => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   font-weight: 600;
 }
 
 .auth-quick__label--muted {
-  color: rgba(216, 219, 226, 0.68);
+  color: rgba(229, 219, 188, 0.76);
 }
 
 .auth-quick__suffix {
   width: 12px;
   height: 12px;
   flex: none;
-  color: rgba(239, 243, 255, 0.76);
+  color: rgba(239, 229, 197, 0.76);
   transition: transform 0.2s ease;
 }
 
@@ -221,14 +227,14 @@ onBeforeUnmount(() => {
   right: 0;
   width: 250px;
   padding: 14px;
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--app-radius-xl);
+  border: 1px solid rgba(226, 210, 166, 0.14);
   background:
-    radial-gradient(circle at top right, rgba(96, 147, 255, 0.16), transparent 32%),
-    linear-gradient(180deg, rgba(14, 16, 48, 0.98), rgba(10, 12, 34, 0.98));
+    radial-gradient(circle at top right, rgba(212, 166, 89, 0.12), transparent 32%),
+    linear-gradient(180deg, rgba(11, 35, 30, 0.98), rgba(6, 23, 20, 0.98));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 24px 48px rgba(0, 0, 0, 0.34);
+    0 24px 48px rgba(0, 8, 6, 0.38);
 }
 
 .auth-quick__menu-head {
@@ -255,14 +261,14 @@ onBeforeUnmount(() => {
 }
 
 .auth-quick__menu-name {
-  color: #fff;
+  color: rgba(248, 240, 215, 0.96);
   font-size: 14px;
   font-weight: 700;
 }
 
 .auth-quick__menu-subtitle {
   margin-top: 4px;
-  color: rgba(233, 237, 255, 0.66);
+  color: rgba(221, 214, 189, 0.66);
   font-size: 12px;
   line-height: 1.45;
   white-space: normal;
@@ -280,9 +286,9 @@ onBeforeUnmount(() => {
   justify-content: center;
   gap: 8px;
   border: 0;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
+  border-radius: var(--app-radius-lg);
+  background: rgba(239, 229, 193, 0.08);
+  color: rgba(248, 240, 215, 0.94);
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -293,7 +299,7 @@ onBeforeUnmount(() => {
 
 .auth-quick__menu-action:hover {
   transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(214, 168, 102, 0.18);
 }
 
 .auth-quick__menu-action-icon {
@@ -316,7 +322,7 @@ onBeforeUnmount(() => {
 
 @media (max-width: 640px) {
   .auth-quick__button {
-    min-width: 66px;
+    min-width: 92px;
   }
 
   .auth-quick__menu {

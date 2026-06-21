@@ -202,11 +202,11 @@ const artistTitle = computed(() => trackArtists.value.map((artist) => artist.nam
 
 .history-row--active {
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05)),
-    linear-gradient(90deg, rgba(238, 86, 255, 0.1), rgba(83, 142, 255, 0.1));
+    linear-gradient(90deg, rgba(216, 168, 102, 0.12), rgba(101, 142, 116, 0.08)),
+    rgba(239, 229, 193, 0.035);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
-    0 10px 18px rgba(13, 8, 40, 0.12);
+    inset 0 0 0 1px rgba(226, 216, 184, 0.07),
+    0 10px 18px rgba(0, 10, 7, 0.16);
 }
 
 .history-row__index {
@@ -223,7 +223,7 @@ const artistTitle = computed(() => trackArtists.value.map((artist) => artist.nam
   align-items: end;
   gap: 2px;
   height: 14px;
-  color: #ff8fdc;
+  color: #d6a866;
 }
 
 .history-row__equalizer span {

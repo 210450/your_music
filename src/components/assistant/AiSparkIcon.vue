@@ -7,9 +7,9 @@
   >
     <defs>
       <linearGradient id="ai-spark-primary" x1="5" y1="5" x2="27" y2="27" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#67E8F9" />
-        <stop offset="0.52" stop-color="#7C5CFF" />
-        <stop offset="1" stop-color="#FF62D0" />
+        <stop offset="0" stop-color="#F2D08A" />
+        <stop offset="0.52" stop-color="#9BB38F" />
+        <stop offset="1" stop-color="#426E5E" />
       </linearGradient>
       <linearGradient id="ai-spark-secondary" x1="10" y1="3" x2="22" y2="29" gradientUnits="userSpaceOnUse">
         <stop offset="0" stop-color="rgba(255,255,255,0.96)" />
@@ -24,7 +24,7 @@
       </filter>
     </defs>
 
-    <circle cx="16" cy="16" r="14" fill="rgba(255,255,255,0.06)" />
+    <circle cx="16" cy="16" r="14" fill="rgba(238,224,184,0.06)" />
     <circle cx="16" cy="16" r="12.5" stroke="url(#ai-spark-primary)" stroke-opacity="0.42" />
 
     <path

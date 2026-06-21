@@ -14,9 +14,10 @@ import { resolveAlbumRoute } from '@/utils/albumRoute'
 import { buildArtistRoute } from '@/utils/artistRoute'
 import { buildPlayerTrack, formatDurationMs } from '@/utils/playerTrack'
 import { debounce } from '@/utils/timing'
+import { IS_STATIC_PREVIEW } from '@/config/runtime'
+import { STATIC_PLAYLIST_DETAILS } from '@/mock/home'
 
-const FALLBACK_COVER_URL =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff5faf'/%3E%3Cstop offset='1' stop-color='%2351a8ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='240' height='240' rx='42' fill='url(%23g)'/%3E%3Ccircle cx='120' cy='94' r='30' fill='rgba(255,255,255,.72)'/%3E%3Crect x='58' y='146' width='124' height='38' rx='19' fill='rgba(255,255,255,.48)'/%3E%3C/svg%3E"
+const FALLBACK_COVER_URL = '/jiangnan/jiangnan-cover-bridge.png'
 
 const route = useRoute()
 const router = useRouter()
@@ -301,6 +302,17 @@ async function loadPlaylist(id: string) {
 
   loading.value = true
   error.value = ''
+
+  if (IS_STATIC_PREVIEW) {
+    const staticPlaylist = STATIC_PLAYLIST_DETAILS[id] ?? Object.values(STATIC_PLAYLIST_DETAILS)[0] ?? null
+
+    if (token === requestToken) {
+      playlist.value = staticPlaylist
+      error.value = staticPlaylist ? '' : '歌单不存在'
+      loading.value = false
+    }
+    return
+  }
 
   try {
     const data = await getPlaylistDetail(id)
@@ -592,39 +604,34 @@ onBeforeUnmount(() => {
   place-items: center;
   min-height: 340px;
   padding: 28px;
-  border: 1px solid rgba(214, 207, 255, 0.16);
-  border-radius: 32px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-xl);
   background:
-    radial-gradient(circle at 18% 18%, rgba(255, 110, 205, 0.16), transparent 24%),
-    radial-gradient(circle at 68% 28%, rgba(108, 160, 255, 0.18), transparent 26%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
-    rgba(18, 12, 58, 0.6);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 18px 36px rgba(10, 7, 32, 0.18);
-  color: rgba(245, 247, 255, 0.82);
+    radial-gradient(circle at 18% 18%, rgba(216, 168, 102, 0.055), transparent 24%),
+    radial-gradient(circle at 68% 28%, rgba(101, 142, 116, 0.065), transparent 26%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0.01)),
+    rgba(10, 33, 28, 0.38);
+  box-shadow: 0 14px 30px rgba(0, 10, 7, 0.14);
+  color: var(--app-ink-soft);
   text-align: center;
 }
 
 .playlist-detail__state--error {
-  color: #ffd7e4;
+  color: #ffd0d8;
 }
 
 .playlist-hero {
   position: relative;
   display: grid;
   grid-template-columns: 216px minmax(0, 1fr);
-  gap: 28px;
+  gap: 24px;
   overflow: hidden;
-  padding: 28px;
-  border: 1px solid rgba(205, 196, 255, 0.18);
-  border-radius: 34px;
+  padding: 24px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-xl);
   background:
-    linear-gradient(120deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
-    linear-gradient(135deg, rgba(72, 32, 139, 0.88) 0%, rgba(61, 36, 146, 0.82) 28%, rgba(32, 21, 98, 0.92) 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 22px 48px rgba(8, 7, 34, 0.26);
+    linear-gradient(135deg, rgba(16, 45, 39, 0.36) 0%, rgba(7, 26, 22, 0.48) 62%, rgba(4, 16, 14, 0.56) 100%);
+  box-shadow: 0 16px 38px rgba(0, 10, 7, 0.16);
   isolation: isolate;
 }
 
@@ -638,16 +645,15 @@ onBeforeUnmount(() => {
 .playlist-hero__backdrop {
   background-position: center;
   background-size: cover;
-  filter: blur(44px) saturate(1.18);
+  filter: blur(34px) saturate(0.9);
   transform: scale(1.16);
-  opacity: 0.38;
+  opacity: 0.36;
 }
 
 .playlist-hero__veil {
   background:
-    radial-gradient(circle at 50% 8%, rgba(148, 178, 255, 0.24), transparent 32%),
-    radial-gradient(circle at 18% 76%, rgba(161, 255, 138, 0.11), transparent 22%),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.08), transparent 22%, transparent 78%, rgba(255, 255, 255, 0.04));
+    radial-gradient(circle at 50% 8%, rgba(216, 168, 102, 0.045), transparent 32%),
+    linear-gradient(90deg, rgba(248, 238, 211, 0.018), transparent 22%, transparent 78%, rgba(248, 238, 211, 0.014));
 }
 
 .playlist-hero__cover-shell,
@@ -665,11 +671,9 @@ onBeforeUnmount(() => {
   width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 18px 36px rgba(9, 7, 31, 0.34);
+  border-radius: var(--app-radius-lg);
+  border: 1px solid rgba(226, 216, 184, 0.1);
+  box-shadow: 0 10px 24px rgba(0, 10, 7, 0.14);
 }
 
 .playlist-hero__content {
@@ -691,31 +695,32 @@ onBeforeUnmount(() => {
   min-height: 24px;
   padding: 0 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: rgba(247, 244, 255, 0.82);
+  background: rgba(239, 229, 193, 0.032);
+  border: 1px solid rgba(226, 216, 184, 0.075);
+  color: var(--app-ink-soft);
   font-size: 11px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
 }
 
 .playlist-hero__badge--type {
-  background: rgba(255, 83, 176, 0.18);
-  color: #ffd0e7;
+  background: rgba(216, 168, 102, 0.08);
+  color: rgba(255, 242, 204, 0.94);
 }
 
 .playlist-hero__title {
   margin: 14px 0 10px;
-  color: rgba(251, 250, 255, 0.98);
-  font-size: clamp(28px, 3vw, 40px);
+  color: var(--app-ink);
+  font-size: 34px;
   line-height: 1.14;
   letter-spacing: -0.03em;
+  text-wrap: balance;
 }
 
 .playlist-hero__meta {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: rgba(233, 237, 255, 0.7);
+  color: var(--app-ink-muted);
   font-size: 13px;
 }
 
@@ -728,7 +733,7 @@ onBeforeUnmount(() => {
 }
 
 .playlist-hero__creator {
-  color: rgba(248, 250, 255, 0.9);
+  color: var(--app-ink-soft);
 }
 
 .playlist-hero__dot {
@@ -740,7 +745,7 @@ onBeforeUnmount(() => {
   overflow: hidden;
   margin: 16px 0 18px;
   max-width: 960px;
-  color: rgba(239, 241, 255, 0.68);
+  color: var(--app-ink-muted);
   font-size: 13px;
   line-height: 1.8;
   -webkit-box-orient: vertical;
@@ -751,7 +756,7 @@ onBeforeUnmount(() => {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 18px;
-  color: rgba(235, 240, 255, 0.78);
+  color: var(--app-ink-soft);
   font-size: 13px;
 }
 
@@ -790,14 +795,14 @@ onBeforeUnmount(() => {
 }
 
 .playlist-hero__action--primary {
-  background: linear-gradient(90deg, #ff43a9, #ff6ca2);
-  box-shadow: 0 12px 22px rgba(255, 72, 167, 0.26);
+  background: linear-gradient(135deg, rgba(216, 168, 102, 0.78), rgba(111, 142, 114, 0.7));
+  box-shadow: 0 10px 20px rgba(216, 168, 102, 0.1);
 }
 
 .playlist-hero__action--ghost {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(239, 229, 193, 0.03);
   color: rgba(248, 250, 255, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(226, 216, 184, 0.07);
 }
 
 .playlist-hero__icon {
@@ -807,19 +812,19 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(239, 229, 193, 0.03);
   color: rgba(247, 250, 255, 0.86);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(226, 216, 184, 0.07);
 }
 
 .playlist-hero__icon--active {
-  background: rgba(255, 83, 176, 0.18);
-  color: #ff8ac5;
+  background: rgba(216, 168, 102, 0.075);
+  color: #e8c986;
 }
 
 .playlist-hero__hint {
   margin-top: 14px;
-  color: rgba(255, 214, 235, 0.88);
+  color: rgba(232, 201, 134, 0.88);
   font-size: 12px;
 }
 
@@ -842,7 +847,7 @@ onBeforeUnmount(() => {
   padding: 0;
   border: 0;
   background: transparent;
-  color: rgba(234, 239, 255, 0.56);
+  color: var(--app-ink-muted);
   cursor: pointer;
   font: inherit;
   font-size: 13px;
@@ -856,26 +861,23 @@ onBeforeUnmount(() => {
 }
 
 .playlist-toolbar__tab--active {
-  color: rgba(250, 251, 255, 0.96);
+  color: var(--app-ink);
   font-weight: 600;
 }
 
 .playlist-toolbar__sort {
-  color: rgba(228, 234, 255, 0.52);
+  color: var(--app-ink-muted);
   font-size: 12px;
 }
 
 .playlist-table {
   overflow: hidden;
-  border: 1px solid rgba(196, 189, 255, 0.14);
-  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: var(--app-radius-xl);
   background:
-    radial-gradient(circle at 20% 60%, rgba(113, 255, 131, 0.08), transparent 20%),
-    radial-gradient(circle at 52% 18%, rgba(192, 81, 255, 0.12), transparent 20%),
-    linear-gradient(135deg, rgba(24, 21, 56, 0.88), rgba(12, 11, 42, 0.94));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 16px 34px rgba(7, 7, 28, 0.24);
+    radial-gradient(circle at 100% 0%, rgba(216, 168, 102, 0.04), transparent 24%),
+    linear-gradient(180deg, rgba(10, 33, 28, 0.34), rgba(5, 20, 17, 0.48));
+  box-shadow: 0 12px 30px rgba(0, 10, 7, 0.13);
 }
 
 .playlist-table__row {
@@ -889,14 +891,13 @@ onBeforeUnmount(() => {
 
 .playlist-table__row--head {
   min-height: 50px;
-  color: rgba(235, 240, 255, 0.44);
+  color: var(--app-ink-muted);
   font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   background:
-    linear-gradient(180deg, rgba(22, 18, 56, 0.96), rgba(12, 11, 40, 0.86)),
-    rgba(16, 15, 44, 0.9);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    linear-gradient(180deg, rgba(14, 43, 36, 0.34), rgba(7, 25, 21, 0.42)),
+    rgba(7, 25, 21, 0.32);
+  border-bottom: 1px solid rgba(226, 216, 184, 0.045);
 }
 
 .playlist-table__row--head .playlist-table__cell--numeric,
@@ -907,7 +908,7 @@ onBeforeUnmount(() => {
 
 .playlist-table__body .playlist-table__row {
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  color: rgba(246, 248, 255, 0.9);
+  color: var(--app-ink-soft);
 }
 
 .playlist-table__body .playlist-table__row:last-child {
@@ -922,19 +923,19 @@ onBeforeUnmount(() => {
 }
 
 .playlist-table__row--interactive:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.04);
 }
 
 .playlist-table__row--interactive:focus-visible {
   outline: none;
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  background: rgba(239, 229, 193, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(216, 168, 102, 0.18);
 }
 
 .playlist-table__row--active {
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.08)),
-    rgba(255, 255, 255, 0.04);
+    linear-gradient(90deg, rgba(216, 168, 102, 0.12), rgba(101, 142, 116, 0.08)),
+    rgba(239, 229, 193, 0.03);
 }
 
 .playlist-table__row--disabled {
@@ -951,7 +952,7 @@ onBeforeUnmount(() => {
 
 .playlist-table__cell--rank,
 .playlist-table__cell--numeric {
-  color: rgba(235, 240, 255, 0.56);
+  color: var(--app-ink-muted);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
@@ -978,7 +979,7 @@ onBeforeUnmount(() => {
   height: 42px;
   flex-shrink: 0;
   object-fit: cover;
-  border-radius: 14px;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.08);
 }
 
@@ -990,7 +991,7 @@ onBeforeUnmount(() => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: rgba(250, 252, 255, 0.96);
+  color: var(--app-ink);
   font-size: 14px;
   font-weight: 600;
 }
@@ -1001,7 +1002,7 @@ onBeforeUnmount(() => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: rgba(226, 233, 255, 0.56);
+  color: var(--app-ink-muted);
   font-size: 12px;
 }
 
@@ -1064,7 +1065,7 @@ onBeforeUnmount(() => {
   align-items: end;
   gap: 2px;
   height: 14px;
-  color: #ff72bb;
+  color: var(--app-accent-cool);
 }
 
 .playlist-table__equalizer span {
@@ -1098,7 +1099,7 @@ onBeforeUnmount(() => {
   place-items: center;
   min-height: 180px;
   padding: 24px;
-  color: rgba(234, 239, 255, 0.54);
+  color: var(--app-ink-muted);
   text-align: center;
 }
 
@@ -1164,7 +1165,7 @@ onBeforeUnmount(() => {
 
   .playlist-hero {
     padding: 20px;
-    border-radius: 28px;
+    border-radius: var(--app-radius-lg);
   }
 
   .playlist-hero__title {
@@ -1172,7 +1173,7 @@ onBeforeUnmount(() => {
   }
 
   .playlist-table {
-    border-radius: 24px;
+    border-radius: var(--app-radius-lg);
   }
 
   .playlist-table__row {

@@ -23,7 +23,7 @@ request() -> fetch() -> response.text() -> JSON.parse()
 现在变成：
 
 ```ts
-request() -> axios.request() -> response.data -> JSON.parse()
+request() -> 请求拦截器 -> axios.request() -> 响应拦截器 -> response.data
 ```
 
 为了让业务层不用改，`request` 仍然保留了这些能力：
@@ -33,6 +33,8 @@ request() -> axios.request() -> response.data -> JSON.parse()
 - `credentials: 'include'`：迁移成 axios 的 `withCredentials: true`。
 - `code !== 200`：仍然会按业务错误抛出。
 - 非 JSON 或 HTML 响应：仍然会给出更明确的错误提示。
+
+其中请求拦截器负责处理 URL、查询参数、请求头、JSON 请求体和 Cookie；响应拦截器负责解析 JSON、判断 HTTP 状态码、判断业务 `code`，最后只把业务数据交给页面代码。
 
 ## fetch 和 axios 的核心区别
 
@@ -175,7 +177,10 @@ axios.interceptors.request.use((config) => {
 })
 ```
 
-这个项目目前还没有必须使用拦截器的地方，所以这次没有额外加复杂逻辑。
+这个项目现在已经在 `src/utils/request.ts` 里使用了拦截器：
+
+- 请求拦截器：统一处理 `params`、`body`、`Content-Type`、`withCredentials`。
+- 响应拦截器：统一处理 JSON 解析、HTTP 错误、业务 `code` 错误和接口数据解包。
 
 ### 8. 流式读取不同
 

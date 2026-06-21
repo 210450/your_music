@@ -8,6 +8,11 @@ import { useAuthStore } from '@/stores/auth'
 const routes: Array<RouteRecordRaw> = [
   {
     path: '/',
+    name: 'player-entry',
+    component: () => import('@/views/PlayerEntry/index.vue'),
+  },
+  {
+    path: '/home',
     component: () => import('@/layout/MainLayout.vue'),
     children: [
       {
@@ -16,52 +21,52 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import('@/views/home/index.vue'),
       },
       {
-        path: 'playlist/:id',
+        path: '/playlist/:id',
         name: 'playlist-detail',
         component: () => import('@/views/Playlist/index.vue'),
       },
       {
-        path: 'artist/:id',
+        path: '/artist/:id',
         name: 'artist-detail',
         component: () => import('@/views/Artist/index.vue'),
       },
       {
-        path: 'album/:id',
+        path: '/album/:id',
         name: 'album-detail',
         component: () => import('@/views/Album/index.vue'),
       },
       {
-        path: 'search',
+        path: '/search',
         name: 'search',
         component: () => import('@/views/Search/index.vue'),
       },
       {
-        path: 'discover/:section',
+        path: '/discover/:section',
         name: 'home-discover',
         component: () => import('@/views/HomeDiscover/index.vue'),
       },
       {
-        path: 'mv',
+        path: '/mv',
         name: 'mv',
         component: () => import('@/views/Mv/index.vue'),
       },
       {
-        path: 'rankings',
+        path: '/rankings',
         name: 'rankings',
         component: () => import('@/views/Rankings/index.vue'),
       },
       {
-        path: 'mini-player',
+        path: '/mini-player',
         name: 'mini-player',
         component: () => import('@/views/MiniPlayer/index.vue'),
       },
       {
-        path: 'local-music',
+        path: '/local-music',
         name: 'local-music',
         component: () => import('@/views/LocalMusic/index.vue'),
       },
       {
-        path: 'favorite-music',
+        path: '/favorite-music',
         name: 'favorite-music',
         meta: {
           requiresAuth: true,
@@ -69,7 +74,7 @@ const routes: Array<RouteRecordRaw> = [
         component: () => import('@/views/FavoriteMusic/index.vue'),
       },
       {
-        path: 'settings',
+        path: '/settings',
         name: 'settings',
         component: () => import('@/views/Settings/index.vue'),
       },

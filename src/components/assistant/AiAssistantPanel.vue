@@ -260,7 +260,7 @@ watch(
           <div class="assistant-panel__title-row">
             <div class="assistant-panel__title">
               <AiSparkIcon class="assistant-panel__title-icon assistant-panel__title-icon--spark" />
-              <span>AI Music Assistant</span>
+              <span>AI 乐府助手</span>
             </div>
 
             <span class="assistant-panel__live">
@@ -268,7 +268,7 @@ watch(
               <span>{{ isSending ? '正在响应' : '在线待命' }}</span>
             </span>
           </div>
-          <p class="assistant-panel__subtitle">像控制台一样聊天，像播放器一样执行动作。</p>
+          <p class="assistant-panel__subtitle">听你一句烟雨心境，替你续上合适的旋律。</p>
         </div>
 
         <button class="assistant-panel__close" type="button" aria-label="关闭 AI 面板" @click="assistantStore.closePanel()">
@@ -324,10 +324,10 @@ watch(
         <div v-if="!hasMessages" class="assistant-panel__empty">
           <section class="assistant-panel__hero">
             <div class="assistant-panel__hero-copy">
-              <span class="assistant-panel__hero-eyebrow">SMART PLAYBACK</span>
-              <h3 class="assistant-panel__empty-title">从一句自然语言开始控制你的播放器</h3>
+              <span class="assistant-panel__hero-eyebrow">江南 AI</span>
+              <h3 class="assistant-panel__empty-title">从一句自然语言开始点歌</h3>
               <p class="assistant-panel__empty-copy">
-                找歌、直接播放、加入下一首，都会沿用当前播放器和真实搜索结果，不会脱离你现有页面。
+                找歌、播放、加入下一首，都会沿用当前播放器和真实搜索结果。
               </p>
             </div>
 
@@ -512,13 +512,13 @@ watch(
   padding: 16px;
   border-radius: 24px;
   background:
-    radial-gradient(circle at top right, rgba(91, 147, 255, 0.13), transparent 30%),
-    radial-gradient(circle at top left, rgba(243, 96, 218, 0.1), transparent 28%),
-    linear-gradient(180deg, rgba(11, 16, 46, 0.92), rgba(10, 18, 54, 0.9));
-  border: 1px solid rgba(214, 221, 255, 0.12);
+    radial-gradient(circle at top right, rgba(216, 168, 102, 0.08), transparent 30%),
+    radial-gradient(circle at top left, rgba(101, 142, 116, 0.1), transparent 28%),
+    linear-gradient(180deg, rgba(9, 35, 30, 0.56), rgba(5, 20, 17, 0.62));
+  border: 1px solid rgba(226, 216, 184, 0.085);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 24px 52px rgba(6, 10, 28, 0.3);
+    0 24px 52px rgba(0, 10, 7, 0.2);
   backdrop-filter: blur(20px);
   z-index: 7;
 }
@@ -560,7 +560,7 @@ watch(
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: #fff;
+  color: rgba(248, 241, 220, 0.96);
   font-size: 17px;
   font-weight: 700;
 }
@@ -573,7 +573,7 @@ watch(
   gap: 6px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
-  color: rgba(233, 239, 255, 0.74);
+  color: rgba(232, 224, 198, 0.72);
   font-size: 10px;
 }
 
@@ -581,8 +581,8 @@ watch(
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: linear-gradient(180deg, #66d8ff, #b65dff);
-  box-shadow: 0 0 0 3px rgba(121, 155, 255, 0.12);
+  background: linear-gradient(180deg, #d6a866, #85a992);
+  box-shadow: 0 0 0 3px rgba(216, 168, 102, 0.11);
 }
 
 .assistant-panel__title-icon,
@@ -607,7 +607,7 @@ watch(
 .assistant-panel__empty-copy,
 .assistant-panel__status {
   margin: 0;
-  color: rgba(220, 228, 255, 0.64);
+  color: rgba(186, 198, 178, 0.7);
   font-size: 11px;
   line-height: 1.55;
 }
@@ -651,7 +651,7 @@ watch(
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.055);
-  color: rgba(245, 247, 255, 0.84);
+  color: rgba(232, 224, 198, 0.84);
 }
 
 .assistant-panel__context-icon {
@@ -660,8 +660,8 @@ watch(
   display: inline-grid;
   place-items: center;
   border-radius: 50%;
-  background: rgba(126, 107, 255, 0.12);
-  color: rgba(227, 234, 255, 0.82);
+  background: rgba(216, 168, 102, 0.1);
+  color: rgba(248, 241, 220, 0.82);
 }
 
 .assistant-panel__context-copy {
@@ -671,13 +671,13 @@ watch(
 }
 
 .assistant-panel__context-label {
-  color: rgba(219, 228, 255, 0.46);
+  color: rgba(180, 192, 174, 0.5);
   font-size: 10px;
 }
 
 .assistant-panel__context-value {
   overflow: hidden;
-  color: rgba(248, 250, 255, 0.9);
+  color: rgba(248, 241, 220, 0.9);
   font-size: 11px;
   font-weight: 700;
   text-overflow: ellipsis;
@@ -702,7 +702,7 @@ watch(
   border-radius: 999px;
   border: 0;
   background: rgba(255, 255, 255, 0.055);
-  color: rgba(245, 247, 255, 0.84);
+  color: rgba(232, 224, 198, 0.84);
   font-size: 11px;
 }
 
@@ -726,7 +726,7 @@ watch(
 }
 
 .assistant-panel__mini-action--ghost {
-  color: rgba(219, 228, 255, 0.64);
+  color: rgba(186, 198, 178, 0.68);
 }
 
 .assistant-panel__mini-action-icon {
@@ -768,8 +768,8 @@ watch(
   gap: 14px;
   border-radius: 20px;
   background:
-    radial-gradient(circle at top left, rgba(238, 101, 221, 0.15), transparent 28%),
-    radial-gradient(circle at bottom right, rgba(88, 150, 255, 0.16), transparent 30%),
+    radial-gradient(circle at top left, rgba(216, 168, 102, 0.08), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(101, 142, 116, 0.09), transparent 30%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -777,7 +777,7 @@ watch(
 .assistant-panel__hero-eyebrow,
 .assistant-panel__spotlight-label,
 .assistant-panel__bubble-label {
-  color: rgba(224, 231, 255, 0.5);
+  color: rgba(180, 192, 174, 0.5);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -786,7 +786,7 @@ watch(
 
 .assistant-panel__empty-title {
   margin: 6px 0 0;
-  color: #fff;
+  color: rgba(248, 241, 220, 0.96);
   font-size: 18px;
   font-weight: 700;
 }
@@ -807,10 +807,10 @@ watch(
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: rgba(118, 92, 255, 0.1);
+  background: rgba(216, 168, 102, 0.08);
   box-shadow:
-    inset 0 0 0 1px rgba(177, 156, 255, 0.14),
-    0 12px 24px rgba(94, 81, 204, 0.18);
+    inset 0 0 0 1px rgba(226, 216, 184, 0.12),
+    0 12px 24px rgba(0, 10, 7, 0.12);
 }
 
 .assistant-panel__hero-icon {
@@ -849,7 +849,7 @@ watch(
   object-fit: cover;
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)),
-    linear-gradient(135deg, rgba(243, 96, 218, 0.28), rgba(89, 151, 255, 0.28));
+    linear-gradient(135deg, rgba(216, 168, 102, 0.16), rgba(101, 142, 116, 0.16));
 }
 
 .assistant-panel__spotlight-cover img {
@@ -876,14 +876,14 @@ watch(
 
 .assistant-panel__spotlight-title {
   margin-top: 5px;
-  color: rgba(248, 250, 255, 0.96);
+  color: rgba(248, 241, 220, 0.96);
   font-size: 14px;
   font-weight: 700;
 }
 
 .assistant-panel__spotlight-meta {
   margin-top: 4px;
-  color: rgba(220, 228, 255, 0.62);
+  color: rgba(186, 198, 178, 0.68);
   font-size: 11px;
 }
 
@@ -902,7 +902,7 @@ watch(
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03)),
     rgba(255, 255, 255, 0.03);
-  color: rgba(248, 250, 255, 0.92);
+  color: rgba(232, 224, 198, 0.86);
   font-size: 12px;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -924,7 +924,7 @@ watch(
 
 .assistant-panel__prompt-icon,
 .assistant-panel__prompt-arrow {
-  color: rgba(238, 244, 255, 0.92);
+  color: rgba(216, 168, 102, 0.86);
 }
 
 .assistant-panel__prompt-icon--spark {
@@ -964,15 +964,15 @@ watch(
   align-items: center;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.06);
-  color: rgba(228, 235, 255, 0.7);
+  color: rgba(232, 224, 198, 0.68);
   font-size: 10px;
 }
 
 .assistant-panel__message:not(.assistant-panel__message--assistant) .assistant-panel__bubble {
   max-width: 86%;
   background:
-    linear-gradient(180deg, rgba(94, 154, 255, 0.24), rgba(94, 154, 255, 0.12)),
-    rgba(31, 69, 137, 0.3);
+    linear-gradient(180deg, rgba(216, 168, 102, 0.13), rgba(101, 142, 116, 0.075)),
+    rgba(7, 25, 21, 0.26);
 }
 
 .assistant-panel__message--assistant .assistant-panel__bubble {
@@ -983,13 +983,13 @@ watch(
 }
 
 .assistant-panel__message--error .assistant-panel__bubble {
-  background: rgba(255, 112, 148, 0.12);
-  border-color: rgba(255, 162, 186, 0.16);
+  background: rgba(120, 61, 54, 0.18);
+  border-color: rgba(230, 168, 142, 0.16);
 }
 
 .assistant-panel__text {
   margin: 0;
-  color: rgba(246, 249, 255, 0.94);
+  color: rgba(248, 241, 220, 0.94);
   font-size: 13px;
   line-height: 1.58;
   white-space: pre-wrap;
@@ -1011,7 +1011,7 @@ watch(
 }
 
 .assistant-panel__song-rank {
-  color: rgba(220, 228, 255, 0.42);
+  color: rgba(180, 192, 174, 0.46);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   align-self: center;
@@ -1037,20 +1037,20 @@ watch(
 }
 
 .assistant-panel__song-name {
-  color: rgba(248, 250, 255, 0.96);
+  color: rgba(248, 241, 220, 0.96);
   font-size: 12px;
   font-weight: 700;
 }
 
 .assistant-panel__song-meta {
   margin-top: 4px;
-  color: rgba(220, 228, 255, 0.62);
+  color: rgba(186, 198, 178, 0.68);
   font-size: 11px;
 }
 
 .assistant-panel__song-submeta {
   margin-top: 4px;
-  color: rgba(203, 214, 255, 0.46);
+  color: rgba(180, 192, 174, 0.46);
   font-size: 10px;
 }
 
@@ -1078,8 +1078,8 @@ watch(
   gap: 6px;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(94, 154, 255, 0.94), rgba(232, 90, 216, 0.92));
-  color: #fff;
+  background: linear-gradient(135deg, rgba(216, 168, 102, 0.82), rgba(111, 142, 114, 0.72));
+  color: #10221c;
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
@@ -1123,7 +1123,7 @@ watch(
 }
 
 .assistant-panel__composer-field:focus-within {
-  border-color: rgba(151, 184, 255, 0.28);
+  border-color: rgba(216, 168, 102, 0.2);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
@@ -1133,14 +1133,14 @@ watch(
   resize: none;
   border: 0;
   background: transparent;
-  color: #fff;
+  color: rgba(248, 241, 220, 0.94);
   outline: none;
   font-size: 13px;
   line-height: 1.55;
 }
 
 .assistant-panel__composer-input::placeholder {
-  color: rgba(220, 228, 255, 0.52);
+  color: rgba(180, 192, 174, 0.58);
 }
 
 .assistant-panel__composer-button:disabled {
@@ -1173,6 +1173,253 @@ watch(
   to {
     transform: rotate(360deg);
   }
+}
+
+/* Jiangnan Yuefu AI drawer skin. Keeps the assistant functional while blending it into the rainy-water-town background. */
+.assistant-panel {
+  overflow: hidden;
+  border: 1px solid rgba(226, 216, 184, 0.085);
+  background:
+    radial-gradient(circle at 78% 6%, rgba(216, 168, 102, 0.08), transparent 30%),
+    radial-gradient(circle at 18% 90%, rgba(126, 154, 130, 0.1), transparent 34%),
+    linear-gradient(180deg, rgba(9, 35, 30, 0.56), rgba(5, 20, 17, 0.62)),
+    url('/jiangnan/jiangnan-banner-3.png') center / cover;
+  box-shadow:
+    inset 0 1px 0 rgba(248, 238, 211, 0.045),
+    -18px 22px 54px rgba(0, 10, 7, 0.2);
+  backdrop-filter: blur(22px) saturate(0.86);
+  isolation: isolate;
+}
+
+.assistant-panel::before {
+  inset: 0;
+  height: auto;
+  left: 0;
+  right: 0;
+  background:
+    linear-gradient(90deg, rgba(248, 238, 211, 0.035), transparent 18%, transparent 82%, rgba(248, 238, 211, 0.025)),
+    repeating-linear-gradient(112deg, rgba(248, 238, 211, 0.025) 0 1px, transparent 1px 52px),
+    linear-gradient(180deg, rgba(3, 13, 11, 0.06), rgba(3, 13, 11, 0.22));
+  opacity: 0.76;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.assistant-panel::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 42%;
+  background:
+    linear-gradient(180deg, transparent, rgba(3, 13, 11, 0.18)),
+    linear-gradient(90deg, transparent, rgba(216, 168, 102, 0.055) 68%, transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.assistant-panel__header,
+.assistant-panel__context-row,
+.assistant-panel__body,
+.assistant-panel__composer,
+.assistant-panel__status {
+  position: relative;
+  z-index: 1;
+}
+
+.assistant-panel__title {
+  color: rgba(248, 241, 220, 0.96);
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.assistant-panel__subtitle,
+.assistant-panel__empty-copy,
+.assistant-panel__status,
+.assistant-panel__spotlight-meta,
+.assistant-panel__song-meta {
+  color: rgba(186, 198, 178, 0.7);
+}
+
+.assistant-panel__live,
+.assistant-panel__route-pill,
+.assistant-panel__mini-action,
+.assistant-panel__context-card,
+.assistant-panel__hero,
+.assistant-panel__spotlight,
+.assistant-panel__prompt,
+.assistant-panel__bubble,
+.assistant-panel__song-card,
+.assistant-panel__composer-field {
+  border: 1px solid rgba(226, 216, 184, 0.07);
+  background:
+    linear-gradient(180deg, rgba(248, 238, 211, 0.048), rgba(248, 238, 211, 0.018)),
+    rgba(7, 25, 21, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(248, 238, 211, 0.032),
+    0 10px 24px rgba(0, 10, 7, 0.08);
+}
+
+.assistant-panel__live {
+  color: rgba(232, 224, 198, 0.72);
+}
+
+.assistant-panel__live-dot {
+  background: #d6a866;
+  box-shadow:
+    0 0 0 3px rgba(216, 168, 102, 0.11),
+    0 0 12px rgba(216, 168, 102, 0.24);
+}
+
+.assistant-panel__close {
+  border: 1px solid rgba(226, 216, 184, 0.075);
+  background: rgba(239, 229, 193, 0.04);
+  color: rgba(232, 224, 198, 0.82);
+}
+
+.assistant-panel__close:hover {
+  background: rgba(239, 229, 193, 0.07);
+}
+
+.assistant-panel__context-icon,
+.assistant-panel__hero-core {
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 246, 220, 0.2), transparent 42%),
+    linear-gradient(135deg, rgba(216, 168, 102, 0.18), rgba(101, 142, 116, 0.14));
+  color: rgba(248, 241, 220, 0.86);
+  box-shadow: inset 0 0 0 1px rgba(226, 216, 184, 0.08);
+}
+
+.assistant-panel__context-label,
+.assistant-panel__hero-eyebrow,
+.assistant-panel__spotlight-label,
+.assistant-panel__bubble-label,
+.assistant-panel__song-rank,
+.assistant-panel__song-submeta {
+  color: rgba(180, 192, 174, 0.5);
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+.assistant-panel__context-value,
+.assistant-panel__empty-title,
+.assistant-panel__spotlight-title,
+.assistant-panel__song-name,
+.assistant-panel__text {
+  color: rgba(248, 241, 220, 0.94);
+}
+
+.assistant-panel__hero {
+  grid-template-columns: minmax(0, 1fr) 84px;
+  background:
+    radial-gradient(circle at 82% 16%, rgba(216, 168, 102, 0.08), transparent 32%),
+    radial-gradient(circle at 12% 100%, rgba(101, 142, 116, 0.09), transparent 34%),
+    linear-gradient(180deg, rgba(248, 238, 211, 0.045), rgba(248, 238, 211, 0.016)),
+    rgba(7, 25, 21, 0.22);
+}
+
+.assistant-panel__empty-title {
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.assistant-panel__hero-art {
+  width: 84px;
+  height: 84px;
+}
+
+.assistant-panel__hero-ring {
+  border-color: rgba(226, 216, 184, 0.12);
+}
+
+.assistant-panel__spotlight-cover {
+  border: 1px solid rgba(226, 216, 184, 0.08);
+  background:
+    linear-gradient(180deg, rgba(7, 25, 21, 0.08), rgba(3, 13, 11, 0.24)),
+    url('/jiangnan/jiangnan-cover-bridge.png') center / cover;
+  box-shadow: 0 8px 18px rgba(0, 10, 7, 0.12);
+}
+
+.assistant-panel__prompt {
+  border-radius: 15px;
+  color: rgba(232, 224, 198, 0.86);
+}
+
+.assistant-panel__prompt:hover {
+  background:
+    linear-gradient(180deg, rgba(248, 238, 211, 0.07), rgba(248, 238, 211, 0.026)),
+    rgba(7, 25, 21, 0.28);
+}
+
+.assistant-panel__prompt-icon,
+.assistant-panel__prompt-arrow,
+.assistant-panel__chip-icon {
+  color: rgba(216, 168, 102, 0.86);
+}
+
+.assistant-panel__message:not(.assistant-panel__message--assistant) .assistant-panel__bubble {
+  background:
+    linear-gradient(180deg, rgba(216, 168, 102, 0.13), rgba(101, 142, 116, 0.075)),
+    rgba(7, 25, 21, 0.26);
+  border-color: rgba(226, 216, 184, 0.085);
+}
+
+.assistant-panel__message--assistant .assistant-panel__bubble {
+  background:
+    linear-gradient(180deg, rgba(248, 238, 211, 0.045), rgba(248, 238, 211, 0.018)),
+    rgba(7, 25, 21, 0.22);
+}
+
+.assistant-panel__bubble-badge {
+  background: rgba(239, 229, 193, 0.045);
+  color: rgba(232, 224, 198, 0.68);
+}
+
+.assistant-panel__message--error .assistant-panel__bubble {
+  background: rgba(120, 61, 54, 0.18);
+  border-color: rgba(230, 168, 142, 0.16);
+}
+
+.assistant-panel__song-cover {
+  border: 1px solid rgba(226, 216, 184, 0.08);
+  box-shadow: 0 6px 14px rgba(0, 10, 7, 0.12);
+}
+
+.assistant-panel__song-button,
+.assistant-panel__footer-button,
+.assistant-panel__composer-button {
+  background:
+    radial-gradient(circle at 24% 16%, rgba(255, 246, 220, 0.16), transparent 34%),
+    linear-gradient(135deg, rgba(216, 168, 102, 0.82), rgba(111, 142, 114, 0.72));
+  color: #10221c;
+  box-shadow: 0 10px 20px rgba(216, 168, 102, 0.1);
+}
+
+.assistant-panel__song-button--ghost,
+.assistant-panel__footer-button--ghost,
+.assistant-panel__composer-button--ghost,
+.assistant-panel__mini-action--ghost {
+  background: rgba(239, 229, 193, 0.04);
+  color: rgba(232, 224, 198, 0.72);
+}
+
+.assistant-panel__composer-field:focus-within {
+  border-color: rgba(216, 168, 102, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(248, 238, 211, 0.045),
+    0 0 0 1px rgba(216, 168, 102, 0.04);
+}
+
+.assistant-panel__composer-input {
+  color: rgba(248, 241, 220, 0.94);
+}
+
+.assistant-panel__composer-input::placeholder {
+  color: rgba(180, 192, 174, 0.58);
+}
+
+.assistant-panel__body::-webkit-scrollbar-thumb {
+  background: rgba(216, 168, 102, 0.22);
+  background-clip: padding-box;
 }
 
 @media (max-width: 960px) {

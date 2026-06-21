@@ -1,7 +1,61 @@
 import { createRequire } from 'node:module'
 
+import { NCM_RANDOM_CN_IP, NCM_REAL_IP } from '../config.js'
+import { HttpError } from '../utils/http.js'
+
 const require = createRequire(import.meta.url)
 const ncmEnhanced = require('../../../api-enhanced/main.js')
+
+function withNcmLoginOptions(options = {}) {
+  return {
+    ...options,
+    ...(NCM_REAL_IP ? { realIP: NCM_REAL_IP } : {}),
+    ...(NCM_RANDOM_CN_IP ? { randomCNIP: true } : {}),
+  }
+}
+
+function withMobileLoginOptions(options = {}) {
+  return {
+    ...options,
+    os: options.os || 'iphone',
+  }
+}
+
+function getUpstreamBody(source) {
+  return source?.body ?? source?.response?.body ?? source?.response?.data ?? source?.data ?? null
+}
+
+function getUpstreamCode(body, fallbackStatus = 0) {
+  return Number(body?.code ?? body?.status ?? fallbackStatus) || 0
+}
+
+function getUpstreamMessage(body, fallbackMessage = '') {
+  return String(body?.message ?? body?.msg ?? fallbackMessage).trim()
+}
+
+function toNcmHttpError(error, fallbackMessage) {
+  const body = getUpstreamBody(error)
+  const code = getUpstreamCode(body, error?.status)
+  const message = getUpstreamMessage(body, error?.message || fallbackMessage) || fallbackMessage
+  const redirectUrl = String(body?.redirectUrl ?? '').trim()
+  const isRiskMessage = /安全风险|设备异常|环境异常|风险|频繁/.test(message)
+  const isCaptchaMessage = /验证码/.test(message)
+  const status = code === 10004 || isRiskMessage ? 403 : isCaptchaMessage ? 400 : code >= 400 && code < 500 ? 400 : 502
+
+  return new HttpError(status, message, {
+    code: code || undefined,
+    loginType: body?.loginType,
+    redirectUrl: redirectUrl || undefined,
+  })
+}
+
+async function callNcm(request, fallbackMessage) {
+  try {
+    return await request()
+  } catch (error) {
+    throw toNcmHttpError(error, fallbackMessage)
+  }
+}
 
 function getRawCookie(result) {
   const bodyCookie = typeof result?.body?.cookie === 'string' ? result.body.cookie.trim() : ''
@@ -51,6 +105,15 @@ function getQrStatusMessage(statusCode, fallbackMessage = '') {
   }
 }
 
+function assertNcmSuccess(result, fallbackMessage) {
+  const body = result?.body ?? {}
+  const code = getUpstreamCode(body)
+
+  if (code >= 400 || code === 10004) {
+    throw toNcmHttpError(result, fallbackMessage)
+  }
+}
+
 function normalizeCellphone(value) {
   const digits = String(value ?? '').trim().replace(/\D/g, '')
 
@@ -66,7 +129,12 @@ function normalizeCellphone(value) {
 }
 
 export async function createLoginQrKey(options = {}) {
-  const result = await ncmEnhanced.login_qr_key(options)
+  const loginOptions = withNcmLoginOptions(options)
+  const result = await callNcm(
+    () => ncmEnhanced.login_qr_key(loginOptions),
+    '登录二维码生成失败，请稍后重试',
+  )
+  assertNcmSuccess(result, '登录二维码生成失败，请稍后重试')
   const data = result?.body?.data ?? result?.body ?? {}
   const key = String(data.unikey ?? '').trim()
 
@@ -81,19 +149,23 @@ export async function createLoginQrKey(options = {}) {
 }
 
 export async function createLoginQrCode(options = {}) {
-  const { key, qrimg = true, platform = 'pc' } = options
+  const { key, qrimg = true, platform = 'web' } = options
   const safeKey = String(key ?? '').trim()
 
   if (!safeKey) {
     throw new Error('key is required')
   }
 
-  const result = await ncmEnhanced.login_qr_create({
-    ...options,
-    key: safeKey,
-    qrimg,
-    platform,
-  })
+  const result = await callNcm(
+    () => ncmEnhanced.login_qr_create(withNcmLoginOptions({
+      ...options,
+      key: safeKey,
+      qrimg,
+      platform,
+    })),
+    '登录二维码生成失败，请稍后重试',
+  )
+  assertNcmSuccess(result, '登录二维码生成失败，请稍后重试')
 
   const data = result?.body?.data ?? {}
   const qrUrl = String(data.qrurl ?? '').trim()
@@ -119,10 +191,13 @@ export async function checkLoginQrStatus(options = {}) {
     throw new Error('key is required')
   }
 
-  const result = await ncmEnhanced.login_qr_check({
-    ...options,
-    key: safeKey,
-  })
+  const result = await callNcm(
+    () => ncmEnhanced.login_qr_check(withNcmLoginOptions({
+      ...options,
+      key: safeKey,
+    })),
+    '登录状态检查失败，请稍后重试',
+  )
 
   const body = result?.body ?? {}
   const statusCode = Number(body.code ?? 0) || 0
@@ -137,10 +212,14 @@ export async function checkLoginQrStatus(options = {}) {
 }
 
 export async function getLoginSession(options = {}) {
-  const result = await ncmEnhanced.login_status({
-    ...options,
-    timestamp: options.timestamp ?? Date.now(),
-  })
+  const result = await callNcm(
+    () => ncmEnhanced.login_status(withNcmLoginOptions({
+      ...options,
+      timestamp: options.timestamp ?? Date.now(),
+    })),
+    '登录态同步失败，请重新登录',
+  )
+  assertNcmSuccess(result, '登录态同步失败，请重新登录')
   const payload = result?.body?.data ?? result?.body ?? {}
   const profile = normalizeUserProfile(payload)
 
@@ -153,21 +232,26 @@ export async function getLoginSession(options = {}) {
 export async function loginWithCellphone(options = {}) {
   const phone = normalizeCellphone(options.phone)
   const captcha = String(options.captcha ?? '').trim()
+  const countrycode = String(options.countrycode ?? '86').trim() || '86'
 
   if (!phone || !captcha) {
     throw new Error('phone and captcha are required')
   }
 
-  const result = await ncmEnhanced.login_cellphone({
-    ...options,
-    phone,
-    captcha,
-  })
+  const result = await callNcm(
+    () => ncmEnhanced.login_cellphone(withNcmLoginOptions(withMobileLoginOptions({
+      ...options,
+      phone,
+      captcha,
+      countrycode,
+    }))),
+    '登录失败，请稍后再试',
+  )
 
   const code = Number(result?.body?.code ?? 0) || 0
 
   if (code !== 200) {
-    throw new Error(String(result?.body?.message ?? '登录失败，请检查手机号和验证码'))
+    throw toNcmHttpError(result, '登录失败，请检查手机号和验证码')
   }
 
   const cookie = getRawCookie(result)
@@ -190,19 +274,24 @@ export async function loginWithCellphone(options = {}) {
 
 export async function sendCellphoneCaptcha(options = {}) {
   const phone = normalizeCellphone(options.phone)
+  const ctcode = String(options.ctcode ?? '86').trim() || '86'
 
   if (!phone) {
     throw new Error('phone is required')
   }
 
-  const result = await ncmEnhanced.captcha_sent({
-    ...options,
-    phone,
-  })
+  const result = await callNcm(
+    () => ncmEnhanced.captcha_sent(withNcmLoginOptions({
+      ...options,
+      phone,
+      ctcode,
+    })),
+    '验证码发送失败，请稍后再试',
+  )
   const code = Number(result?.body?.code ?? 0) || 0
 
   if (code !== 200) {
-    throw new Error(String(result?.body?.message ?? '验证码发送失败，请稍后再试'))
+    throw toNcmHttpError(result, '验证码发送失败，请稍后再试')
   }
 
   return {
@@ -212,7 +301,7 @@ export async function sendCellphoneCaptcha(options = {}) {
 
 export async function logoutSession(options = {}) {
   try {
-    await ncmEnhanced.logout(options)
+    await ncmEnhanced.logout(withNcmLoginOptions(options))
   } catch {
     // 本地退出时，以清除当前站点 cookie 为主；上游退出失败不阻塞前端流程。
   }

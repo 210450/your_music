@@ -58,6 +58,9 @@ export const COOKIE_SECURE =
 export const COOKIE_SAME_SITE = COOKIE_SECURE ? 'none' : 'lax'
 
 export const NCM_BASE_URL = process.env.NCM_API_BASE_URL ?? 'http://127.0.0.1:3000'
+export const NCM_REAL_IP = String(process.env.NCM_REAL_IP ?? '').trim()
+export const NCM_RANDOM_CN_IP =
+  String(process.env.NCM_RANDOM_CN_IP ?? '').trim().toLowerCase() === 'true'
 export const DASHSCOPE_API_KEY = process.env.DASHSCOPE_API_KEY ?? ''
 export const AI_BASE_URL = process.env.AI_BASE_URL ?? 'https://dashscope.aliyuncs.com/compatible-mode/v1'
 export const AI_MODEL = process.env.AI_MODEL ?? 'deepseek-v4-pro'

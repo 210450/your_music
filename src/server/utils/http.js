@@ -1,8 +1,9 @@
 export class HttpError extends Error {
-  constructor(status, message) {
+  constructor(status, message, data = null) {
     super(message)
     this.name = 'HttpError'
     this.status = status
+    this.data = data
   }
 }
 
@@ -22,7 +23,7 @@ export function sendError(res, error) {
   if (error instanceof HttpError) {
     res.status(error.status).json({
       code: error.status,
-      data: null,
+      data: error.data ?? null,
       message: error.message,
     })
     return

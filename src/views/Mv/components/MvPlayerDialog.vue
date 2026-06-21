@@ -624,9 +624,9 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 20% 16%, rgba(255, 89, 214, 0.18), transparent 24%),
-    radial-gradient(circle at 80% 12%, rgba(51, 155, 255, 0.22), transparent 26%),
-    rgba(5, 7, 18, 0.76);
+    radial-gradient(circle at 20% 16%, rgba(216, 179, 108, 0.13), transparent 24%),
+    radial-gradient(circle at 80% 12%, rgba(115, 153, 117, 0.16), transparent 26%),
+    rgba(3, 14, 12, 0.78);
   backdrop-filter: blur(18px);
 }
 
@@ -640,15 +640,16 @@ onBeforeUnmount(() => {
   grid-template-columns: minmax(0, 1.55fr) 340px;
   gap: 18px;
   padding: 18px;
-  border-radius: 30px;
-  border: 1px solid rgba(211, 204, 255, 0.14);
+  border-radius: 18px;
+  border: 1px solid rgba(229, 213, 171, 0.14);
   background:
-    radial-gradient(circle at 14% 12%, rgba(229, 64, 255, 0.14), transparent 24%),
-    radial-gradient(circle at 80% 18%, rgba(63, 168, 255, 0.18), transparent 26%),
-    linear-gradient(135deg, rgba(27, 15, 72, 0.98), rgba(14, 20, 63, 0.98));
+    radial-gradient(circle at 14% 12%, rgba(216, 179, 108, 0.12), transparent 24%),
+    radial-gradient(circle at 80% 18%, rgba(115, 153, 117, 0.14), transparent 26%),
+    linear-gradient(135deg, rgba(8, 34, 29, 0.98), rgba(4, 18, 16, 0.98));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(239, 229, 193, 0.08),
     0 28px 64px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(18px);
 }
 
 .mv-dialog__close {
@@ -664,8 +665,8 @@ onBeforeUnmount(() => {
   justify-content: center;
   border: 0;
   border-radius: 999px;
-  background: rgba(10, 12, 26, 0.6);
-  color: rgba(250, 250, 255, 0.9);
+  background: rgba(3, 14, 12, 0.62);
+  color: rgba(248, 238, 211, 0.9);
   cursor: pointer;
 }
 
@@ -681,9 +682,9 @@ onBeforeUnmount(() => {
   gap: 16px;
   min-width: 0;
   padding: 18px;
-  border-radius: 24px;
-  background: rgba(7, 10, 24, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  background: rgba(5, 23, 20, 0.72);
+  border: 1px solid rgba(229, 213, 171, 0.1);
 }
 
 .mv-dialog__comments-head {
@@ -694,7 +695,7 @@ onBeforeUnmount(() => {
 }
 
 .mv-dialog__comments-total {
-  color: rgba(223, 229, 255, 0.6);
+  color: rgba(206, 219, 201, 0.6);
   font-size: 12px;
 }
 
@@ -708,9 +709,9 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 24px;
-  background: rgba(7, 10, 24, 0.72);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  background: rgba(5, 23, 20, 0.72);
+  border: 1px solid rgba(229, 213, 171, 0.1);
 }
 
 .mv-dialog__video-wrap {
@@ -724,7 +725,7 @@ onBeforeUnmount(() => {
   width: 100%;
   height: 100%;
   display: block;
-  background: #03040a;
+  background: #020807;
   cursor: pointer;
 }
 
@@ -739,8 +740,9 @@ onBeforeUnmount(() => {
   justify-content: center;
   border: 0;
   border-radius: 999px;
-  background: rgba(8, 10, 22, 0.72);
-  color: #fff;
+  border: 1px solid rgba(239, 229, 193, 0.24);
+  background: rgba(8, 34, 29, 0.62);
+  color: rgba(248, 238, 211, 0.96);
   cursor: pointer;
   box-shadow: 0 18px 34px rgba(0, 0, 0, 0.28);
   backdrop-filter: blur(12px);
@@ -759,14 +761,14 @@ onBeforeUnmount(() => {
   display: grid;
   place-items: center;
   padding: 24px;
-  color: rgba(243, 246, 255, 0.78);
+  color: rgba(232, 221, 191, 0.78);
   text-align: center;
 }
 
 .mv-dialog__video-placeholder {
   position: relative;
   background:
-    linear-gradient(135deg, rgba(42, 19, 84, 0.96), rgba(18, 28, 72, 0.96));
+    linear-gradient(135deg, rgba(13, 47, 39, 0.96), rgba(5, 22, 19, 0.96));
   background-position: center;
   background-size: cover;
   overflow: hidden;
@@ -776,8 +778,8 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(7, 8, 22, 0.18), rgba(7, 8, 22, 0.72)),
-    radial-gradient(circle at 50% 22%, rgba(255, 255, 255, 0.12), transparent 26%);
+    linear-gradient(180deg, rgba(4, 16, 14, 0.18), rgba(4, 16, 14, 0.72)),
+    radial-gradient(circle at 50% 22%, rgba(239, 229, 193, 0.12), transparent 26%);
 }
 
 .mv-dialog__video-placeholder span {
@@ -786,7 +788,7 @@ onBeforeUnmount(() => {
 }
 
 .mv-dialog__error {
-  color: #ffd8e6;
+  color: #ffd0d8;
 }
 
 .mv-dialog__timeline {
@@ -795,9 +797,9 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 12px;
   padding: 12px 16px 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(229, 213, 171, 0.1);
   background:
-    linear-gradient(180deg, rgba(12, 15, 34, 0.78), rgba(9, 12, 27, 0.94));
+    linear-gradient(180deg, rgba(10, 34, 29, 0.78), rgba(5, 21, 18, 0.94));
 }
 
 .mv-dialog__transport {
@@ -807,12 +809,13 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 0;
+  border: 1px solid rgba(249, 224, 159, 0.2);
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 91, 190, 0.96), rgba(152, 83, 255, 0.92));
-  color: #fff;
+  background:
+    linear-gradient(180deg, rgba(232, 194, 111, 0.96), rgba(146, 113, 67, 0.92));
+  color: #10221c;
   cursor: pointer;
-  box-shadow: 0 10px 22px rgba(189, 73, 244, 0.28);
+  box-shadow: 0 10px 22px rgba(216, 179, 108, 0.2);
 }
 
 .mv-dialog__transport-icon {
@@ -825,7 +828,7 @@ onBeforeUnmount(() => {
 }
 
 .mv-dialog__time {
-  color: rgba(241, 245, 255, 0.76);
+  color: rgba(232, 221, 191, 0.76);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
@@ -840,10 +843,10 @@ onBeforeUnmount(() => {
   background:
     linear-gradient(
       90deg,
-      rgba(255, 118, 209, 0.96) 0%,
-      rgba(157, 110, 255, 0.96) var(--mv-progress),
-      rgba(255, 255, 255, 0.16) var(--mv-progress),
-      rgba(255, 255, 255, 0.16) 100%
+      rgba(185, 196, 161, 0.96) 0%,
+      rgba(216, 168, 102, 0.96) var(--mv-progress),
+      rgba(239, 229, 193, 0.16) var(--mv-progress),
+      rgba(239, 229, 193, 0.16) 100%
     );
 }
 
@@ -853,8 +856,8 @@ onBeforeUnmount(() => {
   height: 12px;
   border: 0;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 3px rgba(240, 77, 255, 0.22);
+  background: #f6e6bd;
+  box-shadow: 0 0 0 3px rgba(216, 168, 102, 0.22);
 }
 
 .mv-dialog__range::-moz-range-thumb {
@@ -862,8 +865,8 @@ onBeforeUnmount(() => {
   height: 12px;
   border: 0;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 0 3px rgba(240, 77, 255, 0.22);
+  background: #f6e6bd;
+  box-shadow: 0 0 0 3px rgba(216, 168, 102, 0.22);
 }
 
 .mv-dialog__meta {
@@ -874,7 +877,7 @@ onBeforeUnmount(() => {
 }
 
 .mv-dialog__eyebrow {
-  color: rgba(214, 222, 255, 0.58);
+  color: rgba(206, 219, 201, 0.58);
   font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -882,15 +885,15 @@ onBeforeUnmount(() => {
 
 .mv-dialog__title {
   margin: 0;
-  color: rgba(251, 251, 255, 0.98);
+  color: rgba(248, 238, 211, 0.98);
   font-size: clamp(28px, 3.4vw, 38px);
   line-height: 1.05;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
 }
 
 .mv-dialog__artist {
   margin: -6px 0 0;
-  color: rgba(232, 237, 255, 0.7);
+  color: rgba(232, 221, 191, 0.7);
   font-size: 14px;
 }
 
@@ -907,9 +910,9 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 7px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: rgba(247, 247, 255, 0.88);
+  background: rgba(239, 229, 193, 0.08);
+  border: 1px solid rgba(229, 213, 171, 0.12);
+  color: rgba(248, 238, 211, 0.88);
   font-size: 12px;
 }
 
@@ -922,13 +925,14 @@ onBeforeUnmount(() => {
 
 .mv-dialog__action-pill--button:hover {
   transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(239, 229, 193, 0.12);
 }
 
 .mv-dialog__action-pill--active {
-  background: linear-gradient(90deg, rgba(255, 74, 184, 0.92), rgba(175, 84, 255, 0.9));
-  border-color: rgba(255, 255, 255, 0.16);
-  color: #fff;
+  background:
+    linear-gradient(90deg, rgba(232, 194, 111, 0.95), rgba(155, 175, 117, 0.92));
+  border-color: rgba(249, 224, 159, 0.22);
+  color: #10221c;
 }
 
 .mv-dialog__action-icon {
@@ -942,7 +946,7 @@ onBeforeUnmount(() => {
 }
 
 .mv-dialog__section-title {
-  color: rgba(224, 232, 255, 0.58);
+  color: rgba(206, 219, 201, 0.58);
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -957,10 +961,10 @@ onBeforeUnmount(() => {
 .mv-dialog__resolution {
   min-height: 34px;
   padding: 0 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(229, 213, 171, 0.12);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(233, 238, 255, 0.78);
+  background: rgba(239, 229, 193, 0.05);
+  color: rgba(232, 221, 191, 0.78);
   cursor: pointer;
 }
 
@@ -970,9 +974,10 @@ onBeforeUnmount(() => {
 }
 
 .mv-dialog__resolution--active {
-  background: linear-gradient(90deg, rgba(255, 74, 184, 0.92), rgba(175, 84, 255, 0.9));
-  border-color: rgba(255, 255, 255, 0.16);
-  color: #fff;
+  background:
+    linear-gradient(90deg, rgba(232, 194, 111, 0.95), rgba(155, 175, 117, 0.92));
+  border-color: rgba(249, 224, 159, 0.22);
+  color: #10221c;
 }
 
 .mv-dialog__stats {
@@ -986,13 +991,13 @@ onBeforeUnmount(() => {
   padding: 12px;
   display: grid;
   gap: 5px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  background: rgba(239, 229, 193, 0.05);
+  border: 1px solid rgba(229, 213, 171, 0.09);
 }
 
 .mv-dialog__stat-label {
-  color: rgba(214, 222, 255, 0.5);
+  color: rgba(206, 219, 201, 0.5);
   font-size: 11px;
 }
 
@@ -1000,14 +1005,14 @@ onBeforeUnmount(() => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: rgba(249, 250, 255, 0.92);
+  color: rgba(248, 238, 211, 0.92);
   font-size: 14px;
   font-weight: 600;
 }
 
 .mv-dialog__desc {
   margin: 0;
-  color: rgba(226, 232, 255, 0.68);
+  color: rgba(232, 221, 191, 0.68);
   font-size: 13px;
   line-height: 1.8;
 }
@@ -1030,7 +1035,7 @@ onBeforeUnmount(() => {
 @media (max-width: 560px) {
   .mv-dialog__panel {
     padding: 14px;
-    border-radius: 24px;
+    border-radius: 16px;
   }
 
   .mv-dialog__stats {

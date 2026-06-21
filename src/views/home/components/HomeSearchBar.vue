@@ -48,25 +48,26 @@ async function submitSearch() {
   align-items: center;
   gap: 6px;
   padding: 4px 8px;
-  border: 1px solid rgba(214, 207, 255, 0.14);
+  border: 1px solid rgba(226, 216, 184, 0.075);
   border-radius: 12px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02)),
-    rgba(31, 18, 80, 0.62);
+    radial-gradient(circle at 10% 0%, rgba(214, 168, 102, 0.035), transparent 32%),
+    linear-gradient(180deg, rgba(239, 229, 193, 0.025), rgba(239, 229, 193, 0.006)),
+    rgba(7, 30, 26, 0.28);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 10px 24px rgba(10, 8, 34, 0.14);
-  backdrop-filter: blur(18px);
+    inset 0 1px 0 rgba(255, 255, 255, 0.026),
+    0 8px 20px rgba(0, 10, 7, 0.08);
+  backdrop-filter: blur(14px) saturate(0.9);
 }
 
 .home-search:focus-within {
-  border-color: rgba(255, 152, 228, 0.24);
+  border-color: rgba(214, 168, 102, 0.18);
 }
 
 .home-search__icon {
   width: 14px;
   height: 14px;
-  color: rgba(240, 243, 255, 0.72);
+  color: rgba(232, 224, 198, 0.68);
 }
 
 .home-search__input {
@@ -76,13 +77,13 @@ async function submitSearch() {
   padding: 0 4px 0 0;
   border: 0;
   background: transparent;
-  color: #fff;
+  color: rgba(248, 241, 220, 0.9);
   outline: none;
   font-size: 12px;
 }
 
 .home-search__input::placeholder {
-  color: rgba(233, 239, 255, 0.52);
+  color: rgba(180, 192, 174, 0.54);
 }
 
 @media (max-width: 920px) {

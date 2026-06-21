@@ -67,7 +67,7 @@ const DEFAULT_SETTINGS: SettingsSnapshot = {
   nameFormat: '歌手 - 歌曲名',
   preset: '深夜',
   quality: '无损优先',
-  theme: '夜航极光',
+  theme: '深色',
   toggles: { ...DEFAULT_TOGGLES },
   tuningStrength: 68,
 }

@@ -20,8 +20,7 @@ import { resolveAlbumRoute } from '@/utils/albumRoute'
 import { buildArtistRoute } from '@/utils/artistRoute'
 import { buildPlayerTrack, formatDurationMs } from '@/utils/playerTrack'
 
-const FALLBACK_COVER_URL =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2320d2a1'/%3E%3Cstop offset='1' stop-color='%235e7cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='240' height='240' rx='42' fill='url(%23g)'/%3E%3Cpath d='M76 150h88v18H76zM90 112h18v50H90zM118 82h18v80h-18zM146 102h18v60h-18z' fill='rgba(255,255,255,.72)'/%3E%3C/svg%3E"
+const FALLBACK_COVER_URL = '/jiangnan/jiangnan-cover-bridge.png'
 const DETAIL_TRACK_LIMIT = 100
 
 const router = useRouter()
@@ -521,13 +520,24 @@ onMounted(() => {
 
 <style scoped lang="scss">
 .rankings-page {
+  --ranking-rice: rgba(247, 238, 211, 0.96);
+  --ranking-rice-soft: rgba(233, 221, 190, 0.72);
+  --ranking-muted: rgba(204, 218, 199, 0.54);
+  --ranking-gold: #d6b16a;
+  --ranking-gold-soft: rgba(214, 177, 106, 0.22);
+  --ranking-green: #8fb79b;
+  --ranking-glow: rgba(230, 185, 103, 0.18);
+  --ranking-glass: rgba(9, 31, 27, 0.72);
+  --ranking-glass-deep: rgba(5, 21, 18, 0.84);
+  --ranking-border: rgba(229, 213, 171, 0.14);
+
   width: 100%;
   min-width: 0;
   min-height: 100%;
   display: grid;
   grid-template-columns: 260px minmax(0, 1fr);
   gap: 14px;
-  color: #fff;
+  color: var(--ranking-rice);
 }
 
 .rankings-state {
@@ -537,18 +547,20 @@ onMounted(() => {
   display: grid;
   place-items: center;
   gap: 14px;
-  border: 1px solid rgba(214, 207, 255, 0.16);
+  border: 1px solid var(--ranking-border);
+  border-radius: 18px;
   background:
-    radial-gradient(circle at 18% 18%, rgba(32, 210, 161, 0.14), transparent 24%),
-    radial-gradient(circle at 68% 28%, rgba(108, 160, 255, 0.18), transparent 26%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
-    rgba(18, 12, 58, 0.6);
-  color: rgba(245, 247, 255, 0.82);
+    radial-gradient(circle at 20% 20%, rgba(214, 177, 106, 0.13), transparent 25%),
+    linear-gradient(180deg, rgba(239, 229, 193, 0.07), rgba(239, 229, 193, 0.02)),
+    var(--ranking-glass);
+  color: var(--ranking-rice-soft);
   text-align: center;
+  box-shadow: 0 22px 54px rgba(2, 12, 10, 0.28);
+  backdrop-filter: blur(18px);
 }
 
 .rankings-state--error {
-  color: #ffd7e4;
+  color: #ffd0d8;
 }
 
 .rankings-state__action,
@@ -558,10 +570,10 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 0;
+  border: 1px solid rgba(230, 214, 174, 0.16);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: rgba(230, 214, 174, 0.08);
+  color: var(--ranking-rice);
   cursor: pointer;
 }
 
@@ -578,20 +590,40 @@ onMounted(() => {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(205, 196, 255, 0.14);
+  border: 1px solid var(--ranking-border);
+  border-radius: 0;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)),
-    rgba(16, 14, 50, 0.78);
-  box-shadow: 0 18px 34px rgba(7, 7, 28, 0.18);
+    linear-gradient(180deg, rgba(239, 229, 193, 0.08), rgba(239, 229, 193, 0.025)),
+    radial-gradient(circle at 18% 18%, var(--ranking-glow), transparent 24%),
+    url('/jiangnan/jiangnan-banner-3.png') 40% 75% / cover no-repeat,
+    var(--ranking-glass-deep);
+  background-blend-mode: normal, normal, soft-light, normal;
+  box-shadow: 0 18px 44px rgba(2, 14, 11, 0.28);
+  backdrop-filter: blur(18px) saturate(1.05);
+}
+
+.ranking-nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(7, 24, 21, 0.34), rgba(5, 20, 18, 0.82)),
+    radial-gradient(circle at 88% 82%, rgba(222, 171, 91, 0.16), transparent 22%);
+}
+
+.ranking-nav > * {
+  position: relative;
+  z-index: 1;
 }
 
 .ranking-nav__head {
   min-height: 60px;
-  padding: 12px;
+  padding: 14px 12px;
   display: flex;
   align-items: center;
   gap: 12px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(229, 213, 171, 0.12);
 }
 
 .ranking-nav__icon {
@@ -601,8 +633,12 @@ onMounted(() => {
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  background: rgba(32, 210, 161, 0.14);
-  color: #7bf1cf;
+  border: 1px solid rgba(214, 177, 106, 0.24);
+  background:
+    radial-gradient(circle at 45% 30%, rgba(239, 213, 144, 0.22), transparent 48%),
+    rgba(13, 49, 40, 0.76);
+  color: #d8c27e;
+  box-shadow: 0 10px 22px rgba(1, 10, 8, 0.26);
 }
 
 .ranking-nav__head h1 {
@@ -613,7 +649,7 @@ onMounted(() => {
 
 .ranking-nav__head p {
   margin: 4px 0 0;
-  color: rgba(225, 232, 255, 0.54);
+  color: var(--ranking-muted);
   font-size: 12px;
 }
 
@@ -632,7 +668,7 @@ onMounted(() => {
 .ranking-table__body::-webkit-scrollbar-thumb {
   border: 2px solid transparent;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(214, 177, 106, 0.34);
   background-clip: padding-box;
 }
 
@@ -644,9 +680,9 @@ onMounted(() => {
   grid-template-columns: 42px minmax(0, 1fr);
   align-items: center;
   gap: 9px;
-  border: 0;
-  border-radius: 14px;
-  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: rgba(239, 229, 193, 0.025);
   color: inherit;
   text-align: left;
   cursor: pointer;
@@ -659,7 +695,10 @@ onMounted(() => {
 .ranking-nav__item:focus-visible,
 .ranking-nav__item--active {
   outline: none;
-  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(214, 177, 106, 0.22);
+  background:
+    linear-gradient(90deg, rgba(214, 177, 106, 0.16), rgba(239, 229, 193, 0.045)),
+    rgba(22, 55, 44, 0.42);
 }
 
 .ranking-nav__item:hover {
@@ -667,7 +706,9 @@ onMounted(() => {
 }
 
 .ranking-nav__item--active {
-  box-shadow: inset 0 0 0 1px rgba(123, 241, 207, 0.2);
+  box-shadow:
+    inset 0 0 0 1px rgba(239, 216, 156, 0.12),
+    0 10px 24px rgba(2, 13, 10, 0.22);
 }
 
 .ranking-nav__cover {
@@ -675,7 +716,8 @@ onMounted(() => {
   height: 42px;
   border-radius: 10px;
   object-fit: cover;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(239, 229, 193, 0.08);
+  box-shadow: 0 8px 18px rgba(1, 10, 8, 0.28);
 }
 
 .ranking-nav__copy {
@@ -687,7 +729,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   gap: 5px;
-  color: rgba(250, 252, 255, 0.96);
+  color: var(--ranking-rice);
   font-size: 12px;
   font-weight: 700;
 }
@@ -704,18 +746,18 @@ onMounted(() => {
   width: 13px;
   height: 13px;
   flex: none;
-  color: #ffe08a;
+  color: var(--ranking-gold);
 }
 
 .ranking-nav__meta {
   margin-top: 3px;
-  color: rgba(225, 232, 255, 0.56);
+  color: var(--ranking-rice-soft);
   font-size: 11px;
 }
 
 .ranking-nav__preview {
   margin-top: 3px;
-  color: rgba(225, 232, 255, 0.38);
+  color: var(--ranking-muted);
   font-size: 11px;
 }
 
@@ -727,17 +769,48 @@ onMounted(() => {
 }
 
 .ranking-hero {
+  position: relative;
   display: grid;
   grid-template-columns: 128px minmax(0, 1fr);
   gap: 16px;
   overflow: hidden;
   padding: 16px;
-  border: 1px solid rgba(205, 196, 255, 0.18);
+  border: 1px solid var(--ranking-border);
   background:
-    radial-gradient(circle at 82% 16%, rgba(32, 210, 161, 0.16), transparent 26%),
-    radial-gradient(circle at 18% 70%, rgba(255, 94, 167, 0.1), transparent 22%),
-    linear-gradient(135deg, rgba(44, 31, 106, 0.9), rgba(16, 24, 74, 0.92));
-  box-shadow: 0 22px 48px rgba(8, 7, 34, 0.22);
+    linear-gradient(90deg, rgba(6, 25, 22, 0.9), rgba(9, 34, 29, 0.72) 48%, rgba(5, 19, 18, 0.74)),
+    radial-gradient(circle at 78% 18%, rgba(214, 177, 106, 0.18), transparent 24%),
+    url('/jiangnan/jiangnan-banner-1.png') center 58% / cover no-repeat,
+    var(--ranking-glass-deep);
+  background-blend-mode: normal, screen, soft-light, normal;
+  box-shadow: 0 22px 52px rgba(2, 13, 10, 0.3);
+  backdrop-filter: blur(18px);
+}
+
+.ranking-hero::before,
+.ranking-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ranking-hero::before {
+  background:
+    linear-gradient(90deg, rgba(4, 17, 15, 0.48), rgba(4, 17, 15, 0.12) 55%, rgba(4, 17, 15, 0.54)),
+    radial-gradient(circle at 12% 82%, rgba(221, 166, 79, 0.16), transparent 18%);
+}
+
+.ranking-hero::after {
+  opacity: 0.2;
+  background:
+    linear-gradient(110deg, transparent 0 66%, rgba(233, 221, 190, 0.08) 66% 67%, transparent 67%),
+    repeating-linear-gradient(90deg, transparent 0 88px, rgba(239, 229, 193, 0.045) 89px, transparent 90px);
+  mix-blend-mode: screen;
+}
+
+.ranking-hero > * {
+  position: relative;
+  z-index: 1;
 }
 
 .ranking-hero__cover {
@@ -745,8 +818,11 @@ onMounted(() => {
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 18px 34px rgba(7, 7, 28, 0.3);
+  border: 1px solid rgba(239, 229, 193, 0.18);
+  background: rgba(239, 229, 193, 0.08);
+  box-shadow:
+    0 18px 36px rgba(1, 10, 8, 0.38),
+    0 0 0 8px rgba(239, 229, 193, 0.035);
 }
 
 .ranking-hero__content {
@@ -769,20 +845,20 @@ onMounted(() => {
   align-items: center;
   gap: 6px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(247, 244, 255, 0.82);
+  border: 1px solid rgba(229, 213, 171, 0.16);
+  background: rgba(239, 229, 193, 0.075);
+  color: var(--ranking-rice-soft);
   font-size: 11px;
 }
 
 .ranking-hero__badge--accent {
-  background: rgba(32, 210, 161, 0.14);
-  color: #b8ffe9;
+  background: rgba(102, 139, 103, 0.24);
+  color: #dbe7c2;
 }
 
 .ranking-hero h2 {
   margin: 10px 0 6px;
-  color: rgba(251, 250, 255, 0.98);
+  color: var(--ranking-rice);
   font-size: 28px;
   line-height: 1.16;
 }
@@ -790,7 +866,7 @@ onMounted(() => {
 .ranking-hero p {
   max-width: 820px;
   margin: 0;
-  color: rgba(239, 241, 255, 0.68);
+  color: var(--ranking-rice-soft);
   font-size: 12px;
   line-height: 1.6;
 }
@@ -800,7 +876,7 @@ onMounted(() => {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 18px;
-  color: rgba(235, 240, 255, 0.78);
+  color: rgba(220, 230, 203, 0.78);
   font-size: 12px;
 }
 
@@ -812,12 +888,15 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  border: 0;
+  border: 1px solid rgba(249, 224, 159, 0.2);
   border-radius: 999px;
-  background: linear-gradient(90deg, #20d2a1, #5e7cff);
-  color: #fff;
+  background:
+    linear-gradient(90deg, rgba(232, 194, 111, 0.95), rgba(155, 175, 117, 0.92)),
+    rgba(26, 67, 52, 0.78);
+  color: #10221c;
   font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 12px 26px rgba(2, 14, 11, 0.28);
   transition:
     opacity 180ms ease,
     transform 180ms ease;
@@ -834,11 +913,14 @@ onMounted(() => {
 
 .ranking-table {
   overflow: hidden;
-  border: 1px solid rgba(196, 189, 255, 0.14);
+  border: 1px solid var(--ranking-border);
   background:
-    radial-gradient(circle at 20% 60%, rgba(32, 210, 161, 0.08), transparent 20%),
-    radial-gradient(circle at 52% 18%, rgba(192, 81, 255, 0.1), transparent 20%),
-    linear-gradient(135deg, rgba(24, 21, 56, 0.88), rgba(12, 11, 42, 0.94));
+    linear-gradient(135deg, rgba(239, 229, 193, 0.052), rgba(239, 229, 193, 0.018)),
+    radial-gradient(circle at 22% 56%, rgba(214, 177, 106, 0.09), transparent 22%),
+    radial-gradient(circle at 54% 18%, rgba(114, 143, 101, 0.12), transparent 20%),
+    rgba(5, 21, 18, 0.83);
+  box-shadow: 0 20px 54px rgba(2, 12, 10, 0.26);
+  backdrop-filter: blur(18px);
 }
 
 .ranking-table__row {
@@ -852,10 +934,10 @@ onMounted(() => {
 
 .ranking-table__row--head {
   min-height: 40px;
-  color: rgba(235, 240, 255, 0.44);
+  color: rgba(223, 212, 180, 0.56);
   font-size: 11px;
-  background: rgba(12, 11, 40, 0.88);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(4, 16, 14, 0.84);
+  border-bottom: 1px solid rgba(229, 213, 171, 0.1);
 }
 
 .ranking-table__row--head .ranking-table__cell--time,
@@ -870,7 +952,7 @@ onMounted(() => {
 }
 
 .ranking-table__row--song {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(229, 213, 171, 0.06);
   cursor: pointer;
   transition: background 180ms ease;
 }
@@ -882,13 +964,15 @@ onMounted(() => {
 .ranking-table__row--song:hover,
 .ranking-table__row--song:focus-visible {
   outline: none;
-  background: rgba(255, 255, 255, 0.05);
+  background:
+    linear-gradient(90deg, rgba(214, 177, 106, 0.1), rgba(239, 229, 193, 0.032)),
+    rgba(20, 58, 47, 0.34);
 }
 
 .ranking-table__row--active {
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.08)),
-    rgba(255, 255, 255, 0.04);
+    linear-gradient(90deg, rgba(214, 177, 106, 0.16), rgba(143, 183, 155, 0.08)),
+    rgba(19, 55, 44, 0.38);
 }
 
 .ranking-table__row--disabled {
@@ -905,7 +989,7 @@ onMounted(() => {
 
 .ranking-table__cell--rank,
 .ranking-table__cell--time {
-  color: rgba(235, 240, 255, 0.56);
+  color: var(--ranking-muted);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
@@ -916,7 +1000,7 @@ onMounted(() => {
 }
 
 .ranking-table__top-rank {
-  color: #7bf1cf;
+  color: #cfc17f;
   font-weight: 800;
 }
 
@@ -933,7 +1017,8 @@ onMounted(() => {
   flex: none;
   border-radius: 10px;
   object-fit: cover;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(239, 229, 193, 0.08);
+  box-shadow: 0 8px 18px rgba(1, 10, 8, 0.22);
 }
 
 .ranking-table__copy {
@@ -948,7 +1033,7 @@ onMounted(() => {
 }
 
 .ranking-table__title {
-  color: rgba(250, 252, 255, 0.96);
+  color: var(--ranking-rice);
   font-size: 13px;
   font-weight: 700;
 }
@@ -956,13 +1041,13 @@ onMounted(() => {
 .ranking-table__mobile-artists {
   display: none;
   margin-top: 5px;
-  color: rgba(226, 233, 255, 0.56);
+  color: var(--ranking-muted);
   font-size: 12px;
 }
 
 .ranking-table__cell--artist,
 .ranking-table__cell--album {
-  color: rgba(226, 233, 255, 0.56);
+  color: var(--ranking-muted);
   font-size: 11px;
 }
 
@@ -979,7 +1064,7 @@ onMounted(() => {
 
 .ranking-table__artist-link:hover,
 .ranking-table__artist-link:focus-visible {
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(247, 238, 211, 0.96);
   outline: none;
 }
 
@@ -996,12 +1081,12 @@ onMounted(() => {
 
 .ranking-table__album-link:hover,
 .ranking-table__album-link:focus-visible {
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(247, 238, 211, 0.96);
   outline: none;
 }
 
 .ranking-table__artist-separator {
-  color: rgba(226, 233, 255, 0.34);
+  color: rgba(204, 218, 199, 0.32);
 }
 
 .ranking-table__action {
@@ -1011,19 +1096,19 @@ onMounted(() => {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 0;
+  border: 1px solid rgba(229, 213, 171, 0.1);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(242, 246, 255, 0.74);
+  background: rgba(239, 229, 193, 0.05);
+  color: var(--ranking-rice-soft);
   cursor: pointer;
 }
 
 .ranking-table__action:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(239, 229, 193, 0.1);
 }
 
 .ranking-table__action--favorite {
-  color: #ff7e9f;
+  color: #e0b36c;
 }
 
 .ranking-table__state {
@@ -1032,12 +1117,12 @@ onMounted(() => {
   display: grid;
   place-items: center;
   gap: 12px;
-  color: rgba(234, 239, 255, 0.58);
+  color: var(--ranking-muted);
   text-align: center;
 }
 
 .ranking-table__state--error {
-  color: #ffd7e4;
+  color: #ffd0d8;
 }
 
 .ranking-table__equalizer {
@@ -1045,7 +1130,7 @@ onMounted(() => {
   align-items: end;
   gap: 2px;
   height: 14px;
-  color: #7bf1cf;
+  color: #d6b16a;
 }
 
 .ranking-table__equalizer span {

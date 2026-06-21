@@ -36,19 +36,20 @@ function handleOpen() {
 <style scoped lang="scss">
 .assistant-entry {
   position: relative;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   display: inline-grid;
   place-items: center;
-  border: 0;
-  border-radius: 12px;
+  border: 1px solid rgba(226, 210, 166, 0.09);
+  border-radius: var(--app-radius-lg);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04)),
-    rgba(13, 17, 43, 0.72);
+    linear-gradient(180deg, rgba(239, 229, 193, 0.07), rgba(239, 229, 193, 0.022)),
+    rgba(10, 32, 28, 0.46);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 12px 26px rgba(8, 10, 28, 0.24);
+    inset 0 1px 0 rgba(255, 255, 255, 0.026),
+    0 12px 24px rgba(0, 10, 7, 0.14);
+  backdrop-filter: blur(var(--app-glass-blur));
   cursor: pointer;
   transition:
     transform 180ms ease,
@@ -62,11 +63,11 @@ function handleOpen() {
   outline: none;
   transform: translateY(-1px);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05)),
-    rgba(17, 22, 58, 0.84);
+    linear-gradient(180deg, rgba(239, 229, 193, 0.11), rgba(239, 229, 193, 0.035)),
+    rgba(17, 48, 41, 0.6);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 16px 30px rgba(8, 10, 28, 0.28);
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 16px 28px rgba(0, 10, 7, 0.18);
 }
 
 .assistant-entry--sending .assistant-entry__icon {
@@ -84,8 +85,8 @@ function handleOpen() {
 }
 
 .assistant-entry__icon {
-  width: 18px;
-  height: 18px;
+  width: 19px;
+  height: 19px;
 }
 
 .assistant-entry__tooltip {
@@ -97,9 +98,9 @@ function handleOpen() {
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
-  background: rgba(8, 12, 32, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: rgba(241, 245, 255, 0.88);
+  background: rgba(7, 26, 22, 0.78);
+  border: 1px solid rgba(226, 210, 166, 0.09);
+  color: rgba(239, 229, 197, 0.88);
   font-size: 11px;
   white-space: nowrap;
   opacity: 0;

@@ -1,4 +1,19 @@
 import { Readable } from 'node:stream'
+import { pipeline } from 'node:stream/promises'
+
+function isAbortLikeError(error) {
+  const code = error?.code || error?.cause?.code
+  const message = String(error?.message ?? '').toLowerCase()
+
+  return (
+    code === 'ABORT_ERR' ||
+    code === 'UND_ERR_SOCKET' ||
+    code === 'ERR_STREAM_PREMATURE_CLOSE' ||
+    message.includes('aborted') ||
+    message.includes('terminated') ||
+    message.includes('premature close')
+  )
+}
 
 export async function pipeUpstreamStream(req, res, options) {
   const {
@@ -44,5 +59,13 @@ export async function pipeUpstreamStream(req, res, options) {
     return
   }
 
-  Readable.fromWeb(upstreamResponse.body).pipe(res)
+  try {
+    await pipeline(Readable.fromWeb(upstreamResponse.body), res)
+  } catch (error) {
+    if (isAbortLikeError(error) || req.destroyed || res.destroyed || res.closed) {
+      return
+    }
+
+    throw error
+  }
 }

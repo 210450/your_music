@@ -2,28 +2,34 @@
   <section class="hero-shell" @mouseenter="stopAutoplay" @mouseleave="startAutoplay">
     <section class="hero" :class="heroClassName">
       <button
-        v-for="item in visibleBanners"
-        :key="`${item.banner.id}-${item.bannerIndex}`"
-        class="hero__card"
-        :class="{ 'hero__card--featured': item.isFeatured }"
+        class="hero__nav hero__nav--prev"
         type="button"
-        @click="goToBanner(item.bannerIndex)"
+        aria-label="上一张 Banner"
+        @click="showPrevBanner"
       >
+        <span>‹</span>
+      </button>
+
+      <button class="hero__card" type="button" @click="goToBanner(currentIndex)">
         <img
           class="hero__image"
-          :src="item.banner.imageUrl"
-          :alt="item.banner.title"
+          :src="currentBanner.imageUrl"
+          :alt="currentBanner.title"
           loading="eager"
           decoding="async"
           fetchpriority="high"
           referrerpolicy="no-referrer"
         />
         <div class="hero__scrim"></div>
-        <div class="hero__meta">
-          <span class="hero__badge">{{ item.banner.badge ?? '推荐' }}</span>
-          <h2 class="hero__title">{{ item.banner.title }}</h2>
-          <p v-if="item.banner.subtitle" class="hero__subtitle">{{ item.banner.subtitle }}</p>
-        </div>
+      </button>
+
+      <button
+        class="hero__nav hero__nav--next"
+        type="button"
+        aria-label="下一张 Banner"
+        @click="showNextBanner"
+      >
+        <span>›</span>
       </button>
     </section>
 
@@ -58,8 +64,8 @@ const totalBanners = computed(() => props.banners.length)
 const hasMultipleBanners = computed(() => totalBanners.value > 1)
 const heroClassName = computed(() => ({
   'hero--single': totalBanners.value <= 1,
-  'hero--double': totalBanners.value === 2,
 }))
+const currentBanner = computed(() => props.banners[currentIndex.value] ?? props.banners[0])
 
 let autoplayTimer: number | undefined
 
@@ -71,53 +77,16 @@ function normalizeIndex(index: number) {
   return (index + totalBanners.value) % totalBanners.value
 }
 
-// 桌面端默认展示“上一张 / 当前主 Banner / 下一张”的 3 卡布局，
-// 这样既有轮播感，也能保留你现在首页这种中间大、两侧小的视觉层次。
-const visibleBanners = computed(() => {
-  if (totalBanners.value === 0) {
-    return []
-  }
-
-  if (totalBanners.value === 1) {
-    return [
-      {
-        banner: props.banners[0],
-        bannerIndex: 0,
-        isFeatured: true,
-      },
-    ]
-  }
-
-  if (totalBanners.value === 2) {
-    return [
-      {
-        banner: props.banners[currentIndex.value],
-        bannerIndex: currentIndex.value,
-        isFeatured: true,
-      },
-      {
-        banner: props.banners[normalizeIndex(currentIndex.value + 1)],
-        bannerIndex: normalizeIndex(currentIndex.value + 1),
-        isFeatured: false,
-      },
-    ]
-  }
-
-  const indices = [
-    normalizeIndex(currentIndex.value - 1),
-    currentIndex.value,
-    normalizeIndex(currentIndex.value + 1),
-  ]
-
-  return indices.map((bannerIndex, visualIndex) => ({
-    banner: props.banners[bannerIndex],
-    bannerIndex,
-    isFeatured: visualIndex === 1,
-  }))
-})
-
 function goToBanner(index: number) {
   currentIndex.value = normalizeIndex(index)
+}
+
+function showPrevBanner() {
+  if (!hasMultipleBanners.value) {
+    return
+  }
+
+  currentIndex.value = normalizeIndex(currentIndex.value - 1)
 }
 
 function showNextBanner() {
@@ -174,32 +143,33 @@ onBeforeUnmount(() => {
 }
 
 .hero {
-  display: grid;
-  grid-template-columns: minmax(180px, 0.84fr) minmax(0, 2.06fr) minmax(180px, 0.84fr);
-  gap: 18px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 274px;
 }
 
 .hero--single {
-  grid-template-columns: 1fr;
-}
-
-.hero--double {
-  grid-template-columns: minmax(0, 1.72fr) minmax(220px, 0.98fr);
+  justify-content: center;
 }
 
 .hero__card {
   position: relative;
-  min-height: 248px;
+  width: 100%;
+  min-height: 274px;
   padding: 0;
   overflow: hidden;
-  border: 0;
-  border-radius: 18px;
-  background: transparent;
+  border: 1px solid rgba(232, 220, 184, 0.08);
+  border-radius: var(--app-radius-xl);
+  background: rgba(4, 17, 14, 0.12);
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  box-shadow: 0 10px 24px rgba(12, 8, 34, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.028),
+    0 12px 28px rgba(0, 10, 7, 0.18);
   isolation: isolate;
   transition:
     transform 180ms ease,
@@ -209,21 +179,51 @@ onBeforeUnmount(() => {
 }
 
 .hero__card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 16px 30px rgba(8, 5, 28, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.034),
+    0 16px 34px rgba(0, 10, 7, 0.24);
 }
 
 .hero__card:focus-visible {
-  outline: 2px solid rgba(255, 154, 231, 0.88);
+  outline: 2px solid rgba(214, 168, 102, 0.72);
   outline-offset: 2px;
 }
 
-.hero__card--featured {
-  box-shadow: 0 18px 34px rgba(8, 5, 28, 0.2);
+.hero__nav {
+  position: absolute;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(13, 35, 30, 0.62);
+  border: 1px solid rgba(232, 220, 184, 0.2);
+  color: rgba(246, 234, 199, 0.9);
+  transform: translateY(-50%);
+  cursor: pointer;
+  z-index: 2;
+  backdrop-filter: blur(14px);
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
 }
 
-.hero__card:not(.hero__card--featured) {
-  opacity: 0.92;
+.hero__nav:hover,
+.hero__nav:focus-visible {
+  outline: none;
+  background: rgba(214, 168, 102, 0.22);
+  transform: translateY(-50%) scale(1.04);
+}
+
+.hero__nav--prev {
+  left: 14px;
+}
+
+.hero__nav--next {
+  right: 14px;
 }
 
 .hero__image,
@@ -239,76 +239,21 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: 0;
   object-position: center center;
+  opacity: 0.78;
+  filter: saturate(0.72) brightness(0.84) contrast(0.94);
 }
 
 .hero__scrim {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.18) 45%, rgba(8, 5, 25, 0.8) 100%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.06), transparent 45%);
-}
-
-.hero__card:not(.hero__card--featured) .hero__scrim {
-  background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.24) 45%, rgba(8, 5, 25, 0.88) 100%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.04), transparent 45%);
-}
-
-.hero__meta {
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  z-index: 1;
-}
-
-.hero__badge {
-  display: inline-flex;
-  align-self: flex-start;
-  align-items: center;
-  height: 24px;
-  padding: 0 10px;
-  border-radius: 999px;
-  background: rgba(20, 15, 48, 0.58);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 11px;
-  font-weight: 700;
-  color: rgba(255, 244, 247, 0.95);
-}
-
-.hero__title {
-  margin: 0;
-  max-width: 88%;
-  color: #fff;
-  font-size: clamp(16px, 1.7vw, 22px);
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  text-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
-}
-
-.hero__card--featured .hero__title {
-  max-width: 72%;
-  font-size: clamp(24px, 2.95vw, 42px);
-}
-
-.hero__subtitle {
-  margin: 0;
-  max-width: 84%;
-  color: rgba(237, 241, 255, 0.74);
-  font-size: 12px;
-  line-height: 1.55;
-}
-
-.hero__card:not(.hero__card--featured) .hero__subtitle {
-  display: none;
+    radial-gradient(ellipse at 50% 42%, rgba(238, 229, 201, 0.16), transparent 28%),
+    linear-gradient(180deg, rgba(2, 8, 7, 0.04) 0%, rgba(2, 11, 10, 0.04) 38%, rgba(3, 13, 11, 0.42) 100%),
+    linear-gradient(90deg, rgba(3, 13, 11, 0.36), transparent 24%, transparent 76%, rgba(3, 13, 11, 0.34));
 }
 
 .hero-controls {
-  margin-top: 12px;
+  margin-top: 10px;
   display: flex;
   justify-content: center;
 }
@@ -325,7 +270,7 @@ onBeforeUnmount(() => {
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(238, 224, 184, 0.24);
   cursor: pointer;
   transition:
     width 180ms ease,
@@ -335,28 +280,34 @@ onBeforeUnmount(() => {
 
 .hero-controls__dot:hover {
   transform: scale(1.05);
-  background: rgba(255, 255, 255, 0.34);
+  background: rgba(238, 224, 184, 0.4);
 }
 
 .hero-controls__dot--active {
   width: 20px;
-  background: linear-gradient(90deg, #ff6bd8, #ff4faa);
+  background: linear-gradient(90deg, var(--app-accent), var(--app-accent-strong));
 }
 
 @media (max-width: 920px) {
   .hero {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .hero__card,
-  .hero__card--featured {
     min-height: 220px;
   }
 
-  .hero__card--featured .hero__title {
-    max-width: 82%;
-    font-size: clamp(22px, 5vw, 34px);
+  .hero__card {
+    min-height: 220px;
   }
+
+  .hero__nav {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero,
+  .hero__card {
+    min-height: 196px;
+  }
+
 }
 </style>

@@ -334,7 +334,7 @@ onBeforeUnmount(() => {
           class="global-search__input"
           type="search"
           name="q"
-          placeholder="输入歌名、歌手或专辑"
+          placeholder="搜索音乐、歌手、专辑、歌词"
           autocomplete="off"
           aria-label="搜索音乐"
           role="combobox"
@@ -380,11 +380,11 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
-  width: min(100%, 760px);
+  gap: 14px;
+  width: min(100%, 940px);
   min-height: 0;
   margin-left: auto;
-  padding: 0;
+  padding: 6px 0 0 64px;
 }
 
 .global-search__assistant {
@@ -393,33 +393,53 @@ onBeforeUnmount(() => {
 
 .global-search__form {
   position: relative;
-  width: clamp(128px, 13vw, 180px);
+  width: min(100%, 420px);
   max-width: 100%;
-  flex: 0 0 auto;
+  flex: 1 1 420px;
 }
 
 .global-search__field {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 4px;
-  height: 32px;
-  padding: 0 9px;
-  border-radius: 11px;
-  background: rgba(17, 11, 45, 0.34);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  gap: 8px;
+  height: 44px;
+  padding: 0 15px;
+  border-radius: var(--app-radius-lg);
+  background:
+    linear-gradient(180deg, rgba(239, 230, 198, 0.055), rgba(239, 230, 198, 0.018)),
+    rgba(10, 31, 27, 0.38);
+  border: 1px solid var(--app-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 10px 22px rgba(0, 10, 7, 0.18);
+  backdrop-filter: blur(var(--app-glass-blur));
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.global-search__field:focus-within {
+  border-color: rgba(221, 183, 108, 0.36);
+  background:
+    linear-gradient(180deg, rgba(239, 230, 198, 0.075), rgba(239, 230, 198, 0.026)),
+    rgba(13, 39, 34, 0.54);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 12px 28px rgba(0, 10, 7, 0.22);
 }
 
 .global-search__field-icon {
-  width: 13px;
-  height: 13px;
+  width: 16px;
+  height: 16px;
   flex-shrink: 0;
-  color: rgba(232, 238, 255, 0.58);
+  color: rgba(224, 207, 163, 0.68);
 }
 
 .global-search__clear {
-  width: 16px;
-  height: 16px;
+  width: 22px;
+  height: 22px;
   padding: 0;
   display: inline-flex;
   align-items: center;
@@ -427,8 +447,8 @@ onBeforeUnmount(() => {
   flex-shrink: 0;
   border: 0;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(232, 238, 255, 0.64);
+  background: rgba(238, 224, 184, 0.08);
+  color: var(--app-ink-muted);
   cursor: pointer;
   transition:
     background 180ms ease,
@@ -440,13 +460,13 @@ onBeforeUnmount(() => {
 .global-search__clear:focus-visible {
   outline: none;
   transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.14);
-  color: rgba(255, 255, 255, 0.9);
+  background: rgba(214, 168, 102, 0.18);
+  color: rgba(255, 242, 210, 0.9);
 }
 
 .global-search__clear-icon {
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
 }
 
 .global-search__input {
@@ -456,9 +476,9 @@ onBeforeUnmount(() => {
   padding: 0;
   border: 0;
   background: transparent;
-  color: #fff;
+  color: var(--app-ink);
   outline: none;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1;
   letter-spacing: 0;
   appearance: none;
@@ -471,7 +491,7 @@ onBeforeUnmount(() => {
 }
 
 .global-search__input::placeholder {
-  color: rgba(228, 235, 255, 0.44);
+  color: rgba(177, 190, 174, 0.72);
 }
 
 .global-search__suggestions {
@@ -486,10 +506,11 @@ onBeforeUnmount(() => {
     width: 100%;
     flex-wrap: wrap;
     justify-content: stretch;
+    padding-left: 0;
   }
 
   .global-search__form {
-    width: min(100%, 190px);
+    width: min(100%, 420px);
     flex: 1 1 auto;
   }
 

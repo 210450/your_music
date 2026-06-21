@@ -1,4 +1,5 @@
 import type { HomePageData } from '@/api/home'
+import type { PlaylistCreator, PlaylistDetail } from '@/api/playlist'
 import type { ArtistRef } from '@/types/music'
 
 interface ColorSet {
@@ -20,62 +21,8 @@ function createSvgDataUrl(markup: string) {
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(markup)}`
 }
 
-function createBannerImage(title: string, subtitle: string, colors: ColorSet) {
-  const safeTitle = escapeXml(title)
-  const safeSubtitle = escapeXml(subtitle)
-
-  return createSvgDataUrl(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 720">
-      <defs>
-        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="${colors.from}" />
-          <stop offset="100%" stop-color="${colors.to}" />
-        </linearGradient>
-        <radialGradient id="halo" cx="50%" cy="40%" r="65%">
-          <stop offset="0%" stop-color="rgba(255,255,255,0.34)" />
-          <stop offset="100%" stop-color="rgba(255,255,255,0)" />
-        </radialGradient>
-      </defs>
-      <rect width="1600" height="720" rx="42" fill="url(#bg)" />
-      <circle cx="1260" cy="148" r="164" fill="${colors.accent}" opacity="0.24" />
-      <circle cx="1340" cy="538" r="208" fill="#ffffff" opacity="0.1" />
-      <circle cx="248" cy="608" r="180" fill="#ffffff" opacity="0.08" />
-      <rect x="96" y="104" width="196" height="36" rx="18" fill="rgba(15,19,40,0.28)" stroke="rgba(255,255,255,0.18)" />
-      <text x="126" y="128" fill="#f8f6ff" font-size="18" font-family="Segoe UI, Arial, sans-serif" font-weight="700" letter-spacing="2">FEATURED</text>
-      <text x="96" y="294" fill="#ffffff" font-size="78" font-family="Segoe UI, Arial, sans-serif" font-weight="700">${safeTitle}</text>
-      <text x="96" y="366" fill="rgba(245,247,255,0.82)" font-size="30" font-family="Segoe UI, Arial, sans-serif">${safeSubtitle}</text>
-      <rect x="96" y="432" width="284" height="70" rx="35" fill="rgba(15,19,40,0.26)" stroke="rgba(255,255,255,0.18)" />
-      <text x="154" y="477" fill="#ffffff" font-size="28" font-family="Segoe UI, Arial, sans-serif" font-weight="600">Static Preview</text>
-      <circle cx="1380" cy="160" r="236" fill="url(#halo)" opacity="0.42" />
-    </svg>`,
-  )
-}
-
-function createSquareCover(title: string, subtitle: string, colors: ColorSet) {
-  const safeTitle = escapeXml(title)
-  const safeSubtitle = escapeXml(subtitle)
-
-  return createSvgDataUrl(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-      <defs>
-        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="${colors.from}" />
-          <stop offset="100%" stop-color="${colors.to}" />
-        </linearGradient>
-      </defs>
-      <rect width="640" height="640" rx="44" fill="url(#bg)" />
-      <circle cx="500" cy="140" r="110" fill="#ffffff" opacity="0.14" />
-      <circle cx="146" cy="520" r="150" fill="${colors.accent}" opacity="0.24" />
-      <rect x="56" y="56" width="120" height="34" rx="17" fill="rgba(10,14,28,0.22)" />
-      <text x="78" y="79" fill="#f4f6ff" font-size="19" font-family="Segoe UI, Arial, sans-serif" font-weight="700">DEMO</text>
-      <text x="56" y="436" fill="#ffffff" font-size="54" font-family="Segoe UI, Arial, sans-serif" font-weight="700">${safeTitle}</text>
-      <text x="56" y="490" fill="rgba(244,246,255,0.82)" font-size="24" font-family="Segoe UI, Arial, sans-serif">${safeSubtitle}</text>
-    </svg>`,
-  )
-}
-
 function createAvatar(name: string, colors: ColorSet) {
-  const initials = escapeXml(name.slice(0, 2).toUpperCase())
+  const initials = escapeXml(name.slice(0, 2))
 
   return createSvgDataUrl(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
@@ -86,116 +33,101 @@ function createAvatar(name: string, colors: ColorSet) {
         </linearGradient>
       </defs>
       <rect width="320" height="320" rx="160" fill="url(#bg)" />
-      <circle cx="160" cy="124" r="58" fill="rgba(255,255,255,0.18)" />
-      <path d="M72 264c16-50 55-78 88-78s72 28 88 78" fill="rgba(255,255,255,0.16)" />
-      <circle cx="244" cy="72" r="34" fill="${colors.accent}" opacity="0.32" />
-      <text x="160" y="170" fill="#ffffff" font-size="72" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700">${initials}</text>
+      <circle cx="236" cy="74" r="34" fill="#ead9ad" opacity=".2" />
+      <path d="M60 240c24-58 68-88 100-88s76 30 100 88" fill="#eee0b8" fill-opacity=".14" />
+      <circle cx="160" cy="118" r="54" fill="#eee0b8" fill-opacity=".16" />
+      <path d="M54 88c42 22 76 24 120 8 36-13 68-10 98 10" fill="none" stroke="${colors.accent}" stroke-opacity=".34" stroke-width="5" stroke-linecap="round"/>
+      <text x="160" y="178" fill="#f6ecd0" font-size="60" text-anchor="middle" font-family="KaiTi, STKaiti, serif" font-weight="700">${initials}</text>
     </svg>`,
   )
 }
 
-const bannerColors: ColorSet[] = [
-  { accent: '#f6b2ff', from: '#2f3f8f', to: '#8247cc' },
-  { accent: '#83fff2', from: '#183255', to: '#1f6ba1' },
-  { accent: '#ffe48b', from: '#4e2352', to: '#d15b74' },
-  { accent: '#b8ff98', from: '#1d4c46', to: '#409677' },
-  { accent: '#ffd4a3', from: '#503261', to: '#a95b7e' },
+const imageBase = '/jiangnan'
+const generatedCovers = [
+  `${imageBase}/jiangnan-cover-boat.png`,
+  `${imageBase}/jiangnan-cover-lotus.png`,
+  `${imageBase}/jiangnan-cover-alley.png`,
+  `${imageBase}/jiangnan-cover-bridge.png`,
 ]
 
-const cardColors: ColorSet[] = [
-  { accent: '#ffb7dd', from: '#4c2f7e', to: '#8f4bd4' },
-  { accent: '#8ef4ff', from: '#1b4b67', to: '#2c83b8' },
-  { accent: '#ffd680', from: '#6a3353', to: '#d4655f' },
-  { accent: '#a6ffd6', from: '#24524f', to: '#4f9b84' },
-  { accent: '#c7c8ff', from: '#33416d', to: '#6674d2' },
-  { accent: '#ffc89a', from: '#5d3352', to: '#c76374' },
+const cardColors = [
+  { accent: '#d6a866', from: '#102b25', to: '#071816' },
+  { accent: '#bed1b4', from: '#17352f', to: '#09211d' },
+  { accent: '#e0bd7a', from: '#243f39', to: '#0b1d1a' },
+  { accent: '#a9c0a0', from: '#20392f', to: '#071613' },
+  { accent: '#dac48b', from: '#314139', to: '#0b211d' },
+  { accent: '#caa064', from: '#27372f', to: '#061310' },
 ]
 
 const banners = [
   {
-    badge: 'Spotlight',
-    id: 'demo-banner-1',
-    imageUrl: createBannerImage('Neon Current', 'A bold landing page tuned for static preview.', bannerColors[0]),
-    subtitle: 'A bold landing page tuned for static preview.',
+    badge: '江南烟雨',
+    id: 'jiangnan-banner-1',
+    imageUrl: `${imageBase}/jiangnan-banner-1.png`,
+    subtitle: '一曲烟雨一江南，聆听诗意的温柔',
     targetType: 'playlist' as const,
-    title: 'Neon Current',
+    title: '江南烟雨',
   },
   {
-    badge: 'Fresh',
-    id: 'demo-banner-2',
-    imageUrl: createBannerImage('Ocean Echo', 'Cards, motion and spacing stay visible without the API.', bannerColors[1]),
-    subtitle: 'Cards, motion and spacing stay visible without the API.',
+    badge: '垂柳河湖',
+    id: 'jiangnan-banner-2',
+    imageUrl: `${imageBase}/jiangnan-banner-2.png`,
+    subtitle: '灯火入水，柳影随声，适合夜晚慢慢循环',
     targetType: 'playlist' as const,
-    title: 'Ocean Echo',
+    title: '烟雨行舟',
   },
   {
-    badge: 'Mood',
-    id: 'demo-banner-3',
-    imageUrl: createBannerImage('After Hours', 'Use a real backend later to unlock search, login and playback.', bannerColors[2]),
-    subtitle: 'Use a real backend later to unlock search, login and playback.',
+    badge: '月夜古巷',
+    id: 'jiangnan-banner-3',
+    imageUrl: `${imageBase}/jiangnan-banner-3.png`,
+    subtitle: '月照白墙黛瓦，古巷里有一盏温柔的灯',
     targetType: 'playlist' as const,
-    title: 'After Hours',
-  },
-  {
-    badge: 'Live',
-    id: 'demo-banner-4',
-    imageUrl: createBannerImage('Velvet Radio', 'GitHub Pages can host the frontend, but not the Express API.', bannerColors[3]),
-    subtitle: 'GitHub Pages can host the frontend, but not the Express API.',
-    targetType: 'playlist' as const,
-    title: 'Velvet Radio',
-  },
-  {
-    badge: 'Demo',
-    id: 'demo-banner-5',
-    imageUrl: createBannerImage('Static Nights', 'This homepage now falls back to built-in sample data.', bannerColors[4]),
-    subtitle: 'This homepage now falls back to built-in sample data.',
-    targetType: 'playlist' as const,
-    title: 'Static Nights',
+    title: '夜泊枫桥',
   },
 ]
 
 const playlistSeeds = [
-  ['Afterglow Mix', 'Late beats and warm synths'],
-  ['Moonline Drive', 'Night highway pop selection'],
-  ['Cloud Arcade', 'Bright hooks and pixel energy'],
-  ['Blue Harbor', 'Cool tones for focus hours'],
-  ['Prism Sunset', 'Colorful electronic drift'],
-  ['Paper Lights', 'Soft indie vocals and guitars'],
-  ['Silver Tempo', 'Modern dance pulse'],
-  ['Quiet Transit', 'Minimal grooves for work'],
-  ['Aurora Tape', 'Dreamy alt-pop textures'],
-  ['North Avenue', 'City-pop inspired rotation'],
-  ['Signal Bloom', 'Future bass with melody'],
-  ['Sunday Stereo', 'Gentle tracks for reset'],
+  ['烟雨行舟', '细雨、乌篷船与江南慢板', generatedCovers[0]],
+  ['荷塘月色', '月下荷花与清冷弦音', generatedCovers[1]],
+  ['人间烟火', '水巷灯笼与温柔小调', generatedCovers[2]],
+  ['江南忆', '石桥柳影，最忆是水乡', generatedCovers[3]],
+  ['雨巷听笛', '灰青雨幕里的竹笛与箫声', generatedCovers[2]],
+  ['诗词入乐', '词牌、古琴与浅唱低吟', generatedCovers[1]],
+  ['禅意静心', '茶烟、山水与松风入耳', generatedCovers[3]],
+  ['水乡旧梦', '河道灯影与旧时旋律', generatedCovers[2]],
+  ['一梦江南', '低饱和国风夜听精选', generatedCovers[0]],
+  ['春日江南', '垂柳新绿与明净人声', generatedCovers[3]],
+  ['雨打芭蕉', '窗外细雨，室内暖灯', generatedCovers[2]],
+  ['青玉案', '词意清冷，声线温润', generatedCovers[1]],
 ] as const
 
-const recommendedPlaylists = playlistSeeds.map(([title, description], index) => ({
-  coverUrl: createSquareCover(title, 'Playlist', cardColors[index % cardColors.length]),
+const recommendedPlaylists = playlistSeeds.map(([title, description, coverUrl], index) => ({
+  coverUrl,
   description,
-  id: `demo-playlist-${index + 1}`,
-  playCount: 380000 + index * 97000,
+  id: `jiangnan-playlist-${index + 1}`,
+  playCount: 163000 + index * 82000,
   title,
-  trackCount: 24 + index,
+  trackCount: 18 + index,
 }))
 
 const artistSeeds = [
-  'Nova Lane',
-  'Luma Park',
-  'Iris Vale',
-  'Echo Twin',
-  'Milo Wave',
-  'Sora Reed',
-  'Kite Harbor',
-  'Aster Bloom',
-  'Rin Atlas',
-  'Skye Frame',
+  '周深',
+  '毛不易',
+  '李健',
+  '银临',
+  '河图',
+  'HITA',
+  '刘珂矣',
+  '双笙',
+  '许嵩',
+  '叶炫清',
 ] as const
 
 const hotArtists = artistSeeds.map((name, index) => ({
   albumCount: 2 + (index % 4),
   avatarUrl: createAvatar(name, cardColors[index % cardColors.length]),
-  id: `demo-artist-${index + 1}`,
-  musicCount: 18 + index * 3,
+  id: `jiangnan-artist-${index + 1}`,
+  musicCount: 22 + index * 4,
   mvCount: 1 + (index % 3),
   name,
 }))
@@ -204,62 +136,62 @@ function createArtistRef(id: string, name: string): ArtistRef {
   return { id, name }
 }
 
-const hotSongs = [
+const hotSongSeeds = [
   {
-    albumName: 'Neon Current',
+    albumName: '烟雨江南',
     artist: createArtistRef(hotArtists[0].id, hotArtists[0].name),
-    colors: cardColors[0],
-    duration: 214000,
-    name: 'Gravity Call',
+    coverUrl: generatedCovers[0],
+    duration: 254000,
+    name: '烟雨行舟',
   },
   {
-    albumName: 'Blue Harbor',
+    albumName: '人间灯火',
     artist: createArtistRef(hotArtists[1].id, hotArtists[1].name),
-    colors: cardColors[1],
-    duration: 198000,
-    name: 'Satellite Sleep',
+    coverUrl: generatedCovers[2],
+    duration: 238000,
+    name: '人间烟火',
   },
   {
-    albumName: 'Signal Bloom',
+    albumName: '江南忆',
     artist: createArtistRef(hotArtists[2].id, hotArtists[2].name),
-    colors: cardColors[2],
-    duration: 231000,
-    name: 'Mirage Tape',
+    coverUrl: generatedCovers[3],
+    duration: 226000,
+    name: '江南忆',
   },
   {
-    albumName: 'Velvet Radio',
+    albumName: '荷塘清音',
     artist: createArtistRef(hotArtists[3].id, hotArtists[3].name),
-    colors: cardColors[3],
-    duration: 205000,
-    name: 'Paper Skies',
+    coverUrl: generatedCovers[1],
+    duration: 241000,
+    name: '雨巷听笛',
   },
   {
-    albumName: 'Static Nights',
+    albumName: '月夜古巷',
     artist: createArtistRef(hotArtists[4].id, hotArtists[4].name),
-    colors: cardColors[4],
-    duration: 223000,
-    name: 'Midnight Relay',
+    coverUrl: generatedCovers[2],
+    duration: 216000,
+    name: '夜色如水',
   },
   {
-    albumName: 'Aurora Tape',
+    albumName: '青玉案',
     artist: createArtistRef(hotArtists[5].id, hotArtists[5].name),
-    colors: cardColors[5],
-    duration: 247000,
-    name: 'Summer Circuit',
+    coverUrl: generatedCovers[1],
+    duration: 232000,
+    name: '青玉案',
   },
   {
-    albumName: 'Sunday Stereo',
+    albumName: '江南慢',
     artist: createArtistRef(hotArtists[6].id, hotArtists[6].name),
-    colors: cardColors[0],
-    duration: 193000,
-    name: 'Velvet Pulse',
+    coverUrl: generatedCovers[2],
+    duration: 249000,
+    name: '声声慢',
   },
   {
-    albumName: 'Moonline Drive',
+    albumName: '一梦江南',
     artist: createArtistRef(hotArtists[7].id, hotArtists[7].name),
-    colors: cardColors[1],
-    duration: 218000,
-    name: 'Window Glow',
+    coverUrl: generatedCovers[0],
+    duration: 220000,
+    name: '一梦江南',
   },
 ] as const
 
@@ -267,15 +199,69 @@ export const STATIC_HOME_PAGE_DATA: HomePageData = {
   banners,
   recommendedPlaylists,
   hotArtists,
-  hotSongs: hotSongs.map((song, index) => ({
-    albumId: `demo-album-${index + 1}`,
+  hotSongs: hotSongSeeds.map((song, index) => ({
+    albumId: `jiangnan-album-${index + 1}`,
     albumName: song.albumName,
     artistNames: [song.artist.name],
     artists: [song.artist],
-    coverUrl: createSquareCover(song.name, song.albumName, song.colors),
+    coverUrl: song.coverUrl,
     duration: song.duration,
-    id: `demo-song-${index + 1}`,
+    id: `jiangnan-song-${index + 1}`,
     name: song.name,
     playable: true,
   })),
 }
+
+function createPlaylistCreator(index: number): PlaylistCreator {
+  const artist = hotArtists[index % hotArtists.length]
+
+  return {
+    id: artist.id,
+    nickname: artist.name,
+    avatarUrl: artist.avatarUrl,
+  }
+}
+
+export const STATIC_PLAYLIST_DETAILS: Record<string, PlaylistDetail> = Object.fromEntries(
+  recommendedPlaylists.map((playlist, index) => {
+    const creator = createPlaylistCreator(index)
+    const baseTracks = STATIC_HOME_PAGE_DATA.hotSongs
+    const tracks = Array.from({ length: 12 }, (_, trackIndex) => {
+      const source = baseTracks[(index + trackIndex) % baseTracks.length]
+
+      return {
+        id: `${playlist.id}-track-${trackIndex + 1}`,
+        name: source.name,
+        artists: source.artists,
+        artistNames: source.artistNames,
+        albumId: source.albumId,
+        albumName: source.albumName ?? `${playlist.title} 选集`,
+        coverUrl: source.coverUrl,
+        duration: source.duration,
+        playable: source.playable,
+      }
+    })
+
+    const detail: PlaylistDetail = {
+      id: playlist.id,
+      name: playlist.title,
+      coverUrl: playlist.coverUrl,
+      description:
+        playlist.description ||
+        '这是一组适合烟雨、夜行和独处时循环播放的国风曲目，保留旋律，也保留一点留白。',
+      tags: ['江南水乡', index % 2 === 0 ? '烟雨夜听' : '国风雅集', '静态演示'],
+      trackCount: tracks.length,
+      playCount: playlist.playCount ?? 0,
+      subscribedCount: 26000 + index * 1400,
+      commentCount: 680 + index * 26,
+      shareCount: 320 + index * 18,
+      createTime: Date.now() - (index + 20) * 86400000,
+      updateTime: Date.now() - (index + 3) * 86400000,
+      trackUpdateTime: Date.now() - (index + 1) * 86400000,
+      creator,
+      tracks,
+    }
+
+    return [playlist.id, detail]
+  }),
+)

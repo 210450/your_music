@@ -156,7 +156,7 @@ const hasAnyComments = computed(() => props.hotComments.length > 0 || props.comm
 }
 
 .comments-panel__heading {
-  color: rgba(247, 250, 255, 0.94);
+  color: rgba(248, 241, 220, 0.9);
   font-size: 15px;
   font-weight: 700;
 }
@@ -169,16 +169,16 @@ const hasAnyComments = computed(() => props.hotComments.length > 0 || props.comm
   gap: 10px;
   min-height: 120px;
   padding: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(234, 239, 255, 0.62);
+  border: 1px solid rgba(226, 216, 184, 0.07);
+  border-radius: 18px;
+  background: rgba(239, 229, 193, 0.026);
+  color: rgba(180, 192, 174, 0.68);
   text-align: center;
 }
 
 .comments-panel__state--error,
 .comments-panel__inline-error {
-  color: #ffd7e4;
+  color: rgba(245, 191, 172, 0.88);
 }
 
 .comments-panel__inline-error {
@@ -190,10 +190,10 @@ const hasAnyComments = computed(() => props.hotComments.length > 0 || props.comm
 .comments-panel__more {
   height: 38px;
   padding: 0 16px;
-  border: 0;
+  border: 1px solid rgba(226, 216, 184, 0.08);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  color: rgba(249, 251, 255, 0.92);
+  background: rgba(239, 229, 193, 0.04);
+  color: rgba(248, 241, 220, 0.86);
   cursor: pointer;
   transition:
     transform 180ms ease,
@@ -203,7 +203,7 @@ const hasAnyComments = computed(() => props.hotComments.length > 0 || props.comm
 .comments-panel__retry:hover,
 .comments-panel__more:hover:not(:disabled) {
   transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(214, 168, 102, 0.09);
 }
 
 .comments-panel__more:disabled {
@@ -216,11 +216,11 @@ const hasAnyComments = computed(() => props.hotComments.length > 0 || props.comm
   grid-template-columns: 42px minmax(0, 1fr);
   gap: 12px;
   padding: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 22px;
+  border: 1px solid rgba(226, 216, 184, 0.06);
+  border-radius: 18px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.03)),
-    rgba(10, 12, 30, 0.5);
+    radial-gradient(circle at 8% 0%, rgba(214, 168, 102, 0.028), transparent 34%),
+    linear-gradient(180deg, rgba(10, 39, 33, 0.2), rgba(5, 19, 16, 0.12));
 }
 
 .comment-card__avatar {
@@ -228,7 +228,9 @@ const hasAnyComments = computed(() => props.hotComments.length > 0 || props.comm
   height: 42px;
   border-radius: 999px;
   object-fit: cover;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(239, 229, 193, 0.04);
+  border: 1px solid rgba(226, 216, 184, 0.08);
+  filter: saturate(0.8) brightness(0.92);
 }
 
 .comment-card__body {
@@ -247,7 +249,7 @@ const hasAnyComments = computed(() => props.hotComments.length > 0 || props.comm
 }
 
 .comment-card__nickname {
-  color: rgba(250, 252, 255, 0.96);
+  color: rgba(248, 241, 220, 0.92);
   font-size: 13px;
 }
 
@@ -256,13 +258,13 @@ const hasAnyComments = computed(() => props.hotComments.length > 0 || props.comm
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: rgba(223, 229, 255, 0.54);
+  color: rgba(180, 192, 174, 0.58);
   font-size: 12px;
 }
 
 .comment-card__content {
   margin: 0;
-  color: rgba(245, 247, 255, 0.9);
+  color: rgba(231, 225, 203, 0.84);
   font-size: 13px;
   line-height: 1.8;
   white-space: pre-wrap;
@@ -274,16 +276,16 @@ const hasAnyComments = computed(() => props.hotComments.length > 0 || props.comm
   flex-wrap: wrap;
   gap: 4px;
   padding: 10px 12px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(226, 233, 255, 0.74);
+  border-radius: 14px;
+  background: rgba(239, 229, 193, 0.032);
+  color: rgba(180, 192, 174, 0.7);
   font-size: 12px;
   line-height: 1.7;
   word-break: break-word;
 }
 
 .comment-card__reply-user {
-  color: rgba(255, 195, 223, 0.92);
+  color: rgba(229, 197, 133, 0.88);
 }
 
 @media (max-width: 640px) {

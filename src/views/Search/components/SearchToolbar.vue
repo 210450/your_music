@@ -97,7 +97,7 @@ const emit = defineEmits<{
   gap: 18px;
   align-items: center;
   padding-bottom: 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .search-toolbar__left,
@@ -111,28 +111,28 @@ const emit = defineEmits<{
 .search-tabs {
   display: inline-flex;
   align-items: center;
-  width: 152px;
-  gap: 3px;
-  padding: 3px;
-  border-radius: 10px;
-  background: rgba(20, 11, 51, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  width: 196px;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .search-tabs__item {
-  height: 24px;
+  height: 32px;
   min-width: 0;
   flex: 1;
-  padding: 0 6px;
+  padding: 0 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 999px;
   background: transparent;
-  color: rgba(234, 240, 255, 0.58);
-  font-size: 11px;
+  color: var(--app-ink-muted);
+  font-size: 12px;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -148,16 +148,14 @@ const emit = defineEmits<{
 }
 
 .search-tabs__item--active {
-  color: #fff;
-  background: linear-gradient(180deg, #ff6bbf, #ef4c8a);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 4px 10px rgba(239, 76, 138, 0.24);
+  color: rgba(255, 242, 204, 0.96);
+  background: linear-gradient(135deg, rgba(216, 168, 102, 0.28), rgba(101, 142, 116, 0.24));
+  box-shadow: 0 8px 18px rgba(0, 10, 7, 0.18);
 }
 
 .search-tabs__icon {
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   flex: none;
 }
 
@@ -167,25 +165,22 @@ const emit = defineEmits<{
 }
 
 .search-toolbar__play-all {
-  width: 74px;
-  height: 24px;
-  padding: 0 10px;
+  height: 34px;
+  padding: 0 14px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
   border: 0;
-  border-radius: 8px;
-  background: linear-gradient(180deg, #ff61b4, #ef4c8a);
-  color: #fff;
-  font-size: 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d6a866, #6f8e72);
+  color: #10221c;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 6px 14px rgba(239, 76, 138, 0.2);
+  box-shadow: 0 10px 18px rgba(216, 168, 102, 0.18);
 }
 
 .search-toolbar__play-all:disabled {
@@ -195,14 +190,14 @@ const emit = defineEmits<{
 }
 
 .search-toolbar__play-icon {
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   flex: none;
 }
 
 .search-toolbar__query,
 .search-toolbar__count {
-  color: rgba(232, 238, 255, 0.72);
+  color: var(--app-ink-soft);
   font-size: 12px;
   white-space: nowrap;
 }
@@ -216,11 +211,11 @@ const emit = defineEmits<{
 }
 
 .search-toolbar__query strong {
-  color: #ff8ec7;
+  color: #fff;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
@@ -229,21 +224,21 @@ const emit = defineEmits<{
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px;
-  border-radius: 10px;
-  background: rgba(17, 13, 46, 0.44);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .search-pager__button {
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border: 0;
-  border-radius: 7px;
+  border-radius: 999px;
   background: transparent;
   color: rgba(240, 244, 255, 0.82);
   cursor: pointer;
@@ -255,9 +250,9 @@ const emit = defineEmits<{
 }
 
 .search-pager__label {
-  min-width: 42px;
+  min-width: 52px;
   color: rgba(244, 247, 255, 0.88);
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
@@ -291,7 +286,7 @@ const emit = defineEmits<{
 
 @media (max-width: 720px) {
   .search-toolbar__query strong {
-    font-size: 22px;
+    font-size: 14px;
   }
 }
 
@@ -302,7 +297,7 @@ const emit = defineEmits<{
   }
 
   .search-toolbar__query strong {
-    font-size: 18px;
+    font-size: 14px;
   }
 
   .search-toolbar__right {

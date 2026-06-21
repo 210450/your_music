@@ -3,7 +3,7 @@
         <div class="home__empty">
           <span class="home__empty-tag">Next</span>
           <p class="home__empty-text">
-            单曲区还没接好时，可以先把 banner 和歌单区做顺，整体视觉已经会很像首页了。
+            单曲区数据暂时为空时，首页仍会保留完整的导航节奏和内容层级。
           </p>
         </div>
       </section>
@@ -33,7 +33,7 @@ const props = defineProps<{
   height: 28px;
   padding: 0 14px;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(255, 70, 168, 0.86), rgba(92, 142, 255, 0.86));
+  background: linear-gradient(135deg, var(--app-accent), var(--app-accent-cool));
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -42,7 +42,7 @@ const props = defineProps<{
 
 .home__empty-text {
   margin: 0;
-  color: rgba(233, 239, 255, 0.68);
+  color: var(--app-ink-muted);
   font-size: 13px;
   line-height: 1.8;
 }

@@ -116,16 +116,17 @@ function getItemMeta(item: SearchSuggestionItem) {
   max-height: min(420px, calc(100vh - 120px));
   padding: 6px 0;
   overflow: auto;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
+  border: 1px solid rgba(232, 220, 184, 0.14);
+  border-radius: var(--app-radius-lg);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04)),
-    rgba(14, 13, 36, 0.96);
+    radial-gradient(circle at top right, rgba(214, 168, 102, 0.12), transparent 28%),
+    linear-gradient(180deg, rgba(239, 229, 193, 0.08), rgba(239, 229, 193, 0.03)),
+    rgba(8, 29, 25, 0.96);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 20px 42px rgba(3, 5, 18, 0.36);
+    0 20px 42px rgba(0, 8, 6, 0.38);
   backdrop-filter: blur(22px);
-  color: rgba(244, 247, 255, 0.92);
+  color: rgba(248, 239, 210, 0.92);
 }
 
 .search-suggest::-webkit-scrollbar {
@@ -135,7 +136,7 @@ function getItemMeta(item: SearchSuggestionItem) {
 .search-suggest::-webkit-scrollbar-thumb {
   border: 2px solid transparent;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(238, 224, 184, 0.18);
   background-clip: padding-box;
 }
 
@@ -147,12 +148,12 @@ function getItemMeta(item: SearchSuggestionItem) {
 }
 
 .search-suggest__group + .search-suggest__group {
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-top: 1px solid rgba(232, 220, 184, 0.08);
 }
 
 .search-suggest__label {
   padding-top: 7px;
-  color: rgba(225, 232, 255, 0.48);
+  color: rgba(222, 207, 165, 0.58);
   font-size: 12px;
   line-height: 1.2;
   white-space: nowrap;
@@ -175,7 +176,7 @@ function getItemMeta(item: SearchSuggestionItem) {
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: rgba(239, 243, 255, 0.9);
+  color: rgba(238, 229, 199, 0.9);
   text-align: left;
   cursor: pointer;
   transition:
@@ -185,8 +186,8 @@ function getItemMeta(item: SearchSuggestionItem) {
 
 .search-suggest__item:hover,
 .search-suggest__item--active {
-  background: rgba(118, 148, 255, 0.16);
-  color: #fff;
+  background: rgba(214, 168, 102, 0.15);
+  color: rgba(255, 243, 209, 0.98);
 }
 
 .search-suggest__title,
@@ -205,17 +206,17 @@ function getItemMeta(item: SearchSuggestionItem) {
 .search-suggest__title mark {
   padding: 0;
   background: transparent;
-  color: #7ea0ff;
+  color: #e1b66d;
 }
 
 .search-suggest__meta {
-  color: rgba(217, 226, 255, 0.62);
+  color: rgba(222, 214, 188, 0.62);
   font-size: 12px;
 }
 
 .search-suggest__state {
   padding: 14px 16px;
-  color: rgba(226, 233, 255, 0.62);
+  color: rgba(222, 214, 188, 0.62);
   font-size: 12px;
 }
 

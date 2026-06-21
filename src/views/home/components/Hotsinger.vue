@@ -2,7 +2,7 @@
   <section class="block">
     <div class="block__head">
       <div>
-        <span class="block__eyebrow">Artists</span>
+        <span class="block__eyebrow">最近关注度很高的声音</span>
         <h2>热门歌手</h2>
       </div>
       <button
@@ -10,7 +10,7 @@
         type="button"
         @click="openDiscoverPage"
       >
-        查看更多
+        更多
       </button>
     </div>
 
@@ -72,26 +72,44 @@ function openDiscoverPage() {
 .artist-row {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
 }
 
 .artist-card {
-  padding: 0;
+  padding: 12px 8px 10px;
   border: 0;
-  background: transparent;
+  border: 1px solid rgba(232, 220, 184, 0.055);
+  border-radius: var(--app-radius-lg);
+  background:
+    radial-gradient(circle at 52% 0%, rgba(214, 168, 102, 0.026), transparent 34%),
+    linear-gradient(180deg, rgba(11, 39, 33, 0.14), rgba(5, 19, 16, 0.09));
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   text-align: center;
   color: inherit;
   cursor: pointer;
-  transition: transform 180ms ease;
+  box-shadow: inset 0 1px 0 rgba(248, 238, 211, 0.016);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .artist-card:hover,
 .artist-card:focus-visible {
   transform: translateY(-2px);
+  border-color: rgba(214, 168, 102, 0.13);
+  background:
+    radial-gradient(circle at 52% 0%, rgba(214, 168, 102, 0.04), transparent 34%),
+    linear-gradient(180deg, rgba(12, 45, 38, 0.2), rgba(5, 19, 16, 0.12));
+  box-shadow:
+    inset 0 1px 0 rgba(248, 238, 211, 0.026),
+    0 10px 22px rgba(0, 10, 7, 0.08);
   outline: none;
 }
 
@@ -100,14 +118,15 @@ function openDiscoverPage() {
   width: min(100%, 92px);
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(232, 220, 184, 0.13);
+  filter: saturate(0.78) brightness(0.9) contrast(0.96);
   box-shadow:
-    0 0 0 4px rgba(103, 78, 220, 0.14),
-    0 10px 20px rgba(8, 5, 27, 0.16);
+    0 0 0 6px rgba(214, 168, 102, 0.035),
+    0 10px 20px rgba(0, 10, 7, 0.13);
 }
 
 .artist-card__name {
-  color: rgba(246, 243, 255, 0.86);
+  color: rgba(231, 225, 203, 0.76);
   font-size: 12px;
   line-height: 1.4;
 }

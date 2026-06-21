@@ -42,10 +42,9 @@ const homeData = ref<HomePageData>({
 })
 const isStaticPreview = IS_STATIC_PREVIEW
 
-function applyStaticPreviewData() {
+function applyJiangnanHomeData(message = '') {
   homeData.value = STATIC_HOME_PAGE_DATA
-  previewMessage.value =
-    '当前站点运行在 GitHub Pages 静态演示模式，首页内容来自内置示例数据。完整的搜索、登录、播放、评论等功能需要单独部署 API 服务。'
+  previewMessage.value = message
 }
 
 async function loadHomePage() {
@@ -54,17 +53,22 @@ async function loadHomePage() {
   previewMessage.value = ''
 
   if (IS_STATIC_PREVIEW) {
-    applyStaticPreviewData()
+    applyJiangnanHomeData('静态演示模式已载入江南乐府示例数据，搜索、登录、播放和评论等完整能力需要连接 API 服务。')
     loading.value = false
     return
   }
 
   try {
-    homeData.value = await getHomePage({
+    const apiHomeData = await getHomePage({
       songLimit: INITIAL_SONG_LIMIT,
     })
+    homeData.value = {
+      ...apiHomeData,
+      banners: STATIC_HOME_PAGE_DATA.banners,
+    }
   } catch (err) {
-    error.value = err instanceof Error ? err.message : '首页加载失败'
+    applyJiangnanHomeData('接口数据暂时不可用，已切换到江南乐府本地示例图片与内容。')
+    console.warn('Home page API fallback:', err)
   } finally {
     loading.value = false
   }
@@ -79,7 +83,7 @@ onMounted(() => {
 .home {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
   width: 100%;
   min-height: 100%;
   padding-bottom: 12px;
@@ -91,36 +95,33 @@ onMounted(() => {
   place-items: center;
   min-height: 220px;
   padding: 28px;
-  border-radius: 28px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-xl);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
-    rgba(19, 12, 61, 0.5);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.03),
-    0 12px 28px rgba(10, 7, 31, 0.18);
-  color: rgba(244, 242, 255, 0.84);
+    linear-gradient(180deg, rgba(239, 229, 193, 0.045), rgba(239, 229, 193, 0.015)),
+    rgba(10, 31, 27, 0.78);
+  box-shadow: 0 14px 34px rgba(0, 10, 7, 0.2);
+  color: var(--app-ink-soft);
   text-align: center;
 }
 
 .home__content {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
 }
 
 .home__preview-note {
   padding: 16px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 22px;
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius-lg);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02)),
-    rgba(24, 16, 70, 0.5);
-  color: rgba(244, 241, 255, 0.88);
+    linear-gradient(180deg, rgba(239, 229, 193, 0.05), rgba(239, 229, 193, 0.018)),
+    rgba(10, 31, 27, 0.72);
+  color: var(--app-ink-soft);
   font-size: 13px;
   line-height: 1.75;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 12px 28px rgba(10, 7, 31, 0.14);
+  box-shadow: 0 10px 24px rgba(0, 10, 7, 0.18);
 }
 
 .home__state--error {

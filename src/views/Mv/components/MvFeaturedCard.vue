@@ -4,10 +4,7 @@ import { Play, Video } from 'lucide-vue-next'
 import type { MvFeaturedItem } from '@/api/mv'
 import { formatDurationMs } from '@/utils/playerTrack'
 
-// 远端封面图如果失效，卡片仍然要保持“像一张 MV 封面”而不是一块空白。
-// 这里用内联 SVG 做兜底，不依赖额外静态资源。
-const FALLBACK_COVER_URL =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23281772'/%3E%3Cstop offset='0.52' stop-color='%230f8ddf'/%3E%3Cstop offset='1' stop-color='%230f153f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='360' rx='36' fill='url(%23g)'/%3E%3Ccircle cx='490' cy='90' r='86' fill='rgba(255,255,255,.1)'/%3E%3Ccircle cx='136' cy='278' r='110' fill='rgba(217,61,255,.18)'/%3E%3Crect x='104' y='122' width='432' height='116' rx='22' fill='rgba(8,10,26,.38)' stroke='rgba(255,255,255,.14)'/%3E%3Cpolygon points='278,153 278,207 336,180' fill='rgba(255,255,255,.9)'/%3E%3C/svg%3E"
+const FALLBACK_COVER_URL = '/jiangnan/jiangnan-banner-2.png'
 
 const props = defineProps<{
   mv: MvFeaturedItem
@@ -104,19 +101,20 @@ function handleCoverError(event: Event) {
   width: 100%;
   min-width: 0;
   padding: 0;
-  border: 0;
+  border: 1px solid rgba(229, 213, 171, 0.14);
   display: flex;
   flex-direction: column;
   overflow: hidden;
   text-align: left;
   cursor: pointer;
-  border-radius: 20px;
+  border-radius: 0;
   background:
-    linear-gradient(180deg, rgba(18, 16, 64, 0.96), rgba(30, 12, 63, 0.98)),
-    rgba(17, 12, 52, 0.94);
+    linear-gradient(180deg, rgba(239, 229, 193, 0.062), rgba(239, 229, 193, 0.022)),
+    rgba(5, 23, 20, 0.72);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 18px 36px rgba(5, 7, 24, 0.24);
+    inset 0 1px 0 rgba(239, 229, 193, 0.06),
+    0 18px 36px rgba(2, 13, 10, 0.22);
+  backdrop-filter: blur(14px);
   transition:
     transform 180ms ease,
     box-shadow 180ms ease,
@@ -126,10 +124,11 @@ function handleCoverError(event: Event) {
 .mv-card:hover,
 .mv-card:focus-visible {
   transform: translateY(-4px);
+  border-color: rgba(216, 179, 108, 0.28);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 24px 42px rgba(5, 7, 24, 0.3);
-  filter: saturate(1.04);
+    inset 0 1px 0 rgba(239, 229, 193, 0.1),
+    0 24px 42px rgba(2, 13, 10, 0.3);
+  filter: saturate(0.98);
   outline: none;
 }
 
@@ -143,6 +142,7 @@ function handleCoverError(event: Event) {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: saturate(0.9) contrast(0.96);
 }
 
 .mv-card__metrics {
@@ -163,9 +163,9 @@ function handleCoverError(event: Event) {
   align-items: center;
   gap: 4px;
   border-radius: 999px;
-  background: rgba(10, 12, 24, 0.58);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: rgba(248, 250, 255, 0.92);
+  background: rgba(3, 13, 12, 0.62);
+  border: 1px solid rgba(229, 213, 171, 0.14);
+  color: rgba(248, 238, 211, 0.92);
   font-size: 10px;
   font-variant-numeric: tabular-nums;
   backdrop-filter: blur(12px);
@@ -190,14 +190,14 @@ function handleCoverError(event: Event) {
 
 .mv-card__spotlight {
   background:
-    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.16), transparent 24%),
-    linear-gradient(180deg, rgba(10, 12, 30, 0.02) 0%, rgba(10, 12, 30, 0.12) 46%, rgba(8, 9, 25, 0.72) 100%);
+    radial-gradient(circle at 20% 10%, rgba(239, 229, 193, 0.13), transparent 24%),
+    linear-gradient(180deg, rgba(5, 20, 18, 0.02) 0%, rgba(5, 20, 18, 0.16) 46%, rgba(3, 13, 12, 0.74) 100%);
 }
 
 .mv-card__shadow {
   background:
-    linear-gradient(180deg, rgba(9, 11, 24, 0) 48%, rgba(9, 11, 24, 0.22) 66%, rgba(8, 10, 24, 0.82) 100%),
-    linear-gradient(90deg, rgba(118, 24, 191, 0.22), rgba(31, 111, 255, 0.1));
+    linear-gradient(180deg, rgba(4, 16, 14, 0) 48%, rgba(4, 16, 14, 0.24) 66%, rgba(3, 13, 12, 0.82) 100%),
+    linear-gradient(90deg, rgba(216, 179, 108, 0.13), rgba(115, 153, 117, 0.08));
   mix-blend-mode: screen;
 }
 
@@ -208,9 +208,9 @@ function handleCoverError(event: Event) {
   flex-direction: column;
   gap: 6px;
   background:
-    radial-gradient(circle at 20% 0%, rgba(198, 82, 255, 0.12), transparent 32%),
-    radial-gradient(circle at 82% 10%, rgba(48, 146, 255, 0.12), transparent 28%),
-    linear-gradient(180deg, rgba(42, 17, 84, 0.98), rgba(22, 13, 54, 0.98));
+    radial-gradient(circle at 20% 0%, rgba(216, 179, 108, 0.1), transparent 32%),
+    radial-gradient(circle at 82% 10%, rgba(115, 153, 117, 0.11), transparent 28%),
+    linear-gradient(180deg, rgba(9, 34, 29, 0.92), rgba(5, 21, 18, 0.96));
 }
 
 .mv-card__eyebrow,
@@ -232,20 +232,20 @@ function handleCoverError(event: Event) {
 }
 
 .mv-card__badge {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: rgba(246, 242, 255, 0.8);
+  background: rgba(216, 179, 108, 0.1);
+  border: 1px solid rgba(216, 179, 108, 0.16);
+  color: rgba(239, 223, 174, 0.82);
 }
 
 .mv-card__hint {
-  color: rgba(215, 223, 255, 0.46);
+  color: rgba(206, 219, 201, 0.48);
 }
 
 .mv-card__title {
   display: -webkit-box;
   overflow: hidden;
   margin: 0;
-  color: rgba(252, 251, 255, 0.98);
+  color: rgba(248, 238, 211, 0.98);
   font-size: 15px;
   line-height: 1.25;
   letter-spacing: 0;
@@ -262,12 +262,12 @@ function handleCoverError(event: Event) {
 
 .mv-card__artist {
   margin: 0;
-  color: rgba(230, 236, 255, 0.68);
+  color: rgba(232, 221, 191, 0.68);
   font-size: 11px;
 }
 
 .mv-card__subline {
-  color: rgba(216, 224, 255, 0.42);
+  color: rgba(206, 219, 201, 0.42);
   font-size: 10px;
 }
 
@@ -279,8 +279,8 @@ function handleCoverError(event: Event) {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(248, 249, 255, 0.88);
+  background: rgba(239, 229, 193, 0.08);
+  color: rgba(248, 238, 211, 0.88);
 }
 
 .mv-card__action-icon {
@@ -290,10 +290,6 @@ function handleCoverError(event: Event) {
 }
 
 @media (max-width: 640px) {
-  .mv-card {
-    border-radius: 22px;
-  }
-
   .mv-card__body {
     min-height: 110px;
     padding: 11px;

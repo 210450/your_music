@@ -6,7 +6,7 @@ import { formatDurationMs } from '@/utils/playerTrack'
 import CommentsPanel from './CommentsPanel.vue'
 
 const FALLBACK_COVER_URL =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff5faf'/%3E%3Cstop offset='1' stop-color='%2351a8ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='240' height='240' rx='42' fill='url(%23g)'/%3E%3Ccircle cx='120' cy='94' r='30' fill='rgba(255,255,255,.72)'/%3E%3Crect x='58' y='146' width='124' height='38' rx='19' fill='rgba(255,255,255,.48)'/%3E%3C/svg%3E"
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231d473c'/%3E%3Cstop offset='1' stop-color='%23071613'/%3E%3C/linearGradient%3E%3CradialGradient id='l' cx='.72' cy='.24' r='.52'%3E%3Cstop offset='0' stop-color='%23d6a866' stop-opacity='.58'/%3E%3Cstop offset='1' stop-color='%23d6a866' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='240' height='240' rx='42' fill='url(%23g)'/%3E%3Crect width='240' height='240' rx='42' fill='url(%23l)'/%3E%3Ccircle cx='120' cy='102' r='38' fill='%23e8dfbd' fill-opacity='.24'/%3E%3Cpath d='M58 164c30-34 55-48 79-42 18 5 30 20 45 42' fill='%2385a992' fill-opacity='.24'/%3E%3C/svg%3E"
 
 const COMMENT_PAGE_SIZE = 12
 
@@ -265,10 +265,10 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 22% 18%, rgba(255, 86, 205, 0.2), transparent 24%),
-    radial-gradient(circle at 78% 14%, rgba(72, 166, 255, 0.22), transparent 24%),
-    rgba(5, 7, 18, 0.78);
-  backdrop-filter: blur(18px);
+    radial-gradient(circle at 22% 18%, rgba(214, 168, 102, 0.08), transparent 24%),
+    radial-gradient(circle at 78% 14%, rgba(133, 169, 146, 0.1), transparent 26%),
+    rgba(2, 13, 11, 0.72);
+  backdrop-filter: blur(16px) saturate(0.86);
 }
 
 .song-comments-dialog__panel {
@@ -281,15 +281,16 @@ onBeforeUnmount(() => {
   flex-direction: column;
   gap: 22px;
   padding: 24px;
-  border: 1px solid rgba(211, 204, 255, 0.14);
-  border-radius: 30px;
+  border: 1px solid rgba(226, 216, 184, 0.105);
+  border-radius: 24px;
   background:
-    radial-gradient(circle at 14% 12%, rgba(229, 64, 255, 0.14), transparent 24%),
-    radial-gradient(circle at 80% 18%, rgba(63, 168, 255, 0.18), transparent 26%),
-    linear-gradient(135deg, rgba(27, 15, 72, 0.98), rgba(14, 20, 63, 0.98));
+    radial-gradient(circle at 14% 12%, rgba(214, 168, 102, 0.06), transparent 25%),
+    radial-gradient(circle at 80% 18%, rgba(133, 169, 146, 0.07), transparent 28%),
+    linear-gradient(135deg, rgba(12, 42, 35, 0.76), rgba(5, 22, 19, 0.82));
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 28px 64px rgba(0, 0, 0, 0.38);
+    inset 0 1px 0 rgba(248, 238, 211, 0.044),
+    0 24px 56px rgba(0, 10, 7, 0.28);
+  backdrop-filter: blur(22px) saturate(0.88);
 }
 
 .song-comments-dialog__close {
@@ -304,8 +305,8 @@ onBeforeUnmount(() => {
   justify-content: center;
   border: 0;
   border-radius: 999px;
-  background: rgba(10, 12, 26, 0.6);
-  color: rgba(250, 250, 255, 0.9);
+  background: rgba(4, 18, 15, 0.55);
+  color: rgba(248, 241, 220, 0.88);
   cursor: pointer;
 }
 
@@ -320,8 +321,11 @@ onBeforeUnmount(() => {
   width: 148px;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(232, 220, 184, 0.12);
+  border-radius: 18px;
+  background: rgba(239, 229, 193, 0.04);
+  filter: saturate(0.76) brightness(0.9) contrast(0.94);
+  box-shadow: 0 12px 26px rgba(0, 10, 7, 0.16);
 }
 
 .song-comments-dialog__copy {
@@ -332,7 +336,7 @@ onBeforeUnmount(() => {
 }
 
 .song-comments-dialog__eyebrow {
-  color: rgba(214, 222, 255, 0.5);
+  color: rgba(214, 190, 133, 0.62);
   font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -340,14 +344,14 @@ onBeforeUnmount(() => {
 
 .song-comments-dialog__title {
   margin: 0;
-  color: rgba(251, 250, 255, 0.98);
+  color: rgba(248, 241, 220, 0.96);
   font-size: clamp(28px, 4vw, 34px);
   line-height: 1.12;
 }
 
 .song-comments-dialog__artist {
   margin: 0;
-  color: rgba(235, 240, 255, 0.7);
+  color: rgba(180, 192, 174, 0.72);
   font-size: 14px;
 }
 
@@ -364,9 +368,9 @@ onBeforeUnmount(() => {
   min-height: 34px;
   padding: 0 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(245, 247, 255, 0.84);
+  background: rgba(239, 229, 193, 0.042);
+  border: 1px solid rgba(226, 216, 184, 0.075);
+  color: rgba(231, 225, 203, 0.78);
   font-size: 12px;
 }
 
