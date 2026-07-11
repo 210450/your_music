@@ -126,7 +126,10 @@ async function openPlayer() {
   gap: clamp(14px, 1.8vw, 26px);
   overflow: hidden;
   isolation: isolate;
-  background: #061b17;
+  background:
+    radial-gradient(circle at 80% 16%, rgba(255, 255, 255, 0.04), transparent 16%),
+    radial-gradient(circle at 20% 78%, rgba(95, 128, 112, 0.28), transparent 26%),
+    linear-gradient(180deg, #1e3b35 0%, #15302b 48%, #081613 100%);
   color: rgba(248, 241, 220, 0.94);
 }
 
@@ -145,14 +148,13 @@ async function openPlayer() {
 .entry-page__bg {
   inset: 0;
   background-image:
-    linear-gradient(90deg, rgba(2, 14, 11, 0.44), rgba(6, 44, 39, 0.02) 45%, rgba(2, 14, 11, 0.2)),
-    linear-gradient(180deg, rgba(5, 38, 31, 0.02), rgba(3, 18, 15, 0.2)),
+    linear-gradient(90deg, rgba(2, 14, 11, 0.52), rgba(6, 44, 39, 0.05) 45%, rgba(2, 14, 11, 0.28)),
+    linear-gradient(180deg, rgba(5, 38, 31, 0.08), rgba(3, 18, 15, 0.26)),
     url('/jiangnan/jiangnan-entry-bg-designed.png');
   background-position: center;
   background-size: cover;
-  filter: saturate(1.16) brightness(1.08) contrast(1.02);
+  filter: saturate(1.06) brightness(0.92) contrast(0.98);
   transform: scale(1.04);
-  will-change: transform;
   animation: entry-scene-breathe 26s ease-in-out infinite alternate;
 }
 
@@ -162,9 +164,9 @@ async function openPlayer() {
   width: 44vw;
   height: 42vh;
   border-radius: 50%;
-  background: rgba(111, 201, 179, 0.18);
-  filter: blur(42px);
-  opacity: 0.24;
+  background: rgba(145, 179, 160, 0.18);
+  filter: blur(48px);
+  opacity: 0.22;
   mix-blend-mode: screen;
 }
 
@@ -174,18 +176,17 @@ async function openPlayer() {
     repeating-linear-gradient(
       106deg,
       transparent 0 52px,
-      rgba(219, 239, 230, 0.09) 53px 54px,
+      rgba(219, 239, 230, 0.08) 53px 54px,
       transparent 55px 138px
     );
   background-size: 220px 340px;
   opacity: 0.06;
   transform: translate3d(3%, -18%, 0);
-  will-change: transform;
   animation: entry-rain-fall 5.8s linear infinite;
 }
 
 .entry-page__rain--far {
-  opacity: 0.032;
+  opacity: 0.03;
   background-size: 320px 460px;
   animation-duration: 8.4s;
   animation-delay: -2.4s;
@@ -196,28 +197,15 @@ async function openPlayer() {
   width: 28vw;
   height: 50vh;
   min-width: 280px;
-  opacity: 0.16;
+  opacity: 0.14;
   transform-origin: 12% 0;
   background:
-    linear-gradient(98deg, transparent 0 18%, rgba(7, 39, 31, 0.38) 18.2%, transparent 19.2%),
-    linear-gradient(92deg, transparent 0 32%, rgba(11, 52, 42, 0.3) 32.2%, transparent 33.1%),
-    linear-gradient(86deg, transparent 0 47%, rgba(12, 61, 48, 0.24) 47.2%, transparent 48.1%),
-    linear-gradient(78deg, transparent 0 62%, rgba(12, 61, 48, 0.2) 62.2%, transparent 63%),
-    radial-gradient(ellipse at 0 0, rgba(14, 74, 58, 0.34), transparent 62%);
-  will-change: transform;
+    linear-gradient(98deg, transparent 0 18%, rgba(7, 39, 31, 0.34) 18.2%, transparent 19.2%),
+    linear-gradient(92deg, transparent 0 32%, rgba(11, 52, 42, 0.26) 32.2%, transparent 33.1%),
+    linear-gradient(86deg, transparent 0 47%, rgba(12, 61, 48, 0.22) 47.2%, transparent 48.1%),
+    linear-gradient(78deg, transparent 0 62%, rgba(12, 61, 48, 0.18) 62.2%, transparent 63%),
+    radial-gradient(ellipse at 0 0, rgba(14, 74, 58, 0.28), transparent 62%);
   animation: entry-willow-sway 8.8s ease-in-out infinite alternate;
-}
-
-.entry-page__willow--left {
-  left: -4%;
-}
-
-.entry-page__willow--right {
-  right: -6%;
-  opacity: 0.1;
-  transform-origin: 88% 0;
-  scale: -1 1;
-  animation-delay: -3s;
 }
 
 .entry-page__water {
@@ -227,11 +215,10 @@ async function openPlayer() {
   height: 32%;
   background:
     repeating-linear-gradient(0deg, transparent 0 20px, rgba(194, 227, 213, 0.03) 21px, transparent 23px),
-    radial-gradient(ellipse at 52% 42%, rgba(165, 218, 197, 0.11), transparent 32%),
+    radial-gradient(ellipse at 52% 42%, rgba(165, 218, 197, 0.1), transparent 32%),
     linear-gradient(180deg, transparent, rgba(2, 12, 10, 0.28));
-  opacity: 0.34;
+  opacity: 0.28;
   mix-blend-mode: screen;
-  will-change: transform, opacity;
   animation: entry-water-shimmer 6.8s ease-in-out infinite alternate;
 }
 
@@ -244,15 +231,12 @@ async function openPlayer() {
   gap: 18px;
 }
 
-.entry-page__header {
-  justify-content: space-between;
-}
-
-.entry-page__brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 210px;
+.entry-page__brand-mark,
+.entry-page__search,
+.entry-page__account,
+.entry-page__primary,
+.entry-page__listen-icon {
+  backdrop-filter: blur(14px);
 }
 
 .entry-page__brand-mark {
@@ -261,10 +245,10 @@ async function openPlayer() {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(232, 220, 184, 0.42);
+  border: 1px solid rgba(233, 241, 236, 0.18);
   border-radius: 50%;
-  color: rgba(239, 219, 166, 0.96);
-  background: rgba(10, 44, 37, 0.34);
+  color: rgba(247, 236, 204, 0.96);
+  background: rgba(12, 34, 30, 0.42);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   font-size: 17px;
   font-weight: 700;
@@ -292,7 +276,7 @@ async function openPlayer() {
   align-items: center;
   justify-content: center;
   gap: clamp(18px, 2.8vw, 48px);
-  color: rgba(234, 226, 201, 0.66);
+  color: rgba(234, 226, 201, 0.68);
   font-size: 13px;
 }
 
@@ -317,12 +301,6 @@ async function openPlayer() {
   background: rgba(224, 188, 124, 0.88);
 }
 
-.entry-page__nav a:hover,
-.entry-page__nav a:focus-visible {
-  outline: none;
-  color: rgba(248, 241, 220, 0.96);
-}
-
 .entry-page__tools {
   min-width: 300px;
   display: inline-flex;
@@ -335,10 +313,9 @@ async function openPlayer() {
 .entry-page__account {
   display: inline-flex;
   align-items: center;
-  border: 1px solid rgba(232, 220, 184, 0.16);
-  background: rgba(9, 34, 30, 0.28);
-  color: rgba(232, 224, 198, 0.68);
-  backdrop-filter: blur(16px);
+  border: 1px solid rgba(233, 241, 236, 0.14);
+  background: rgba(8, 26, 22, 0.34);
+  color: rgba(232, 224, 198, 0.72);
 }
 
 .entry-page__search {
@@ -360,12 +337,7 @@ async function openPlayer() {
   height: 38px;
   justify-content: center;
   border-radius: 50%;
-  color: rgba(239, 219, 166, 0.86);
-}
-
-.entry-page__account svg {
-  width: 18px;
-  height: 18px;
+  color: rgba(247, 236, 204, 0.88);
 }
 
 .entry-page__content {
@@ -389,7 +361,7 @@ async function openPlayer() {
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0;
-  text-shadow: 0 5px 22px rgba(0, 10, 7, 0.3);
+  text-shadow: 0 5px 22px rgba(0, 10, 7, 0.32);
 }
 
 .entry-page__subtitle {
@@ -425,7 +397,8 @@ async function openPlayer() {
   justify-content: center;
   gap: 22px;
   border-radius: 8px;
-  background: rgba(235, 214, 170, 0.94);
+  background:
+    linear-gradient(135deg, rgba(241, 225, 198, 0.98), rgba(194, 178, 142, 0.94));
   color: #12241f;
   box-shadow: 0 18px 34px rgba(0, 10, 7, 0.22);
   font-size: 17px;
@@ -454,8 +427,9 @@ async function openPlayer() {
   width: 38px;
   height: 38px;
   padding: 9px;
-  border: 1px solid rgba(232, 220, 184, 0.62);
+  border: 1px solid rgba(233, 241, 236, 0.18);
   border-radius: 50%;
+  background: rgba(8, 26, 22, 0.28);
 }
 
 .entry-page__primary:hover,
@@ -618,6 +592,5 @@ async function openPlayer() {
   .entry-page__actions {
     margin-top: 28px;
   }
-
 }
 </style>
