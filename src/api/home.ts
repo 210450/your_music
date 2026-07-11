@@ -83,12 +83,6 @@ export interface PlaylistCategoryGroup {
   tags: string[]
 }
 
-function getHomeBanners(limit = 5) {
-  return request<HomeBanner[]>('/api/home/banners', {
-    params: { limit },
-  })
-}
-
 export function getRecommendedPlaylists(limit = 12, options: Omit<HomePlaylistOptions, 'limit'> = {}) {
   return request<HomePlaylist[]>('/api/home/recommended-playlists', {
     params: {
@@ -128,7 +122,7 @@ export function getPlaylistCategories() {
 }
 
 // Home page components only depend on one method.
-// The internal data source can later switch from four endpoints to one BFF endpoint.
+// The server aggregates the independent home blocks so the browser only sends one request.
 export async function getHomePage(options: HomePageOptions = {}): Promise<HomePageData> {
   const {
     bannerLimit = 5,
@@ -137,17 +131,12 @@ export async function getHomePage(options: HomePageOptions = {}): Promise<HomePa
     songLimit = 10,
   } = options
 
-  const [banners, recommendedPlaylists, hotArtists, hotSongs] = await Promise.all([
-    getHomeBanners(bannerLimit),
-    getRecommendedPlaylists(playlistLimit),
-    getHotArtists(artistLimit),
-    getHotSongs(songLimit),
-  ])
-
-  return {
-    banners,
-    recommendedPlaylists,
-    hotArtists,
-    hotSongs,
-  }
+  return request<HomePageData>('/api/home/page', {
+    params: {
+      bannerLimit,
+      playlistLimit,
+      artistLimit,
+      songLimit,
+    },
+  })
 }

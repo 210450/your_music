@@ -10,40 +10,41 @@
     sans-serif;
   color-scheme: dark;
   --app-bg-outer:
-    radial-gradient(circle at 78% 12%, rgba(206, 178, 105, 0.12), transparent 24%),
-    radial-gradient(circle at 14% 78%, rgba(101, 142, 116, 0.18), transparent 30%),
-    linear-gradient(180deg, #061514 0%, #09201c 48%, #04100e 100%);
+    radial-gradient(circle at 72% 14%, rgba(255, 255, 255, 0.05), transparent 18%),
+    radial-gradient(circle at 82% 18%, rgba(66, 96, 85, 0.34), transparent 30%),
+    radial-gradient(circle at 18% 82%, rgba(24, 53, 44, 0.62), transparent 34%),
+    linear-gradient(180deg, #203f38 0%, #17332d 44%, #0b1c18 100%);
   --app-panel-bg:
-    radial-gradient(circle at 80% 12%, rgba(214, 178, 104, 0.1), transparent 24%),
-    radial-gradient(circle at 3% 92%, rgba(85, 124, 99, 0.18), transparent 34%),
-    linear-gradient(180deg, rgba(7, 24, 21, 0.98) 0%, rgba(8, 29, 25, 0.99) 54%, rgba(4, 15, 13, 1) 100%);
+    radial-gradient(circle at 24% 16%, rgba(255, 255, 255, 0.04), transparent 18%),
+    radial-gradient(circle at 84% 18%, rgba(84, 117, 104, 0.2), transparent 24%),
+    linear-gradient(180deg, rgba(28, 55, 48, 0.92) 0%, rgba(18, 40, 35, 0.96) 54%, rgba(11, 26, 22, 0.98) 100%);
   --app-surface:
-    linear-gradient(180deg, rgba(20, 47, 40, 0.82), rgba(8, 28, 24, 0.92));
+    linear-gradient(180deg, rgba(44, 76, 68, 0.76), rgba(20, 45, 39, 0.9));
   --app-player:
-    radial-gradient(circle at 88% 50%, rgba(210, 165, 87, 0.12), transparent 24%),
-    radial-gradient(circle at 14% 70%, rgba(84, 125, 102, 0.12), transparent 24%),
-    linear-gradient(90deg, rgba(7, 25, 22, 0.94) 0%, rgba(16, 46, 39, 0.9) 52%, rgba(6, 20, 18, 0.96) 100%);
-  --app-border: rgba(226, 216, 184, 0.14);
-  --app-border-strong: rgba(234, 220, 177, 0.28);
-  --app-surface-1: rgba(16, 43, 37, 0.68);
-  --app-surface-2: rgba(20, 54, 45, 0.78);
-  --app-surface-3: rgba(25, 62, 52, 0.88);
-  --app-surface-soft: rgba(241, 232, 202, 0.055);
-  --app-ink: rgba(248, 241, 220, 0.96);
-  --app-ink-soft: rgba(231, 225, 203, 0.8);
-  --app-ink-muted: rgba(180, 192, 174, 0.7);
-  --app-accent: #d6a866;
-  --app-accent-strong: #f0c77e;
-  --app-accent-cool: #85a992;
-  --app-success: #a8d4ad;
-  --app-shadow-lg: 0 24px 56px rgba(0, 10, 7, 0.38);
+    radial-gradient(circle at 16% 50%, rgba(255, 255, 255, 0.04), transparent 24%),
+    radial-gradient(circle at 86% 50%, rgba(115, 146, 129, 0.24), transparent 22%),
+    linear-gradient(90deg, rgba(29, 54, 48, 0.92) 0%, rgba(55, 87, 78, 0.88) 52%, rgba(22, 43, 37, 0.96) 100%);
+  --app-border: rgba(211, 224, 215, 0.12);
+  --app-border-strong: rgba(236, 243, 238, 0.22);
+  --app-surface-1: rgba(36, 64, 57, 0.58);
+  --app-surface-2: rgba(27, 52, 46, 0.72);
+  --app-surface-3: rgba(18, 40, 35, 0.84);
+  --app-surface-soft: rgba(233, 241, 236, 0.04);
+  --app-ink: rgba(245, 248, 246, 0.96);
+  --app-ink-soft: rgba(223, 231, 227, 0.82);
+  --app-ink-muted: rgba(184, 197, 191, 0.68);
+  --app-accent: #d2bd9a;
+  --app-accent-strong: #f1e3cb;
+  --app-accent-cool: #9eb4a7;
+  --app-success: #b4d8c2;
+  --app-shadow-lg: 0 24px 56px rgba(5, 17, 15, 0.38);
   --app-font-scale: 1;
-  --app-glass-alpha: 0.62;
-  --app-glass-blur: 22px;
-  --app-radius-sm: 8px;
-  --app-radius-md: 10px;
-  --app-radius-lg: 12px;
-  --app-radius-xl: 16px;
+  --app-glass-alpha: 0.58;
+  --app-glass-blur: 24px;
+  --app-radius-sm: 10px;
+  --app-radius-md: 14px;
+  --app-radius-lg: 18px;
+  --app-radius-xl: 24px;
 }
 
 * {

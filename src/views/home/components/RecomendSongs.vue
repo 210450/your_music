@@ -90,18 +90,20 @@ function openDiscoverPage() {
 }
 
 .playlist-card {
-  padding: 8px;
+  padding: 10px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   min-width: 0;
-  border: 1px solid rgba(232, 220, 184, 0.06);
+  border: 1px solid rgba(233, 241, 236, 0.08);
   border-radius: var(--app-radius-lg);
   background:
-    radial-gradient(circle at 18% 10%, rgba(214, 168, 102, 0.03), transparent 34%),
-    radial-gradient(circle at 88% 92%, rgba(133, 169, 146, 0.038), transparent 36%),
-    linear-gradient(180deg, rgba(10, 42, 35, 0.16), rgba(5, 20, 17, 0.1));
-  box-shadow: inset 0 1px 0 rgba(248, 238, 211, 0.018);
+    radial-gradient(circle at 16% 12%, rgba(255, 255, 255, 0.03), transparent 22%),
+    radial-gradient(circle at 84% 92%, rgba(150, 182, 166, 0.12), transparent 28%),
+    linear-gradient(180deg, rgba(34, 60, 54, 0.54), rgba(17, 36, 32, 0.7));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 12px 28px rgba(5, 17, 15, 0.14);
   cursor: pointer;
   transition:
     transform 200ms ease,
@@ -113,14 +115,14 @@ function openDiscoverPage() {
 
 .playlist-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(214, 168, 102, 0.14);
+  border-color: rgba(236, 243, 238, 0.16);
   background:
-    radial-gradient(circle at 18% 10%, rgba(214, 168, 102, 0.052), transparent 34%),
-    radial-gradient(circle at 88% 92%, rgba(133, 169, 146, 0.056), transparent 36%),
-    linear-gradient(180deg, rgba(12, 48, 40, 0.22), rgba(5, 20, 17, 0.14));
+    radial-gradient(circle at 16% 12%, rgba(255, 255, 255, 0.045), transparent 22%),
+    radial-gradient(circle at 84% 92%, rgba(150, 182, 166, 0.16), transparent 28%),
+    linear-gradient(180deg, rgba(39, 68, 61, 0.62), rgba(17, 36, 32, 0.76));
   box-shadow:
-    inset 0 1px 0 rgba(248, 238, 211, 0.034),
-    0 10px 24px rgba(0, 10, 7, 0.1);
+    inset 0 1px 0 rgba(255, 255, 255, 0.075),
+    0 16px 34px rgba(5, 17, 15, 0.18);
 }
 
 .playlist-card:focus-visible {
@@ -134,9 +136,9 @@ function openDiscoverPage() {
   overflow: hidden;
   border-radius: var(--app-radius-md);
   background:
-    linear-gradient(135deg, rgba(239, 229, 193, 0.035), rgba(128, 167, 136, 0.035)),
-    rgba(5, 20, 17, 0.18);
-  box-shadow: 0 10px 22px rgba(0, 10, 7, 0.16);
+    linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(150, 182, 166, 0.06)),
+    rgba(18, 39, 35, 0.2);
+  box-shadow: 0 10px 22px rgba(5, 17, 15, 0.16);
 }
 
 .playlist-card__cover::after {
@@ -145,19 +147,19 @@ function openDiscoverPage() {
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(3, 13, 11, 0.02) 0%, rgba(3, 13, 11, 0.18) 100%),
-    radial-gradient(circle at 84% 14%, rgba(236, 211, 154, 0.08), transparent 28%);
+    linear-gradient(180deg, rgba(5, 13, 12, 0.04) 0%, rgba(5, 13, 12, 0.18) 100%),
+    radial-gradient(circle at 84% 14%, rgba(255, 255, 255, 0.08), transparent 26%);
 }
 
 .playlist-card__cover img {
-  filter: saturate(0.78) brightness(0.9) contrast(0.94);
+  filter: saturate(0.8) brightness(0.88) contrast(0.96);
   transition:
     filter 220ms ease,
     transform 220ms ease;
 }
 
 .playlist-card:hover .playlist-card__cover img {
-  filter: saturate(0.86) brightness(0.96) contrast(0.96);
+  filter: saturate(0.88) brightness(0.94) contrast(0.98);
   transform: scale(1.06);
 }
 
@@ -170,10 +172,10 @@ function openDiscoverPage() {
   height: 24px;
   padding: 0 10px;
   border-radius: var(--app-radius-sm);
-  background: rgba(4, 18, 15, 0.58);
-  border: 1px solid rgba(232, 220, 184, 0.09);
+  background: rgba(13, 26, 23, 0.56);
+  border: 1px solid rgba(233, 241, 236, 0.1);
   font-size: 11px;
-  color: rgba(247, 236, 204, 0.82);
+  color: rgba(245, 248, 246, 0.84);
   backdrop-filter: blur(10px);
 }
 
@@ -181,7 +183,7 @@ function openDiscoverPage() {
   display: -webkit-box;
   overflow: hidden;
   min-height: 42px;
-  color: rgba(248, 241, 220, 0.9);
+  color: rgba(245, 248, 246, 0.94);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.5;
@@ -190,7 +192,7 @@ function openDiscoverPage() {
 }
 
 .playlist-card__meta {
-  color: rgba(180, 192, 174, 0.62);
+  color: rgba(184, 197, 191, 0.68);
   font-size: 12px;
 }
 

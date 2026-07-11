@@ -147,7 +147,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 274px;
+  min-height: 288px;
 }
 
 .hero--single {
@@ -157,19 +157,19 @@ onBeforeUnmount(() => {
 .hero__card {
   position: relative;
   width: 100%;
-  min-height: 274px;
+  min-height: 288px;
   padding: 0;
   overflow: hidden;
-  border: 1px solid rgba(232, 220, 184, 0.08);
+  border: 1px solid rgba(233, 241, 236, 0.1);
   border-radius: var(--app-radius-xl);
-  background: rgba(4, 17, 14, 0.12);
+  background: rgba(18, 40, 35, 0.4);
   color: inherit;
   font: inherit;
   text-align: left;
   cursor: pointer;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.028),
-    0 12px 28px rgba(0, 10, 7, 0.18);
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 20px 48px rgba(5, 17, 15, 0.24);
   isolation: isolate;
   transition:
     transform 180ms ease,
@@ -180,28 +180,27 @@ onBeforeUnmount(() => {
 
 .hero__card:hover {
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.034),
-    0 16px 34px rgba(0, 10, 7, 0.24);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 24px 52px rgba(5, 17, 15, 0.3);
 }
 
 .hero__card:focus-visible {
-  outline: 2px solid rgba(214, 168, 102, 0.72);
+  outline: 2px solid rgba(241, 227, 203, 0.56);
   outline-offset: 2px;
 }
 
 .hero__nav {
   position: absolute;
   top: 50%;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 0;
+  border: 1px solid rgba(233, 241, 236, 0.14);
   border-radius: 999px;
-  background: rgba(13, 35, 30, 0.62);
-  border: 1px solid rgba(232, 220, 184, 0.2);
-  color: rgba(246, 234, 199, 0.9);
+  background: rgba(17, 35, 31, 0.58);
+  color: rgba(245, 248, 246, 0.9);
   transform: translateY(-50%);
   cursor: pointer;
   z-index: 2;
@@ -214,7 +213,7 @@ onBeforeUnmount(() => {
 .hero__nav:hover,
 .hero__nav:focus-visible {
   outline: none;
-  background: rgba(214, 168, 102, 0.22);
+  background: rgba(233, 241, 236, 0.12);
   transform: translateY(-50%) scale(1.04);
 }
 
@@ -239,17 +238,17 @@ onBeforeUnmount(() => {
   position: absolute;
   inset: 0;
   object-position: center center;
-  opacity: 0.78;
-  filter: saturate(0.72) brightness(0.84) contrast(0.94);
+  opacity: 0.74;
+  filter: saturate(0.78) brightness(0.82) contrast(0.96);
 }
 
 .hero__scrim {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 42%, rgba(238, 229, 201, 0.16), transparent 28%),
-    linear-gradient(180deg, rgba(2, 8, 7, 0.04) 0%, rgba(2, 11, 10, 0.04) 38%, rgba(3, 13, 11, 0.42) 100%),
-    linear-gradient(90deg, rgba(3, 13, 11, 0.36), transparent 24%, transparent 76%, rgba(3, 13, 11, 0.34));
+    radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, 0.08), transparent 26%),
+    linear-gradient(180deg, rgba(5, 13, 12, 0.06) 0%, rgba(5, 13, 12, 0.22) 42%, rgba(7, 18, 16, 0.56) 100%),
+    linear-gradient(90deg, rgba(7, 18, 16, 0.42), transparent 22%, transparent 78%, rgba(7, 18, 16, 0.36));
 }
 
 .hero-controls {
@@ -270,7 +269,7 @@ onBeforeUnmount(() => {
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: rgba(238, 224, 184, 0.24);
+  background: rgba(233, 241, 236, 0.24);
   cursor: pointer;
   transition:
     width 180ms ease,
@@ -280,7 +279,7 @@ onBeforeUnmount(() => {
 
 .hero-controls__dot:hover {
   transform: scale(1.05);
-  background: rgba(238, 224, 184, 0.4);
+  background: rgba(233, 241, 236, 0.42);
 }
 
 .hero-controls__dot--active {
@@ -308,6 +307,5 @@ onBeforeUnmount(() => {
   .hero__card {
     min-height: 196px;
   }
-
 }
 </style>

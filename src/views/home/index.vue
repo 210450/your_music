@@ -83,10 +83,10 @@ onMounted(() => {
 .home {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
   width: 100%;
   min-height: 100%;
-  padding-bottom: 12px;
+  padding-bottom: 16px;
 }
 
 .home__state,
@@ -95,33 +95,40 @@ onMounted(() => {
   place-items: center;
   min-height: 220px;
   padding: 28px;
-  border: 1px solid var(--app-border);
+  border: 1px solid rgba(233, 241, 236, 0.09);
   border-radius: var(--app-radius-xl);
   background:
-    linear-gradient(180deg, rgba(239, 229, 193, 0.045), rgba(239, 229, 193, 0.015)),
-    rgba(10, 31, 27, 0.78);
-  box-shadow: 0 14px 34px rgba(0, 10, 7, 0.2);
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.032), transparent 18%),
+    radial-gradient(circle at 84% 16%, rgba(150, 182, 166, 0.14), transparent 22%),
+    linear-gradient(180deg, rgba(37, 66, 59, 0.56), rgba(14, 31, 27, 0.76));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 16px 36px rgba(5, 17, 15, 0.18);
   color: var(--app-ink-soft);
   text-align: center;
+  backdrop-filter: blur(calc(var(--app-glass-blur) * 0.72)) saturate(1.02);
 }
 
 .home__content {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
 }
 
 .home__preview-note {
   padding: 16px 18px;
-  border: 1px solid var(--app-border);
+  border: 1px solid rgba(233, 241, 236, 0.08);
   border-radius: var(--app-radius-lg);
   background:
-    linear-gradient(180deg, rgba(239, 229, 193, 0.05), rgba(239, 229, 193, 0.018)),
-    rgba(10, 31, 27, 0.72);
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.03), transparent 18%),
+    radial-gradient(circle at 88% 8%, rgba(150, 182, 166, 0.1), transparent 20%),
+    linear-gradient(180deg, rgba(36, 64, 57, 0.46), rgba(15, 33, 29, 0.68));
   color: var(--app-ink-soft);
   font-size: 13px;
   line-height: 1.75;
-  box-shadow: 0 10px 24px rgba(0, 10, 7, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 12px 28px rgba(5, 17, 15, 0.14);
 }
 
 .home__state--error {

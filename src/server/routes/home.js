@@ -13,8 +13,8 @@ function mapBannerTargetType(targetType) {
   return 'unknown'
 }
 
-function hasQueryValue(req, key) {
-  return req.query[key] !== undefined && req.query[key] !== null && req.query[key] !== ''
+function hasQueryValue(source, key) {
+  return source[key] !== undefined && source[key] !== null && source[key] !== ''
 }
 
 function getDiscoverLimit(value, fallback, max) {
@@ -68,10 +68,10 @@ async function fetchTopSongs(limit, offset, type) {
     .filter((item) => item.id && item.name)
 }
 
-router.get('/api/home/banners', createRouteHandler(async (req, res) => {
-  const limit = getLimit(req.query.limit, 5)
+async function fetchHomeBanners(limit = 5) {
   const payload = await fetchNcm('/banner', { type: 0 })
-  const data = (payload.banners ?? []).slice(0, limit).map((item) => ({
+
+  return (payload.banners ?? []).slice(0, limit).map((item) => ({
     id: String(item.targetId ?? ''),
     title: item.typeTitle ?? '推荐内容',
     imageUrl: item.imageUrl ?? '',
@@ -80,51 +80,51 @@ router.get('/api/home/banners', createRouteHandler(async (req, res) => {
     targetId: item.targetId ? String(item.targetId) : undefined,
     targetType: mapBannerTargetType(item.targetType),
   }))
+}
 
-  sendOk(res, data)
-}))
+async function fetchRecommendedPlaylists(options = {}) {
+  const limit = getDiscoverLimit(options.limit, 12, 60)
+  const offset = getOffset(options.offset)
 
-router.get('/api/home/recommended-playlists', createRouteHandler(async (req, res) => {
-  const limit = getDiscoverLimit(req.query.limit, 12, 60)
-  const offset = getOffset(req.query.offset)
-
-  if (offset > 0 || hasQueryValue(req, 'cat') || hasQueryValue(req, 'order')) {
+  if (
+    offset > 0 ||
+    hasQueryValue(options, 'cat') ||
+    hasQueryValue(options, 'order')
+  ) {
     const payload = await fetchNcm('/top/playlist', {
-      cat: req.query.cat || '全部',
+      cat: options.cat || '全部',
       limit,
       offset,
-      order: req.query.order || 'hot',
+      order: options.order || 'hot',
     })
-    const data = (payload.playlists ?? []).map(mapPlaylistItem)
 
-    sendOk(res, data)
-    return
+    return (payload.playlists ?? []).map(mapPlaylistItem)
   }
 
   const payload = await fetchNcm('/personalized', { limit })
-  const data = (payload.result ?? []).map(mapPlaylistItem)
 
-  sendOk(res, data)
-}))
+  return (payload.result ?? []).map(mapPlaylistItem)
+}
 
-router.get('/api/home/hot-artists', createRouteHandler(async (req, res) => {
-  const limit = getDiscoverLimit(req.query.limit, 10, 60)
-  const offset = getOffset(req.query.offset)
+async function fetchHotArtists(options = {}) {
+  const limit = getDiscoverLimit(options.limit, 10, 60)
+  const offset = getOffset(options.offset)
   const isFilteredList =
     offset > 0 ||
-    hasQueryValue(req, 'area') ||
-    hasQueryValue(req, 'initial') ||
-    hasQueryValue(req, 'type')
+    hasQueryValue(options, 'area') ||
+    hasQueryValue(options, 'initial') ||
+    hasQueryValue(options, 'type')
   const payload = isFilteredList
     ? await fetchNcm('/artist/list', {
-        area: req.query.area ?? -1,
-        initial: req.query.initial ?? -1,
+        area: options.area ?? -1,
+        initial: options.initial ?? -1,
         limit,
         offset,
-        type: req.query.type ?? -1,
+        type: options.type ?? -1,
       })
     : await fetchNcm('/top/artists', { limit })
-  const data = (payload.artists ?? []).map((item) => ({
+
+  return (payload.artists ?? []).map((item) => ({
     id: String(item.id),
     name: item.name,
     avatarUrl: item.img1v1Url ?? item.picUrl ?? '',
@@ -132,19 +132,17 @@ router.get('/api/home/hot-artists', createRouteHandler(async (req, res) => {
     albumCount: item.albumSize,
     mvCount: item.mvSize,
   }))
+}
 
-  sendOk(res, data)
-}))
+async function fetchHotSongs(options = {}) {
+  const limit = getDiscoverLimit(options.limit, 10, 60)
+  const offset = getOffset(options.offset)
 
-router.get('/api/home/hot-songs', createRouteHandler(async (req, res) => {
-  const limit = getDiscoverLimit(req.query.limit, 10, 60)
-  const offset = getOffset(req.query.offset)
-
-  if (req.query.source === 'top' || offset > 0) {
+  if (options.source === 'top' || offset > 0) {
     let data = []
 
     try {
-      data = await fetchTopSongs(limit, offset, req.query.type ?? 0)
+      data = await fetchTopSongs(limit, offset, options.type ?? 0)
     } catch {
       data = []
     }
@@ -153,11 +151,60 @@ router.get('/api/home/hot-songs', createRouteHandler(async (req, res) => {
       data = await fetchPersonalizedNewSongs(limit, offset)
     }
 
-    sendOk(res, data)
-    return
+    return data
   }
 
-  const data = await fetchPersonalizedNewSongs(limit)
+  return fetchPersonalizedNewSongs(limit)
+}
+
+async function fetchHomePageData(options = {}) {
+  const bannerLimit = getDiscoverLimit(options.bannerLimit, 5, 10)
+  const playlistLimit = getDiscoverLimit(options.playlistLimit, 12, 60)
+  const artistLimit = getDiscoverLimit(options.artistLimit, 10, 60)
+  const songLimit = getDiscoverLimit(options.songLimit, 10, 60)
+
+  const [banners, recommendedPlaylists, hotArtists, hotSongs] = await Promise.all([
+    fetchHomeBanners(bannerLimit),
+    fetchRecommendedPlaylists({ limit: playlistLimit }),
+    fetchHotArtists({ limit: artistLimit }),
+    fetchHotSongs({ limit: songLimit }),
+  ])
+
+  return {
+    banners,
+    recommendedPlaylists,
+    hotArtists,
+    hotSongs,
+  }
+}
+
+router.get('/api/home/banners', createRouteHandler(async (req, res) => {
+  const limit = getDiscoverLimit(req.query.limit, 5, 10)
+  const data = await fetchHomeBanners(limit)
+
+  sendOk(res, data)
+}))
+
+router.get('/api/home/page', createRouteHandler(async (req, res) => {
+  const data = await fetchHomePageData(req.query)
+
+  sendOk(res, data)
+}))
+
+router.get('/api/home/recommended-playlists', createRouteHandler(async (req, res) => {
+  const data = await fetchRecommendedPlaylists(req.query)
+
+  sendOk(res, data)
+}))
+
+router.get('/api/home/hot-artists', createRouteHandler(async (req, res) => {
+  const data = await fetchHotArtists(req.query)
+
+  sendOk(res, data)
+}))
+
+router.get('/api/home/hot-songs', createRouteHandler(async (req, res) => {
+  const data = await fetchHotSongs(req.query)
 
   sendOk(res, data)
 }))
