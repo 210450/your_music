@@ -55,15 +55,17 @@ html[data-music-theme='深色'],
 html[data-music-theme='夜航极光'],
 html[data-music-theme='跟随系统'] {
   --app-bg-outer:
-    radial-gradient(circle at 70% 8%, rgba(206, 172, 96, 0.12), transparent 24%),
-    linear-gradient(180deg, #061514 0%, #0a211d 52%, #04100e 100%);
+    radial-gradient(circle at 76% 10%, rgba(255, 255, 255, 0.04), transparent 16%),
+    radial-gradient(circle at 82% 18%, rgba(84, 117, 104, 0.18), transparent 24%),
+    radial-gradient(circle at 16% 82%, rgba(24, 53, 44, 0.32), transparent 28%),
+    linear-gradient(180deg, #213f39 0%, #18332d 46%, #0b1c18 100%);
   --app-panel-bg:
-    radial-gradient(circle at 18% 100%, rgba(100, 135, 104, 0.12), transparent 28%),
-    linear-gradient(180deg, rgba(7, 22, 20, 0.98) 0%, rgba(8, 28, 24, 0.99) 58%, rgba(5, 16, 14, 1) 100%);
-  --app-surface: linear-gradient(180deg, rgba(17, 43, 37, 0.86), rgba(9, 28, 24, 0.94));
+    radial-gradient(circle at 18% 100%, rgba(100, 135, 104, 0.1), transparent 24%),
+    linear-gradient(180deg, rgba(28, 55, 48, 0.9) 0%, rgba(18, 40, 35, 0.96) 58%, rgba(11, 26, 22, 0.98) 100%);
+  --app-surface: linear-gradient(180deg, rgba(34, 61, 55, 0.7), rgba(16, 37, 33, 0.88));
   --app-player:
-    radial-gradient(circle at 88% 50%, rgba(213, 170, 88, 0.12), transparent 24%),
-    linear-gradient(90deg, rgba(7, 24, 21, 0.96) 0%, rgba(13, 44, 37, 0.94) 52%, rgba(5, 18, 16, 0.98) 100%);
+    radial-gradient(circle at 88% 50%, rgba(255, 255, 255, 0.04), transparent 24%),
+    linear-gradient(90deg, rgba(24, 47, 42, 0.92) 0%, rgba(46, 75, 67, 0.88) 52%, rgba(18, 36, 31, 0.96) 100%);
 }
 
 html[data-music-theme='浅色'] {
