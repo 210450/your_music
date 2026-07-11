@@ -71,7 +71,7 @@ const heroBackdropStyle = computed(() => {
   }
 
   return {
-    backgroundImage: `linear-gradient(120deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 38%), url("${coverUrl}")`,
+    backgroundImage: `linear-gradient(120deg, rgba(241, 227, 203, 0.08), rgba(255, 255, 255, 0) 38%), url("${coverUrl}")`,
   }
 })
 
@@ -607,10 +607,10 @@ onBeforeUnmount(() => {
   border: 1px solid var(--app-border);
   border-radius: var(--app-radius-xl);
   background:
-    radial-gradient(circle at 18% 18%, rgba(216, 168, 102, 0.055), transparent 24%),
-    radial-gradient(circle at 68% 28%, rgba(101, 142, 116, 0.065), transparent 26%),
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.03), transparent 24%),
+    radial-gradient(circle at 68% 28%, rgba(150, 182, 166, 0.12), transparent 26%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.018), rgba(255, 255, 255, 0.01)),
-    rgba(10, 33, 28, 0.38);
+    rgba(37, 66, 59, 0.5);
   box-shadow: 0 14px 30px rgba(0, 10, 7, 0.14);
   color: var(--app-ink-soft);
   text-align: center;
@@ -672,7 +672,7 @@ onBeforeUnmount(() => {
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: var(--app-radius-lg);
-  border: 1px solid rgba(226, 216, 184, 0.1);
+  border: 1px solid rgba(233, 241, 236, 0.1);
   box-shadow: 0 10px 24px rgba(0, 10, 7, 0.14);
 }
 
@@ -703,7 +703,7 @@ onBeforeUnmount(() => {
 }
 
 .playlist-hero__badge--type {
-  background: rgba(216, 168, 102, 0.08);
+  background: rgba(233, 241, 236, 0.08);
   color: rgba(255, 242, 204, 0.94);
 }
 
@@ -795,14 +795,14 @@ onBeforeUnmount(() => {
 }
 
 .playlist-hero__action--primary {
-  background: linear-gradient(135deg, rgba(216, 168, 102, 0.78), rgba(111, 142, 114, 0.7));
+  background: linear-gradient(135deg, rgba(241, 227, 203, 0.92), rgba(194, 178, 142, 0.86));
   box-shadow: 0 10px 20px rgba(216, 168, 102, 0.1);
 }
 
 .playlist-hero__action--ghost {
-  background: rgba(239, 229, 193, 0.03);
-  color: rgba(248, 250, 255, 0.92);
-  border: 1px solid rgba(226, 216, 184, 0.07);
+  background: rgba(233, 241, 236, 0.04);
+  color: rgba(245, 248, 246, 0.9);
+  border: 1px solid rgba(233, 241, 236, 0.08);
 }
 
 .playlist-hero__icon {
@@ -813,7 +813,7 @@ onBeforeUnmount(() => {
   justify-content: center;
   border-radius: 999px;
   background: rgba(239, 229, 193, 0.03);
-  color: rgba(247, 250, 255, 0.86);
+  color: rgba(245, 248, 246, 0.82);
   border: 1px solid rgba(226, 216, 184, 0.07);
 }
 
@@ -824,7 +824,7 @@ onBeforeUnmount(() => {
 
 .playlist-hero__hint {
   margin-top: 14px;
-  color: rgba(232, 201, 134, 0.88);
+  color: rgba(241, 227, 203, 0.82);
   font-size: 12px;
 }
 
@@ -872,7 +872,7 @@ onBeforeUnmount(() => {
 
 .playlist-table {
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(233, 241, 236, 0.05);
   border-radius: var(--app-radius-xl);
   background:
     radial-gradient(circle at 100% 0%, rgba(216, 168, 102, 0.04), transparent 24%),
@@ -907,7 +907,7 @@ onBeforeUnmount(() => {
 }
 
 .playlist-table__body .playlist-table__row {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(233, 241, 236, 0.035);
   color: var(--app-ink-soft);
 }
 
