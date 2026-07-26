@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>音乐播放核心 6 · 性能优化与进阶路线</title>
+<style>
+:root{--bg:#f4f7f5;--paper:#ffffff;--ink:#22403c;--ink-soft:#4b6662;--ink-muted:#7d938f;--accent:#2f756f;--accent-soft:#e3efed;--gold:#a8853f;--gold-soft:#f4ecdb;--border:#dbe6e3;--code-bg:#122a26;--code-ink:#d7e6e2;--danger:#a85f59;}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#eef4f2,#f4f7f5 320px);color:var(--ink);font:16px/1.75 "MiSans","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;}
+.wrap{max-width:940px;margin:0 auto;padding:40px 24px 80px}
+header.doc{margin-bottom:28px;padding:30px 34px;background:var(--paper);border:1px solid var(--border);border-radius:18px;box-shadow:0 12px 32px rgba(47,117,111,.08)}
+header.doc .series{display:inline-block;margin-bottom:10px;padding:3px 12px;background:var(--gold-soft);color:var(--gold);border-radius:999px;font-size:12px;letter-spacing:.12em}
+h1{margin:0 0 8px;font-family:"Source Han Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:30px;color:#1d3d39}
+header.doc p{margin:0;color:var(--ink-soft)}
+nav.series-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 30px}
+nav.series-nav a{padding:6px 14px;background:var(--paper);border:1px solid var(--border);border-radius:999px;color:var(--ink-soft);font-size:13px;text-decoration:none;transition:all .16s}
+nav.series-nav a:hover{border-color:var(--accent);color:var(--accent)}
+nav.series-nav a.current{background:var(--accent);border-color:var(--accent);color:#fff}
+section{margin-bottom:26px;padding:26px 30px;background:var(--paper);border:1px solid var(--border);border-radius:16px}
+h2{margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--accent-soft);font-family:"Source Han Serif SC",serif;font-size:21px;color:#1d3d39}
+h3{margin:22px 0 8px;font-size:16.5px;color:var(--accent)}
+p{margin:10px 0}
+code{padding:1px 6px;background:var(--accent-soft);border-radius:5px;color:#20514d;font:13.5px/1.6 Consolas,"JetBrains Mono",monospace}
+pre{overflow-x:auto;margin:14px 0;padding:16px 18px;background:var(--code-bg);border-radius:12px}
+pre code{padding:0;background:none;color:var(--code-ink);font-size:13px}
+table{width:100%;margin:14px 0;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 12px;border:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:var(--accent-soft);color:#20514d;font-weight:600}
+tr:nth-child(even) td{background:#f8fbfa}
+.tip{margin:14px 0;padding:13px 16px;background:var(--gold-soft);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;font-size:14px}
+.tip b{color:var(--gold)}
+.warn{margin:14px 0;padding:13px 16px;background:#faf0ef;border-left:4px solid var(--danger);border-radius:0 10px 10px 0;font-size:14px}
+.warn b{color:var(--danger)}
+.file-ref{color:var(--ink-muted);font-size:12.5px}
+.badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;margin-right:6px}
+.badge.done{background:var(--accent-soft);color:var(--accent)}
+.badge.todo{background:var(--gold-soft);color:var(--gold)}
+footer{margin-top:34px;color:var(--ink-muted);font-size:13px;text-align:center}
+@media (max-width:640px){.wrap{padding:20px 12px 60px}section{padding:18px 16px}header.doc{padding:20px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="doc">
+<span class="series">YOUR MUSIC · 播放核心知识系列</span>
+<h1>6 · 性能优化与进阶路线</h1>
+<p>前五篇散落的性能点在这里收拢成一张总表:<b>已经做了什么、为什么有效</b>;然后是一份按性价比排序的<b>进阶路线</b>——每一项都标注了改造入口文件,做完即可写进简历。</p>
+</header>
+
+<nav class="series-nav">
+<a href="音乐播放核心-0-导读与架构总览.html">0 总览</a>
+<a href="音乐播放核心-1-Audio引擎与播放状态机.html">1 Audio 引擎</a>
+<a href="音乐播放核心-2-音源解析缓存与网络代理.html">2 音源与网络</a>
+<a href="音乐播放核心-3-播放队列与播放模式.html">3 队列与模式</a>
+<a href="音乐播放核心-4-歌词解析与同步.html">4 歌词系统</a>
+<a href="音乐播放核心-5-持久化与状态恢复.html">5 持久化</a>
+<a class="current" href="音乐播放核心-6-性能优化与进阶路线.html">6 性能优化</a>
+</nav>
+
+<section>
+<h2>一、已落地的优化总表</h2>
+<table>
+<tr><th>类别</th><th>手段</th><th>位置</th><th>收益原理</th></tr>
+<tr><td rowspan="3">网络与加载</td><td><code>preload='metadata'</code></td><td>player.ts:281</td><td>切歌只取元信息,不预下载整个音频体</td></tr>
+<tr><td>音源 URL 内存缓存 + 提前 15s 过期</td><td>player.ts:61, 516-523</td><td>重复播放零请求;快过期的链接不冒险使用</td></tr>
+<tr><td>路由级代码分割 <code>() =&gt; import(...)</code></td><td>router/index.ts</td><td>每个页面单独 chunk,首屏只加载入口 + 当前页</td></tr>
+<tr><td rowspan="3">主线程</td><td>timeupdate 事件驱动进度,无轮询定时器</td><td>player.ts:291-298</td><td>暂停即静默;比 setInterval/rAF 轮询省电省 CPU</td></tr>
+<tr><td>localStorage 三档节流(2s 门限 / 200ms throttle / 关键点强制)</td><td>player.ts:182-207, 295</td><td>同步写盘从每秒几十次降到每 2 秒一次</td></tr>
+<tr><td>手写 throttle/debounce 带 cancel/flush</td><td>utils/timing.ts</td><td>搜索建议、滑杆持久化等高频入口统一限频</td></tr>
+<tr><td rowspan="2">流式传输</td><td>Range 透传 + 206 + <code>pipeline</code> 管道</td><td>server/services/media.js</td><td>代理内存占用恒定;拖进度不重下整首歌</td></tr>
+<tr><td>下游断连识别并静默</td><td>media.js:4-16</td><td>切歌产生的半途中断不刷错误日志、不崩进程</td></tr>
+<tr><td rowspan="2">渲染</td><td>发现页/榜单封面 <code>loading="lazy" decoding="async"</code></td><td>HomeDiscover / Rankings</td><td>视口外图片不请求;解码移出关键路径</td></tr>
+<tr><td>歌词懒加载:详情页打开才请求</td><td>PlayerDetailDialog.vue:306-330</td><td>不看歌词就不发歌词接口</td></tr>
+<tr><td>竞态与浪费</td><td>requestToken 令牌(播放/歌词共用模式)</td><td>player.ts:63, 606</td><td>快速切歌时旧响应直接丢弃,不做无效 DOM 更新</td></tr>
+</table>
+</section>
+
+<section>
+<h2>二、进阶路线(按性价比排序)</h2>
+
+<h3><span class="badge todo">P1</span>1. Media Session API:系统级播放控制</h3>
+<p>现状:项目<b>没有接入</b> <code>navigator.mediaSession</code>。接入后,系统媒体弹窗/键盘媒体键/蓝牙耳机按键都能控制播放,锁屏能显示封面歌名——十几行代码,体验跃升一个档次:</p>
+<pre><code>// 建议加在 startPlayback 成功后(player.ts)
+if ('mediaSession' in navigator) {
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: track.title, artist: track.artist,
+    artwork: [{ src: track.coverUrl, sizes: '512x512' }],
+  })
+  navigator.mediaSession.setActionHandler('previoustrack', () => playPreviousTrack())
+  navigator.mediaSession.setActionHandler('nexttrack', () => playNextTrack())
+  navigator.mediaSession.setActionHandler('seekto', (d) => seekToSeconds(d.seekTime ?? 0))
+}</code></pre>
+
+<h3><span class="badge todo">P1</span>2. 预取下一首音源(gapless 的第一步)</h3>
+<p>当前曲播到 80% 时,悄悄对 <code>getNextQueueIndex(true)</code> 指向的歌调用一次 <code>resolveTrackSource</code>——只解析 URL 写进 sourceCache,不建 Audio。切歌瞬间省掉一次网络往返,配合已有缓存结构几乎零改造成本(入口:player.ts 的 timeupdate 回调)。进一步可以用第二个 Audio 实例预缓冲,实现真正无缝衔接。</p>
+
+<h3><span class="badge todo">P1</span>3. 长列表虚拟滚动</h3>
+<p>歌单页 <code>playlist.tracks</code> 全量渲染、无上限;榜单一次渲染 100 行(Rankings 的 <code>DETAIL_TRACK_LIMIT = 100</code>)。500 首的歌单 = 数千个 DOM 节点 + 500 个封面请求同时发出。建议 <code>@tanstack/vue-virtual</code> 或手写"只渲染可视窗口 ± 缓冲区":列表 DOM 从 O(n) 变 O(可视行数)。同时给 <code>Playlist/index.vue</code> 的三处 <code>&lt;img&gt;</code> 补上 <code>loading="lazy"</code>(发现页已有,歌单页缺失)。</p>
+
+<h3><span class="badge todo">P2</span>4. 均衡器接真:Web Audio API</h3>
+<p>设置页的均衡器目前是<b>纯装饰动画</b>(10 根柱子的 CSS 动画)。用 Web Audio 接真只需一条处理链:</p>
+<pre><code>const ctx = new AudioContext()
+const source = ctx.createMediaElementSource(audio)   // 接管现有 Audio 单例
+const bands = [32, 64, 125, 250, 500, 1000, 2000, 4000, 8000, 16000].map((freq) => {
+  const filter = ctx.createBiquadFilter()
+  filter.type = 'peaking'; filter.frequency.value = freq
+  return filter
+})
+// source → band1 → band2 → ... → ctx.destination 串联,gain 由预设驱动</code></pre>
+<div class="warn"><b>注意</b>:<code>createMediaElementSource</code> 要求音频响应带 CORS 头,走同源 <code>/api/player/stream</code> 代理的源天然满足,CDN 直链则需要 <code>crossorigin</code> 配合——这正好和第 2 篇的 URL 选择策略联动,是个很好的深挖题。同理可加 <code>AnalyserNode</code> 做实时频谱可视化,替换掉装饰性动画。</div>
+
+<h3><span class="badge todo">P2</span>5. 歌词定位换二分查找</h3>
+<p><code>activeLyricIndex</code> 目前倒序线性扫描 O(n),歌词 &lt;100 行时无所谓;但它随 timeupdate 高频重算,换成二分 O(log n) 是零风险优化,也是"有序数组找右边界"的标准题(入口:PlayerDetailDialog.vue:111-125)。</p>
+
+<h3><span class="badge todo">P2</span>6. shuffle 换洗牌算法</h3>
+<p>当前随机是"重摇直到不同",可能出现 A→B→A→B 循环、且部分歌长期播不到。Fisher–Yates 洗出一个随机序列按序消费,保证一轮内每首恰好一次(入口:player.ts:383-395,配合一个 <code>shuffledOrder</code> 数组状态)。</p>
+
+<h3><span class="badge todo">P3</span>7. 大数据迁往 IndexedDB</h3>
+<p>队列和收藏库都在 localStorage(同步、通常 5MB 上限、只能存字符串)。收藏几千首后 JSON 序列化成本线性上涨。IndexedDB 异步不阻塞主线程、容量大、可存结构化对象,配 <code>idb-keyval</code> 十行内完成迁移——正好实践第 5 篇讲的"版本号 + 迁移"套路(v2 → v3)。</p>
+
+<h3><span class="badge todo">P3</span>8. 渲染层专项</h3>
+<p>结合本仓库 UI 审查报告(见 <code>your-music-UI审查报告.md</code>):同屏 backdrop-filter 最多 6 层(Settings 页),低端机滚动掉帧明显,可合并玻璃底层或浅色主题改半透明纯色;全项目仅入口页写了 <code>prefers-reduced-motion</code>,常驻动画(均衡器柱、播放行律动条)应补降级分支;歌曲表格四套实现合并成一个 <code>SongTable</code> 组件后,这些优化只需做一次。</p>
+</section>
+
+<section>
+<h2>三、把这套东西讲成面试答案</h2>
+<p>一段可以直接复述的总结:</p>
+<div class="tip">
+<p>"我做了一个网易云风格的音乐播放器,核心是一个<b>模块级 Audio 单例 + Pinia 状态机</b>:媒体事件回灌响应式状态,UI 纯数据驱动,切路由不断播。</p>
+<p><b>网络层</b>:音源 URL 有时效,我做了 Map 缓存 + 提前 15 秒过期,播放失败走'换音质→换接口'两级降级,用自增令牌解决快速切歌的竞态;HTTPS 下的 HTTP 音源走自建 Express 同源代理,透传 Range 支持 206 断点,流式 pipeline 保证内存恒定。</p>
+<p><b>性能</b>:进度由 timeupdate 事件驱动而非轮询;localStorage 写入按'2 秒门限 + 200ms 节流 + 关键点强制 + beforeunload 兜底'四档控制;路由懒加载 + 图片懒加载;歌词是纯函数解析(双指针 O(n+m) 合并双语)+ watch/nextTick 居中滚动。</p>
+<p><b>下一步</b>我计划接 Media Session、预取下一首做无缝切歌、长列表虚拟化,均衡器用 Web Audio 的 BiquadFilter 链接真。"</p>
+</div>
+<p>每一句都有对应源码支撑,面试官追问任何一点都能落到具体文件——这比背八股有说服力得多。</p>
+</section>
+
+<footer>← <a href="音乐播放核心-5-持久化与状态恢复.html">上一篇:持久化</a> · <a href="音乐播放核心-0-导读与架构总览.html">回到总览</a></footer>
+</div>
+</body>
+</html>

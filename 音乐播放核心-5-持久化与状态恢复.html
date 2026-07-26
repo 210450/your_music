@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>音乐播放核心 5 · 持久化与状态恢复</title>
+<style>
+:root{--bg:#f4f7f5;--paper:#ffffff;--ink:#22403c;--ink-soft:#4b6662;--ink-muted:#7d938f;--accent:#2f756f;--accent-soft:#e3efed;--gold:#a8853f;--gold-soft:#f4ecdb;--border:#dbe6e3;--code-bg:#122a26;--code-ink:#d7e6e2;--danger:#a85f59;}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#eef4f2,#f4f7f5 320px);color:var(--ink);font:16px/1.75 "MiSans","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;}
+.wrap{max-width:940px;margin:0 auto;padding:40px 24px 80px}
+header.doc{margin-bottom:28px;padding:30px 34px;background:var(--paper);border:1px solid var(--border);border-radius:18px;box-shadow:0 12px 32px rgba(47,117,111,.08)}
+header.doc .series{display:inline-block;margin-bottom:10px;padding:3px 12px;background:var(--gold-soft);color:var(--gold);border-radius:999px;font-size:12px;letter-spacing:.12em}
+h1{margin:0 0 8px;font-family:"Source Han Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:30px;color:#1d3d39}
+header.doc p{margin:0;color:var(--ink-soft)}
+nav.series-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 30px}
+nav.series-nav a{padding:6px 14px;background:var(--paper);border:1px solid var(--border);border-radius:999px;color:var(--ink-soft);font-size:13px;text-decoration:none;transition:all .16s}
+nav.series-nav a:hover{border-color:var(--accent);color:var(--accent)}
+nav.series-nav a.current{background:var(--accent);border-color:var(--accent);color:#fff}
+section{margin-bottom:26px;padding:26px 30px;background:var(--paper);border:1px solid var(--border);border-radius:16px}
+h2{margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--accent-soft);font-family:"Source Han Serif SC",serif;font-size:21px;color:#1d3d39}
+h3{margin:22px 0 8px;font-size:16.5px;color:var(--accent)}
+p{margin:10px 0}
+code{padding:1px 6px;background:var(--accent-soft);border-radius:5px;color:#20514d;font:13.5px/1.6 Consolas,"JetBrains Mono",monospace}
+pre{overflow-x:auto;margin:14px 0;padding:16px 18px;background:var(--code-bg);border-radius:12px}
+pre code{padding:0;background:none;color:var(--code-ink);font-size:13px}
+table{width:100%;margin:14px 0;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 12px;border:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:var(--accent-soft);color:#20514d;font-weight:600}
+tr:nth-child(even) td{background:#f8fbfa}
+.tip{margin:14px 0;padding:13px 16px;background:var(--gold-soft);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;font-size:14px}
+.tip b{color:var(--gold)}
+.warn{margin:14px 0;padding:13px 16px;background:#faf0ef;border-left:4px solid var(--danger);border-radius:0 10px 10px 0;font-size:14px}
+.warn b{color:var(--danger)}
+.file-ref{color:var(--ink-muted);font-size:12.5px}
+footer{margin-top:34px;color:var(--ink-muted);font-size:13px;text-align:center}
+@media (max-width:640px){.wrap{padding:20px 12px 60px}section{padding:18px 16px}header.doc{padding:20px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="doc">
+<span class="series">YOUR MUSIC · 播放核心知识系列</span>
+<h1>5 · 持久化与状态恢复</h1>
+<p>刷新页面,队列、进度、音量、播放模式全都还在——这是"断点续听"。这一篇讲 localStorage 的写入节流、Schema 校验防脏数据、哪些字段不能存,以及收藏库的按用户分桶与版本迁移。</p>
+</header>
+
+<nav class="series-nav">
+<a href="音乐播放核心-0-导读与架构总览.html">0 总览</a>
+<a href="音乐播放核心-1-Audio引擎与播放状态机.html">1 Audio 引擎</a>
+<a href="音乐播放核心-2-音源解析缓存与网络代理.html">2 音源与网络</a>
+<a href="音乐播放核心-3-播放队列与播放模式.html">3 队列与模式</a>
+<a href="音乐播放核心-4-歌词解析与同步.html">4 歌词系统</a>
+<a class="current" href="音乐播放核心-5-持久化与状态恢复.html">5 持久化</a>
+<a href="音乐播放核心-6-性能优化与进阶路线.html">6 性能优化</a>
+</nav>
+
+<section>
+<h2>一、存什么、什么时候存</h2>
+<p class="file-ref">src/stores/player.ts:182-207 · persistState / persistInteractiveState</p>
+<pre><code>const payload: PersistedPlayerState = {
+  currentIndex, currentTimeSeconds, isMuted, playMode, queue, volume,
+}</code></pre>
+<p>写入时机分三类,节流策略各不同:</p>
+<table>
+<tr><th>触发源</th><th>频率</th><th>策略</th></tr>
+<tr><td><code>timeupdate</code>(播放中)</td><td>每秒 4~60 次</td><td><code>Math.floor(currentTime) >= lastPersistedSecond + 2</code>——整秒数前进满 2 秒才写一次(<span class="file-ref">player.ts:295-297</span>)</td></tr>
+<tr><td>拖进度条/音量</td><td>拖动中连续触发</td><td><code>throttle(…, 200ms)</code> 的 <code>persistInteractiveState</code>,UI 即时响应、落盘限频(<span class="file-ref">player.ts:203-207</span>)</td></tr>
+<tr><td>关键节点(播放/暂停/切歌/换模式)</td><td>低频</td><td><code>persistState(true)</code> 强制立即写</td></tr>
+<tr><td>关页兜底</td><td>一次</td><td><code>window.addEventListener('beforeunload', () => persistState(true))</code>(<span class="file-ref">player.ts:934-938</span>)</td></tr>
+</table>
+<div class="tip"><b>为什么要节流?</b> localStorage 是<b>同步 API</b>,写入发生在主线程,JSON.stringify 一个几十首歌的队列 + 磁盘写,毫秒级卡顿 × 每秒几十次 = 播放中肉眼可见的掉帧。"高频事件驱动 UI、低频落盘"是本项目性能设计里最值得背下来的一条。</div>
+</section>
+
+<section>
+<h2>二、sanitize:临时 URL 不能存</h2>
+<p class="file-ref">src/stores/player/utils.ts:89-101 · sanitizeTrackForPersistence</p>
+<pre><code>export function sanitizeTrackForPersistence(track: PlayerTrack) {
+  const nextTrack = cloneTrack(track)
+
+  if (
+    (!isPreferredAudioUrl(nextTrack.audioUrl) &&        // 不是 /api/player/stream
+     !isPreferredLocalAudioUrl(nextTrack.audioUrl)) ||  // 也不是 /api/player/local-file
+    (isPreferredAudioUrl(nextTrack.audioUrl) && isSourceExpired(nextTrack.sourceExpiresAt))
+  ) {
+    delete nextTrack.audioUrl        // CDN 直链 / 已过期 → 删掉再存
+    delete nextTrack.sourceExpiresAt
+  }
+  return nextTrack
+}</code></pre>
+<p>规则:<b>只有同源代理地址(且未过期)和本地文件地址值得持久化</b>。CDN 直链几分钟就失效,存了下次启动也是 403,还平白把带签名的临时链接落在磁盘里。恢复会话后播放时,缺 audioUrl 的歌自然走第 2 篇的音源解析流程重新取。写入(<span class="file-ref">persistence.ts:60-72</span>)和读取(<span class="file-ref">persistence.ts:29-58</span>)都会过一遍这个清洗。</p>
+</section>
+
+<section>
+<h2>三、读取侧:运行时 Schema 校验</h2>
+<p class="file-ref">src/stores/player/persistence.ts:9-58</p>
+<p>localStorage 里的东西不可信:可能是旧版本写的、被扩展改过、或被用户手动编辑过。TypeScript 类型在运行时不存在,必须<b>手写类型守卫</b>逐字段验:</p>
+<pre><code>function isPlayerTrack(value: unknown): value is PlayerTrack {
+  if (!value || typeof value !== 'object') return false
+  const track = value as Partial&lt;PlayerTrack&gt;
+  return (
+    typeof track.id === 'string' &&
+    typeof track.title === 'string' &&
+    typeof track.artist === 'string' &&
+    typeof track.coverUrl === 'string' &&
+    typeof track.duration === 'string'
+  )
+}
+
+const queue = Array.isArray(parsed.queue)
+  ? parsed.queue.filter(isPlayerTrack).map(sanitizeTrackForPersistence)  // 脏条目直接过滤
+  : []
+const volume = typeof parsed.volume === 'number' ? clamp(parsed.volume, 0, 1) : DEFAULT_VOLUME
+playMode: isPlayerPlayMode(parsed.playMode) ? parsed.playMode : DEFAULT_PLAY_MODE</code></pre>
+<p>三层防御:整体 <code>try/catch</code>(JSON.parse 失败返回 null)→ 逐条 <code>filter(isPlayerTrack)</code>(坏一条丢一条,不连坐)→ 数值 <code>clamp</code>/枚举兜底(音量永远在 0~1,模式非法就回默认)。恢复入口 <code>restoreState()</code>(<span class="file-ref">player.ts:907-928</span>)再把 <code>currentIndex</code> clamp 进合法范围,并只恢复状态<b>不自动播放</b>——把"出声"留给用户手势,呼应第 1 篇的自动播放策略。</p>
+<div class="tip"><b>面试要点</b>:"前端持久化要注意什么?" —— ① 读取永远当脏数据处理(类型守卫 + clamp + 默认值);② 敏感/临时字段清洗后再存;③ 写入节流;④ 版本号 + 迁移(见下节)。TS 的 <code>value is T</code> 谓词函数是运行时校验和类型系统的桥梁。</div>
+</section>
+
+<section>
+<h2>四、收藏库:版本号、按用户分桶、旧数据迁移</h2>
+<p class="file-ref">src/stores/musicLibrary.ts:10-12, 218, 367-427</p>
+<pre><code>const LIBRARY_STORAGE_KEY = 'your-music:music-library:v2'   // ← key 里带版本号
+const LEGACY_PLAYER_STORAGE_KEY = 'your-music-player'       // 旧版数据还在这
+
+// 启动时:读 v2 → 规范化;顺带读 legacy key 做一次性迁移(:218)
+const payload = ref(normalizePayload(readJson(LIBRARY_STORAGE_KEY, {})))</code></pre>
+<p>三个工程实践:</p>
+<table>
+<tr><th>实践</th><th>说明</th></tr>
+<tr><td>Key 带版本(<code>:v2</code>)</td><td>数据结构变了就升版本号,新旧数据互不踩踏;启动时检测旧 key 并迁移,用户无感升级</td></tr>
+<tr><td>按用户分桶(<code>users</code> 字典)</td><td>收藏/下载记录挂在"用户 key"下,切换账号各看各的,登出不丢本地数据</td></tr>
+<tr><td>写入失败要上报 UI</td><td><code>writeJson</code> 返回布尔,失败时设 <code>persistenceError = '收藏保存失败，请检查浏览器本地存储权限。'</code>——隐私模式/配额满时 localStorage 会抛异常,静默吞掉用户会以为收藏成功了(这个提示正是显示在 PlayerBar 上)</td></tr>
+</table>
+<pre><code>function writeJson(key, value) {
+  const serialized = JSON.stringify(value)
+  window.localStorage.setItem(key, serialized)
+  return window.localStorage.getItem(key) === serialized   // 写后读回验证
+}</code></pre>
+<p>"写后读回"是少见但稳妥的确认手段——setItem 在配额边缘可能部分失败,读回比对是最直接的成功判据。</p>
+</section>
+
+<section>
+<h2>五、下载落盘:服务端的文件名消毒</h2>
+<p class="file-ref">src/server/services/downloads.js:6-30, 54-81</p>
+<pre><code>function sanitizeSegment(value) {
+  return String(value ?? '')
+    .replace(/[&lt;&gt;:"/\\|?*\u0000-\u001F]/g, ' ')   // Windows 文件名非法字符
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+...
+await fs.mkdir(path.dirname(targetPath), { recursive: true })  // 目录不存在就逐级建
+await fs.writeFile(filePath, buffer)                            // 音频
+await fs.writeFile(lyricPath, content, 'utf8')                  // 可选歌词 .lrc</code></pre>
+<p>歌名里带 <code>?</code>、<code>:</code>、<code>/</code> 太常见了(比如 "Hello? Pt.2"),不消毒直接拼路径,Windows 上 <code>writeFile</code> 直接报错,更糟的情况是 <code>../</code> 造成<b>路径穿越</b>写到目录外。白名单式替换 + 统一空格收敛,是文件下载功能的安全底线。下载格式由设置页的"歌手 - 歌曲名"模板驱动,歌词按开关同步落一份 <code>.lrc</code>。</p>
+<div class="tip"><b>面试可以怎么讲</b>:"我的持久化分三层:播放会话(localStorage + 三档节流 + beforeunload 兜底 + 读取侧类型守卫)、收藏库(带版本号的按用户分桶,写失败上报 UI)、下载落盘(服务端文件名消毒防非法字符和路径穿越)。临时音源 URL 一律清洗掉不存。"</div>
+</section>
+
+<footer>← <a href="音乐播放核心-4-歌词解析与同步.html">上一篇:歌词系统</a> · <a href="音乐播放核心-6-性能优化与进阶路线.html">下一篇:性能优化与进阶路线</a> →</footer>
+</div>
+</body>
+</html>

@@ -27,3 +27,5 @@ chrouter-imagegen/
 *.njsproj
 *.sln
 *.sw?
+
+dev-log.txt

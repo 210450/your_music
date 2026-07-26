@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>音乐播放核心 4 · 歌词解析与同步</title>
+<style>
+:root{--bg:#f4f7f5;--paper:#ffffff;--ink:#22403c;--ink-soft:#4b6662;--ink-muted:#7d938f;--accent:#2f756f;--accent-soft:#e3efed;--gold:#a8853f;--gold-soft:#f4ecdb;--border:#dbe6e3;--code-bg:#122a26;--code-ink:#d7e6e2;--danger:#a85f59;}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#eef4f2,#f4f7f5 320px);color:var(--ink);font:16px/1.75 "MiSans","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;}
+.wrap{max-width:940px;margin:0 auto;padding:40px 24px 80px}
+header.doc{margin-bottom:28px;padding:30px 34px;background:var(--paper);border:1px solid var(--border);border-radius:18px;box-shadow:0 12px 32px rgba(47,117,111,.08)}
+header.doc .series{display:inline-block;margin-bottom:10px;padding:3px 12px;background:var(--gold-soft);color:var(--gold);border-radius:999px;font-size:12px;letter-spacing:.12em}
+h1{margin:0 0 8px;font-family:"Source Han Serif SC","Noto Serif CJK SC","Songti SC",serif;font-size:30px;color:#1d3d39}
+header.doc p{margin:0;color:var(--ink-soft)}
+nav.series-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 30px}
+nav.series-nav a{padding:6px 14px;background:var(--paper);border:1px solid var(--border);border-radius:999px;color:var(--ink-soft);font-size:13px;text-decoration:none;transition:all .16s}
+nav.series-nav a:hover{border-color:var(--accent);color:var(--accent)}
+nav.series-nav a.current{background:var(--accent);border-color:var(--accent);color:#fff}
+section{margin-bottom:26px;padding:26px 30px;background:var(--paper);border:1px solid var(--border);border-radius:16px}
+h2{margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--accent-soft);font-family:"Source Han Serif SC",serif;font-size:21px;color:#1d3d39}
+h3{margin:22px 0 8px;font-size:16.5px;color:var(--accent)}
+p{margin:10px 0}
+code{padding:1px 6px;background:var(--accent-soft);border-radius:5px;color:#20514d;font:13.5px/1.6 Consolas,"JetBrains Mono",monospace}
+pre{overflow-x:auto;margin:14px 0;padding:16px 18px;background:var(--code-bg);border-radius:12px}
+pre code{padding:0;background:none;color:var(--code-ink);font-size:13px}
+table{width:100%;margin:14px 0;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 12px;border:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:var(--accent-soft);color:#20514d;font-weight:600}
+tr:nth-child(even) td{background:#f8fbfa}
+.tip{margin:14px 0;padding:13px 16px;background:var(--gold-soft);border-left:4px solid var(--gold);border-radius:0 10px 10px 0;font-size:14px}
+.tip b{color:var(--gold)}
+.file-ref{color:var(--ink-muted);font-size:12.5px}
+footer{margin-top:34px;color:var(--ink-muted);font-size:13px;text-align:center}
+@media (max-width:640px){.wrap{padding:20px 12px 60px}section{padding:18px 16px}header.doc{padding:20px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="doc">
+<span class="series">YOUR MUSIC · 播放核心知识系列</span>
+<h1>4 · 歌词解析与同步</h1>
+<p>LRC 是"带时间戳的纯文本"。这一篇讲正则解析、offset 校准、原文/译文双指针合并,以及播放详情页里"当前行高亮 + 居中滚动"的实现细节。对应源码:<code>src/utils/lyrics.ts</code> 与 <code>src/components/PlayerDetailDialog.vue</code>。</p>
+</header>
+
+<nav class="series-nav">
+<a href="音乐播放核心-0-导读与架构总览.html">0 总览</a>
+<a href="音乐播放核心-1-Audio引擎与播放状态机.html">1 Audio 引擎</a>
+<a href="音乐播放核心-2-音源解析缓存与网络代理.html">2 音源与网络</a>
+<a href="音乐播放核心-3-播放队列与播放模式.html">3 队列与模式</a>
+<a class="current" href="音乐播放核心-4-歌词解析与同步.html">4 歌词系统</a>
+<a href="音乐播放核心-5-持久化与状态恢复.html">5 持久化</a>
+<a href="音乐播放核心-6-性能优化与进阶路线.html">6 性能优化</a>
+</nav>
+
+<section>
+<h2>一、LRC 格式与解析正则</h2>
+<p class="file-ref">src/utils/lyrics.ts:12-13, 50-89</p>
+<pre><code>[00:12.34]第一句歌词
+[00:31.10][01:45.30]副歌(一行文本对应多个时间点!)
+[offset:+500]              ← 全局时间偏移标签,单位毫秒</code></pre>
+<pre><code>const TIMESTAMP_PATTERN = /\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?]/g
+const OFFSET_PATTERN = /\[offset:([+-]?\d+)]/i</code></pre>
+<p>解析要点逐条对应源码:</p>
+<table>
+<tr><th>细节</th><th>处理</th></tr>
+<tr><td>一行多个时间戳</td><td><code>rawLine.matchAll(TIMESTAMP_PATTERN)</code> 取全部匹配,同一句文本生成多条记录——副歌只写一遍文本却能在多个时间点出现</td></tr>
+<tr><td>毫秒位数不定(1~3 位)</td><td><code>rawFraction.padEnd(3, '0').slice(0, 3)</code>:".3"→300ms、".34"→340ms、".345"→345ms。这是最容易写错的地方,直接 <code>Number('.'+f)</code> 会把 ".3" 和 ".300" 算对但 ".34"/".345" 精度语义不同的坑绕开了</td></tr>
+<tr><td>offset 标签</td><td>整首统一加偏移秒数,补偿歌词文件与音频的整体错位</td></tr>
+<tr><td>秒数换算</td><td><code>time = minutes*60 + seconds + fraction + offsetSeconds</code></td></tr>
+<tr><td>乱序时间戳</td><td>最后统一 <code>sort((a,b) => a.time - b.time)</code>,后续二分/扫描才可靠</td></tr>
+<tr><td>纯标签行/空文本</td><td>replace 掉时间戳后为空就跳过,不产生空行</td></tr>
+</table>
+</section>
+
+<section>
+<h2>二、双语歌词合并:双指针 + 就近匹配</h2>
+<p class="file-ref">src/utils/lyrics.ts:91-148 · mergeLyrics / findNearestTranslation</p>
+<p>接口把原文和译文作为<b>两份独立 LRC</b> 返回,时间戳并不严格相等(常差几十毫秒)。合并算法:两份各自解析排序后,用<b>双指针</b>线性对齐,阈值 0.6 秒内认为是同一句:</p>
+<pre><code>const TRANSLATION_MATCH_THRESHOLD_SECONDS = 0.6
+
+let translationIndex = 0                    // 译文侧指针,只进不退
+return lyricLines.map((line) => {
+  const match = findNearestTranslation(translationLines, line.time, translationIndex)
+  translationIndex = match.nextIndex        // 下一句从这里继续,整体 O(n+m)
+  return {
+    time: line.time,
+    text: line.text,
+    translation: match.translation && match.translation.text !== line.text
+      ? match.translation.text
+      : undefined,                          // 译文与原文相同就不重复展示
+  }
+})</code></pre>
+<p><code>findNearestTranslation</code> 先把指针推进到阈值窗口附近,再比较<b>前一条和当前条</b>哪个时间差更小,取更近的那条。因为两个序列都已排序、指针单调前进,总复杂度 O(n+m) 而不是朴素两层循环的 O(n×m)。</p>
+<div class="tip"><b>面试要点</b>:这就是"合并两个有序序列"的变体——归并排序 merge 步骤的思想应用到模糊对齐上。讲清"排序 + 单调指针 + 容差窗口"三要素即可。</div>
+</section>
+
+<section>
+<h2>三、当前行定位:倒序扫描 + 提前量</h2>
+<p class="file-ref">src/components/PlayerDetailDialog.vue:111-125</p>
+<pre><code>const activeLyricIndex = computed(() => {
+  if (lyricLines.value.length === 0) return -1
+
+  const currentSecond = currentTimeSeconds.value + ACTIVE_LYRIC_LEAD_SECONDS
+
+  for (let index = lyricLines.value.length - 1; index >= 0; index -= 1) {
+    if (currentSecond >= lyricLines.value[index].time) {
+      return index          // 从后往前,第一个"已开始"的行就是当前行
+    }
+  }
+  return 0
+})</code></pre>
+<p>两个设计:</p>
+<p>① <b>倒序扫描</b>:当前行的定义是"最后一个 time ≤ 当前时间的行",从尾部找到第一个满足条件的即可返回,语义直白。歌词行数一般 <100,O(n) 完全够用(数据量大时可换二分,见第 6 篇)。<br>
+② <b>提前量 <code>ACTIVE_LYRIC_LEAD_SECONDS</code></b>:人的听觉预期比时间戳略早——高亮提前一点点切换,体感上"歌词跟得准"。这类主观校准参数在音视频产品里非常常见。</p>
+<p>它是个 <code>computed</code>,上游是 <code>timeupdate</code> 驱动的 <code>currentTimeSeconds</code>——每秒最多重算几次、且只在结果变化时触发下游 watch,依赖追踪天然做了"去重"。</p>
+</section>
+
+<section>
+<h2>四、居中滚动:watch + nextTick + scrollTo</h2>
+<p class="file-ref">src/components/PlayerDetailDialog.vue:349-363</p>
+<pre><code>watch(activeLyricIndex, async () => {
+  await nextTick()                          // 等高亮 class 已经渲染到 DOM
+  const container = lyricsScrollRef.value
+  const activeLine = activeLineElement.value
+  if (!container || !activeLine) return
+
+  const targetTop = activeLine.offsetTop
+    - container.clientHeight / 2            // 容器一半
+    + activeLine.offsetHeight / 2           // 行高一半 → 行的中心对齐容器中心
+  container.scrollTo({ top: Math.max(0, targetTop), behavior: 'auto' })
+})</code></pre>
+<table>
+<tr><th>细节</th><th>为什么</th></tr>
+<tr><td><code>await nextTick()</code></td><td>watch 触发时 DOM 还是旧的;要等 Vue 把新的 active 行渲染出来再量尺寸,否则 offsetTop 是上一行的</td></tr>
+<tr><td><code>offsetTop - clientHeight/2 + offsetHeight/2</code></td><td>经典"元素居中"公式:让目标行中心与容器可视区中心重合</td></tr>
+<tr><td><code>behavior: 'auto'</code> 而非 smooth</td><td>每隔几秒滚一次,smooth 动画若上一次没滚完就来下一次,会出现"追赶抖动";CSS 里另有 <code>scroll-behavior</code> 控制(PlayerDetailDialog.vue 样式区),JS 侧保持确定性跳转</td></tr>
+<tr><td><code>scrollTo</code> 容器而非 <code>scrollIntoView</code></td><td>scrollIntoView 可能连带滚动外层页面(祖先滚动链),弹窗里用容器级 scrollTo 精确可控</td></tr>
+</table>
+</section>
+
+<section>
+<h2>五、弹窗生命周期:滚动锁、取消令牌、键盘事件</h2>
+<p class="file-ref">src/components/PlayerDetailDialog.vue:306-341, 365-376</p>
+<pre><code>watch(() => isDetailVisible.value, (isOpen) => {
+  if (isOpen) {
+    previousBodyOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'     // ① 锁 body 滚动,并保存原值
+  } else {
+    document.body.style.overflow = previousBodyOverflow  // 关闭时精确还原
+  }
+
+  if (isOpen && currentTrack.value?.id) {
+    void loadLyrics(currentTrack.value.id)      // ② 打开才加载歌词(懒加载)
+  }
+  if (!isOpen) {
+    requestToken += 1                           // ③ 关闭即作废在途请求
+    lyricsLoading.value = false
+  }
+})</code></pre>
+<p>知识点:</p>
+<p>① <b>滚动锁要保存现场</b>:直接设 <code>overflow=''</code> 会覆盖别人设置的值,保存-还原才是好公民写法。<br>
+② <b>歌词懒加载</b>:不打开详情页就不请求歌词接口;切歌时若详情页开着,由第二个 watch 监听 <code>currentTrack.id</code> 重新加载。<br>
+③ <b>令牌复用</b>:第 2 篇讲的 requestToken 竞态方案,这里用于"弹窗关闭后返回的歌词响应直接丢弃"。<br>
+④ 键盘事件挂在 window 上(空格暂停、Esc 关闭等),<code>onBeforeUnmount</code> 里成对移除,防内存泄漏。</p>
+</section>
+
+<section>
+<h2>六、翻译开关与英文行判定</h2>
+<p class="file-ref">src/components/PlayerDetailDialog.vue:142-157</p>
+<pre><code>function isEnglishLyricLine(text: string) {
+  const normalizedText = text.replace(/\([^)]*\)|（[^）]*）/g, '').trim()  // 去掉括号注记
+  return ENGLISH_LYRIC_PATTERN.test(normalizedText)
+      && !CJK_CHARACTER_PATTERN.test(normalizedText)   // 含中日韩字符就不算英文行
+}
+
+const hasManualTranslation = computed(() =>
+  lyricLines.value.some((line) => line.translation && isEnglishLyricLine(line.text)),
+)</code></pre>
+<p>"翻译"按钮只在<b>确实存在英文原文 + 对应中文翻译</b>时才可用(否则按钮给禁用态和说明文案)。判定用 Unicode 范围正则区分 CJK 字符,先剥掉括号里的和声/注记再判断,减少误判。还有一个联动 watch:歌词换成没有翻译的歌时,自动把开关归位关闭。</p>
+<div class="tip"><b>面试可以怎么讲</b>:"歌词模块 = 一个纯函数解析层(正则解析 LRC、处理多时间戳与毫秒位数、双指针 O(n+m) 合并双语)+ 一个响应式同步层(timeupdate → computed 定位当前行 → watch + nextTick 量 DOM → 居中 scrollTo)。解析可单测,同步只碰 DOM,不混在一起。"</div>
+</section>
+
+<footer>← <a href="音乐播放核心-3-播放队列与播放模式.html">上一篇:队列与模式</a> · <a href="音乐播放核心-5-持久化与状态恢复.html">下一篇:持久化与状态恢复</a> →</footer>
+</div>
+</body>
+</html>
