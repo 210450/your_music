@@ -223,7 +223,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <footer class="player" aria-label="Playback controls">
+  <footer class="player" aria-label="播放控制">
     <div ref="playerShellRef" class="player__shell">
       <div class="player__meta">
         <button
@@ -283,7 +283,7 @@ onBeforeUnmount(() => {
             </div>
           </div>
 
-          <div class="player__track-actions" aria-label="Current song actions">
+          <div class="player__track-actions" aria-label="当前歌曲操作">
             <button
               class="player__track-action"
               :class="{ 'player__track-action--favorite': currentIsFavorite }"
@@ -329,7 +329,7 @@ onBeforeUnmount(() => {
       <div class="player__transport">
         <button
           class="player__icon-button player__skip player__skip--prev"
-          aria-label="Previous track"
+          aria-label="上一首"
           :disabled="!hasPrevious"
           @click="playerStore.playPreviousTrack()"
         >
@@ -338,7 +338,7 @@ onBeforeUnmount(() => {
         </button>
         <button
           class="player__play"
-          :aria-label="isPlaying ? 'Pause' : 'Play'"
+          :aria-label="isPlaying ? '暂停' : '播放'"
           :disabled="!currentTrack"
           :class="{ 'player__play--loading': isLoading }"
           @click="playerStore.togglePlay()"
@@ -352,7 +352,7 @@ onBeforeUnmount(() => {
         </button>
         <button
           class="player__icon-button player__skip player__skip--next"
-          aria-label="Next track"
+          aria-label="下一首"
           :disabled="!hasNext"
           @click="playerStore.playNextTrack()"
         >
@@ -362,7 +362,7 @@ onBeforeUnmount(() => {
       </div>
 
       <div class="player__tools">
-        <div class="player__mix-console" aria-label="Volume and queue controls">
+        <div class="player__mix-console" aria-label="音量与队列控制">
           <button
             class="player__icon-button player__icon-button--console player__icon-button--mode"
             type="button"
@@ -939,7 +939,6 @@ onBeforeUnmount(() => {
   height: 3px;
   border-radius: 999px;
   cursor: pointer;
-  outline: none;
   background:
     linear-gradient(90deg, #b9c4a1 0%, #d6a866 var(--player-progress), rgba(238, 224, 184, 0.16) var(--player-progress), rgba(238, 224, 184, 0.16) 100%);
 }
@@ -1358,10 +1357,6 @@ onBeforeUnmount(() => {
 
   .player__time {
     display: none;
-  }
-
-  .player__debug-panel {
-    grid-template-columns: 1fr;
   }
 
   .player__mix-console {

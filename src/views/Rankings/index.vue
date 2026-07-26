@@ -774,7 +774,6 @@ onMounted(() => {
 .ranking-nav__item:hover,
 .ranking-nav__item:focus-visible,
 .ranking-nav__item--active {
-  outline: none;
   border-color: rgba(214, 177, 106, 0.22);
   background:
     linear-gradient(90deg, rgba(214, 177, 106, 0.16), rgba(239, 229, 193, 0.045)),
@@ -1132,7 +1131,6 @@ onMounted(() => {
 
 .ranking-table__row--song:hover,
 .ranking-table__row--song:focus-visible {
-  outline: none;
   background:
     linear-gradient(90deg, rgba(214, 177, 106, 0.1), rgba(239, 229, 193, 0.032)),
     rgba(20, 58, 47, 0.34);
@@ -1234,7 +1232,6 @@ onMounted(() => {
 .ranking-table__artist-link:hover,
 .ranking-table__artist-link:focus-visible {
   color: rgba(247, 238, 211, 0.96);
-  outline: none;
 }
 
 .ranking-table__album-link {
@@ -1251,33 +1248,10 @@ onMounted(() => {
 .ranking-table__album-link:hover,
 .ranking-table__album-link:focus-visible {
   color: rgba(247, 238, 211, 0.96);
-  outline: none;
 }
 
 .ranking-table__artist-separator {
   color: rgba(204, 218, 199, 0.32);
-}
-
-.ranking-table__action {
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(229, 213, 171, 0.1);
-  border-radius: 10px;
-  background: rgba(239, 229, 193, 0.05);
-  color: var(--ranking-rice-soft);
-  cursor: pointer;
-}
-
-.ranking-table__action:hover {
-  background: rgba(239, 229, 193, 0.1);
-}
-
-.ranking-table__action--favorite {
-  color: #e0b36c;
 }
 
 .ranking-table__state {
@@ -1559,21 +1533,6 @@ onMounted(() => {
 
 :global(html[data-music-theme='浅色'] .ranking-table__artist-separator){
   color: rgba(75, 102, 98, 0.30);
-}
-
-:global(html[data-music-theme='浅色'] .ranking-table__action){
-  border-color: rgba(95, 153, 148, 0.12);
-  background: rgba(252, 254, 253, 0.52);
-  color: rgba(38, 63, 61, 0.66);
-}
-
-:global(html[data-music-theme='浅色'] .ranking-table__action:hover){
-  background: rgba(95, 153, 148, 0.12);
-  color: #2f6f6a;
-}
-
-:global(html[data-music-theme='浅色'] .ranking-table__action--favorite){
-  color: #a85f59;
 }
 
 :global(html[data-music-theme='浅色'] .ranking-table__state){

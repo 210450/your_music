@@ -234,6 +234,14 @@ img {
   max-width: 100%;
 }
 
+/* 统一键盘焦点环:仅键盘导航(:focus-visible)时出现,鼠标点击不受影响。
+   :where() 使规则零特异性,组件如需自定义焦点样式可直接覆盖。 */
+:where(a, button, [role='button'], [role='switch'], input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 .menu__brand,
 .block__head h2,
 .discover-title h1,
@@ -284,7 +292,6 @@ img {
 
 .song-action:hover,
 .song-action:focus-visible {
-  outline: none;
   background: rgba(214, 168, 102, 0.16);
   color: rgba(255, 242, 204, 0.94);
 }

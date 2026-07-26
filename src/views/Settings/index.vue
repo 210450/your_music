@@ -320,6 +320,8 @@ onBeforeUnmount(() => {
           :key="setting.title"
           class="setting-line"
           type="button"
+          role="switch"
+          :aria-checked="toggles[setting.key]"
           @click="settingsStore.toggleSetting(setting.key)"
         >
           <span class="setting-line__copy">
@@ -418,6 +420,8 @@ onBeforeUnmount(() => {
           :key="setting.title"
           class="setting-line"
           type="button"
+          role="switch"
+          :aria-checked="toggles[setting.key]"
           @click="settingsStore.toggleSetting(setting.key)"
         >
           <span class="setting-line__copy">
@@ -513,6 +517,8 @@ onBeforeUnmount(() => {
           :key="setting.title"
           class="setting-line"
           type="button"
+          role="switch"
+          :aria-checked="toggles[setting.key]"
           @click="settingsStore.toggleSetting(setting.key)"
         >
           <span class="setting-line__copy">
@@ -541,6 +547,8 @@ onBeforeUnmount(() => {
           :key="setting.title"
           class="setting-line"
           type="button"
+          role="switch"
+          :aria-checked="toggles[setting.key]"
           @click="settingsStore.toggleSetting(setting.key)"
         >
           <span class="setting-line__copy">

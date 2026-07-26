@@ -1053,7 +1053,6 @@ watch(
 .playlist-card:focus-visible,
 .artist-card:hover,
 .artist-card:focus-visible {
-  outline: none;
   transform: translateY(-3px);
 }
 
@@ -1233,7 +1232,6 @@ watch(
 
 .song-row:hover,
 .song-row:focus-visible {
-  outline: none;
   background: rgba(255, 255, 255, 0.05);
 }
 
@@ -1308,7 +1306,6 @@ watch(
 .song-row__artist-link:focus-visible,
 .song-row__album-link:hover,
 .song-row__album-link:focus-visible {
-  outline: none;
   color: rgba(250, 252, 255, 0.92);
 }
 

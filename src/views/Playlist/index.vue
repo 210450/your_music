@@ -1043,29 +1043,6 @@ onBeforeUnmount(() => {
   display: none;
 }
 
-.playlist-table__action {
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(242, 246, 255, 0.74);
-  cursor: pointer;
-  transition: background 180ms ease;
-}
-
-.playlist-table__action:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.playlist-table__action--favorite {
-  color: #ff7e9f;
-}
-
 .playlist-table__equalizer {
   display: inline-flex;
   align-items: end;
@@ -1365,12 +1342,4 @@ onBeforeUnmount(() => {
   color: #2e6f69;
 }
 
-:global(html[data-music-theme='浅色'] .playlist-table__action) {
-  background: rgba(61, 143, 136, 0.08);
-  color: #50736e;
-}
-
-:global(html[data-music-theme='浅色'] .playlist-table__action:hover) {
-  background: rgba(61, 143, 136, 0.15);
-}
 </style>

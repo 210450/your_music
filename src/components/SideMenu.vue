@@ -326,7 +326,6 @@ const isActive = (item: MenuItem) =>
   background:
     linear-gradient(90deg, rgba(207, 175, 104, 0.2), rgba(238, 225, 188, 0.034));
   border-color: rgba(230, 211, 159, 0.2);
-  outline: none;
 }
 
 .menu__item:hover {

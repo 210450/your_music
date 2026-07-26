@@ -136,7 +136,6 @@ function goBack() {
 
 .layout__back-button:hover,
 .layout__back-button:focus-visible {
-  outline: none;
   transform: translateY(-1px);
   background: rgba(21, 53, 44, 0.92);
   color: rgba(255, 242, 209, 0.92);
