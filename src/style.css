@@ -411,3 +411,16 @@ html[data-music-theme='浅色'] .song-action--favorite.is-active {
     transform: none;
   }
 }
+
+/* 用户在系统里勾选"减少动态效果"时,停掉装饰性动画与过渡,
+   保护晕动症用户,也顺带降低低端机的常驻渲染开销。 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

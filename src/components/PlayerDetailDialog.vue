@@ -109,19 +109,31 @@ const detailBackdropStyle = computed(() => ({
   '--player-detail-scene': "url('/jiangnan/jiangnan-moon-white-watercolor.png')",
 }))
 const activeLyricIndex = computed(() => {
-  if (lyricLines.value.length === 0) {
+  const lines = lyricLines.value
+
+  if (lines.length === 0) {
     return -1
   }
 
+  // 歌词已按时间升序排列,二分找"最后一个 time <= 当前时间"的行。
+  // 该 computed 随 timeupdate 高频重算,O(log n) 优于线性扫描。
   const currentSecond = currentTimeSeconds.value + ACTIVE_LYRIC_LEAD_SECONDS
+  let low = 0
+  let high = lines.length - 1
+  let result = 0
 
-  for (let index = lyricLines.value.length - 1; index >= 0; index -= 1) {
-    if (currentSecond >= lyricLines.value[index].time) {
-      return index
+  while (low <= high) {
+    const mid = (low + high) >> 1
+
+    if (currentSecond >= lines[mid].time) {
+      result = mid
+      low = mid + 1
+    } else {
+      high = mid - 1
     }
   }
 
-  return 0
+  return result
 })
 const lyricsStateText = computed(() => {
   if (lyricsLoading.value) {

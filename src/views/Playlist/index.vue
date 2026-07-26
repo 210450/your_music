@@ -374,6 +374,7 @@ onBeforeUnmount(() => {
             :src="playlist.coverUrl || FALLBACK_COVER_URL"
             :alt="playlist.name"
             referrerpolicy="no-referrer"
+            decoding="async"
             @error="handleCoverError"
           />
         </div>
@@ -394,6 +395,8 @@ onBeforeUnmount(() => {
               :src="playlist.creator.avatarUrl || playlist.coverUrl || FALLBACK_COVER_URL"
               :alt="playlist.creator.nickname"
               referrerpolicy="no-referrer"
+              loading="lazy"
+              decoding="async"
               @error="handleCoverError"
             />
             <span class="playlist-hero__creator">{{ playlist.creator.nickname }}</span>
@@ -493,6 +496,8 @@ onBeforeUnmount(() => {
                   :src="song.coverUrl || FALLBACK_COVER_URL"
                   :alt="song.name"
                   referrerpolicy="no-referrer"
+                  loading="lazy"
+                  decoding="async"
                   @error="handleCoverError"
                 />
                 <div class="playlist-table__copy">

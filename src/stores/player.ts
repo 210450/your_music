@@ -21,6 +21,7 @@ import {
   INTERACTIVE_PERSIST_INTERVAL_MS,
   LOCKED_PLAYBACK_RATE,
   PLAY_MODE_SEQUENCE,
+  PREFETCH_NEXT_TRACK_RATIO,
   PREVIOUS_TRACK_RESTART_THRESHOLD_SECONDS,
 } from './player/constants'
 import { readPersistedPlayerState, writePersistedPlayerState } from './player/persistence'
@@ -164,6 +165,72 @@ export const usePlayerStore = defineStore('player', () => {
     audioDiagnostics.value = createAudioDiagnostics(audio)
   }
 
+  function supportsMediaSession() {
+    return typeof navigator !== 'undefined' && 'mediaSession' in navigator
+  }
+
+  // 把当前曲目同步到系统媒体中心:锁屏/媒体键/蓝牙耳机都能看到并控制。
+  function updateMediaSessionMetadata(track: PlayerTrack | null) {
+    if (!supportsMediaSession()) {
+      return
+    }
+
+    if (!track) {
+      navigator.mediaSession.metadata = null
+      return
+    }
+
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: track.title,
+      artist: track.artist,
+      album: track.album ?? '',
+      artwork: track.coverUrl ? [{ src: track.coverUrl, sizes: '512x512' }] : [],
+    })
+  }
+
+  function syncMediaSessionPlaybackState() {
+    if (!supportsMediaSession()) {
+      return
+    }
+
+    navigator.mediaSession.playbackState = isPlaying.value ? 'playing' : 'paused'
+  }
+
+  function setupMediaSessionHandlers() {
+    if (!supportsMediaSession()) {
+      return
+    }
+
+    const session = navigator.mediaSession
+
+    session.setActionHandler('play', () => {
+      if (!isPlaying.value) {
+        void togglePlay()
+      }
+    })
+    session.setActionHandler('pause', () => {
+      if (isPlaying.value && audio) {
+        audio.pause()
+      }
+    })
+    session.setActionHandler('previoustrack', () => {
+      void playPreviousTrack()
+    })
+    session.setActionHandler('nexttrack', () => {
+      void playNextTrack()
+    })
+
+    try {
+      session.setActionHandler('seekto', (details) => {
+        if (typeof details.seekTime === 'number') {
+          seekToSeconds(details.seekTime)
+        }
+      })
+    } catch {
+      // 旧浏览器不支持 seekto,静默降级
+    }
+  }
+
   function assignSourceMeta(track: PlayerTrack, source: SongPlaybackSource) {
     track.sourceMeta = {
       bitrate: source.bitrate,
@@ -206,6 +273,53 @@ export const usePlayerStore = defineStore('player', () => {
     persistState(true)
   }, INTERACTIVE_PERSIST_INTERVAL_MS)
 
+  let prefetchedSourceKey = ''
+
+  // 当前曲播放超过 80% 时,提前解析下一首的音源写入 sourceCache,
+  // 切歌瞬间省掉一次网络往返。随机模式下一首不可预测,跳过。
+  function maybePrefetchNextTrackSource() {
+    if (playMode.value === 'shuffle' || !currentTrack.value) {
+      return
+    }
+
+    const totalSeconds = knownDurationSeconds.value
+
+    if (totalSeconds <= 0 || currentTimeSeconds.value / totalSeconds < PREFETCH_NEXT_TRACK_RATIO) {
+      return
+    }
+
+    const nextIndex = getNextQueueIndex(true)
+
+    if (nextIndex < 0 || nextIndex === currentIndex.value) {
+      return
+    }
+
+    const nextTrack = getTrackAtIndex(nextIndex)
+
+    if (!nextTrack || nextTrack.localAudioPath) {
+      return
+    }
+
+    const level = getSongLevelForQuality(settingsStore.quality)
+    const cacheKey = `${nextTrack.id}:${level}`
+
+    if (prefetchedSourceKey === cacheKey) {
+      return
+    }
+
+    const cachedSource = sourceCache.get(cacheKey)
+
+    if (cachedSource && !isSourceExpired(cachedSource.expiresAt)) {
+      prefetchedSourceKey = cacheKey
+      return
+    }
+
+    prefetchedSourceKey = cacheKey
+    void resolveTrackSource(nextTrack).catch(() => {
+      prefetchedSourceKey = ''
+    })
+  }
+
   function hydrateSourceCache(tracks: PlayerTrack[]) {
     for (const track of tracks) {
       if (!track.audioUrl || isSourceExpired(track.sourceExpiresAt)) {
@@ -243,6 +357,7 @@ export const usePlayerStore = defineStore('player', () => {
     durationSeconds.value = getTrackDurationSeconds(track)
     currentTimeSeconds.value = getSafeTrackTime(track, nextTimeSeconds)
     pendingSeekTimeSeconds = currentTimeSeconds.value
+    updateMediaSessionMetadata(track)
   }
 
   function getTrackAtIndex(index: number) {
@@ -295,6 +410,8 @@ export const usePlayerStore = defineStore('player', () => {
       if (Math.floor(audio.currentTime) >= lastPersistedSecond + 2) {
         persistState()
       }
+
+      maybePrefetchNextTrackSource()
     })
 
     audio.addEventListener('loadedmetadata', () => {
@@ -320,6 +437,7 @@ export const usePlayerStore = defineStore('player', () => {
       applyPlaybackSettings()
       syncDuration()
       syncAudioDiagnostics()
+      syncMediaSessionPlaybackState()
       persistState(true)
     })
 
@@ -327,6 +445,7 @@ export const usePlayerStore = defineStore('player', () => {
       isPlaying.value = false
       isLoading.value = false
       syncAudioDiagnostics()
+      syncMediaSessionPlaybackState()
       persistState(true)
     })
 
@@ -364,6 +483,8 @@ export const usePlayerStore = defineStore('player', () => {
       syncAudioDiagnostics()
       persistState(true)
     })
+
+    setupMediaSessionHandlers()
 
     audioReady = true
   }
