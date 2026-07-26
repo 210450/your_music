@@ -9,6 +9,7 @@ import AiCommandBar from '@/components/assistant/AiCommandBar.vue'
 import SearchSuggestionPanel from '@/components/SearchSuggestionPanel.vue'
 import { useMusicLibraryStore, type LocalMusicTrack } from '@/stores/musicLibrary'
 import { usePlayerStore, type PlayerTrack } from '@/stores/player'
+import { toFriendlyContentError } from '@/utils/friendlyError'
 import { buildSearchRoute, getNormalizedQueryValue, getRouteSearchType, isAssistantSearchRoute } from '@/views/Search/utils'
 
 const route = useRoute()
@@ -148,7 +149,7 @@ async function loadSuggestions(keyword: string) {
     }
 
     suggestions.value = []
-    suggestionsError.value = err instanceof Error ? err.message : '搜索提示加载失败'
+    suggestionsError.value = toFriendlyContentError('search-suggestions', err, '搜索提示加载失败,请稍后重试。')
     activeSuggestionIndex.value = -1
   } finally {
     if (requestToken === suggestionRequestToken) {
@@ -570,7 +571,6 @@ onBeforeUnmount(() => {
     width: 100%;
     flex-wrap: wrap;
     justify-content: stretch;
-    padding-left: 0;
   }
 
   .global-search__form {
@@ -585,6 +585,14 @@ onBeforeUnmount(() => {
 
   .global-search__auth {
     flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 760px) {
+  /* 与 MainLayout 的 760 断点对齐:此时返回按钮已移到左上角,
+     搜索坞不再需要为它预留 66px。761–960px 区间保留预留,避免按钮压住搜索框。 */
+  .global-search {
+    padding-left: 0;
   }
 }
 

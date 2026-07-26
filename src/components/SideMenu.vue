@@ -3,6 +3,7 @@ import {
   Compass,
   Clock,
   FolderOpened,
+  Setting,
   TrendCharts,
   VideoPlay,
 } from '@element-plus/icons-vue'
@@ -11,11 +12,13 @@ import type { Component } from 'vue'
 import { useRoute } from 'vue-router'
 
 // 侧边栏菜单项的数据模型。
-// to 表示这是一个可跳转路由。
+// to 表示这是一个可跳转路由;match 是额外的高亮前缀,
+// 用于让详情页(歌单/歌手/专辑/搜索等)仍然点亮所属的菜单项。
 type MenuItem = {
   label: string
   icon: Component
   to: string
+  match?: string[]
 }
 
 const route = useRoute()
@@ -27,7 +30,12 @@ const sections: Array<{ title: string; items: MenuItem[] }> = [
   {
     title: '平台首页',
     items: [
-      { label: '发现', icon: Compass, to: '/home' },
+      {
+        label: '发现',
+        icon: Compass,
+        to: '/home',
+        match: ['/discover', '/playlist', '/artist', '/album', '/search'],
+      },
       { label: '排行榜', icon: TrendCharts, to: '/rankings' },
       { label: '视频', icon: VideoPlay, to: '/mv' },
     ],
@@ -40,14 +48,20 @@ const sections: Array<{ title: string; items: MenuItem[] }> = [
       { label: '我的收藏', icon: Heart, to: '/favorite-music' },
     ],
   },
+  {
+    title: '系统',
+    items: [{ label: '设置', icon: Setting, to: '/settings' }],
+  },
 ]
 
-// 当前路径与菜单目标路径一致时，高亮对应项。
-const isActive = (to: string) => route.path === to
+// 精确命中或命中 match 前缀时高亮,让详情页也能保留"当前位置"。
+const isActive = (item: MenuItem) =>
+  route.path === item.to ||
+  (item.match?.some((prefix) => route.path.startsWith(prefix)) ?? false)
 </script>
 
 <template>
-  <nav class="menu" aria-label="Sidebar">
+  <nav class="menu" aria-label="侧边导航">
     <div class="menu__panel">
       <div class="menu__brand">
         <span class="menu__brand-mark" aria-hidden="true">
@@ -75,7 +89,7 @@ const isActive = (to: string) => route.path === to
             <RouterLink
               :to="item.to"
               class="menu__item"
-              :class="{ 'is-active': isActive(item.to) }"
+              :class="{ 'is-active': isActive(item) }"
             >
               <component :is="item.icon" class="menu__icon" />
               <span>{{ item.label }}</span>

@@ -21,6 +21,7 @@ import { usePlayerStore } from '@/stores/player'
 import type { ArtistRef } from '@/types/music'
 import { resolveAlbumRoute } from '@/utils/albumRoute'
 import { buildArtistRoute } from '@/utils/artistRoute'
+import { toFriendlyContentError } from '@/utils/friendlyError'
 import { buildPlayerTrack, formatDurationMs } from '@/utils/playerTrack'
 
 type DiscoverSection = 'playlists' | 'artists' | 'songs'
@@ -406,7 +407,7 @@ async function loadPlaylistCategories() {
     categories.value = await getPlaylistCategories()
     categoriesLoaded = true
   } catch (err) {
-    categoriesError.value = err instanceof Error ? err.message : '分类加载失败'
+    categoriesError.value = toFriendlyContentError('discover-categories', err, '分类加载失败,请稍后重试。')
   } finally {
     categoriesLoading.value = false
   }
@@ -479,7 +480,7 @@ async function loadSectionPage(reset = false) {
   } catch (err) {
     if (token === requestToken) {
       if (reset) {
-        error.value = err instanceof Error ? err.message : '内容加载失败'
+        error.value = toFriendlyContentError('discover', err)
       }
 
       hasMore.value = false
@@ -1415,6 +1416,10 @@ watch(
   color: rgba(75, 102, 98, 0.58);
 }
 
+:global(html[data-music-theme='浅色'] .playlist-category-panel__state--error) {
+  color: var(--app-danger);
+}
+
 :global(html[data-music-theme='浅色'] .playlist-category-group) {
   border-top-color: rgba(62, 104, 98, 0.08);
 }
@@ -1431,6 +1436,11 @@ watch(
   border: 1px solid var(--app-glass-border);
   background: rgba(252, 254, 253, 0.54);
   color: rgba(75, 102, 98, 0.66);
+}
+
+/* 错误态需与"正在加载"区分开,置于父规则之后以保证优先级。 */
+:global(html[data-music-theme='浅色'] .discover-state--error) {
+  color: var(--app-danger);
 }
 
 :global(html[data-music-theme='浅色'] .playlist-card__cover) {

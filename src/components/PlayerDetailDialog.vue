@@ -24,6 +24,7 @@ import SongCommentsDialog from '@/components/comments/SongCommentsDialog.vue'
 import { usePlayerStore } from '@/stores/player'
 import type { ArtistRef } from '@/types/music'
 import { resolveAlbumRoute } from '@/utils/albumRoute'
+import { toFriendlyContentError } from '@/utils/friendlyError'
 import { mergeLyrics, type ParsedLyricLine } from '@/utils/lyrics'
 import { getPlayerTrackArtists } from '@/utils/playerArtists'
 import { buildSearchRoute } from '@/views/Search/utils'
@@ -294,7 +295,7 @@ async function loadLyrics(songId: string) {
     }
 
     lyricLines.value = []
-    lyricsError.value = err instanceof Error ? err.message : '歌词加载失败'
+    lyricsError.value = toFriendlyContentError('lyrics', err, '歌词加载失败,请稍后重试。')
   } finally {
     if (token === requestToken) {
       lyricsLoading.value = false

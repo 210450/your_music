@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import {
   BrainCircuit,
@@ -183,6 +183,29 @@ function handleChangeDownloadDir() {
 function handleLogout() {
   void authStore.logout()
 }
+
+// 清空缓存是破坏性操作,采用"二次点击确认"避免误触。
+const cacheConfirmPending = ref(false)
+let cacheConfirmTimer: number | undefined
+
+function handleClearCache() {
+  if (!cacheConfirmPending.value) {
+    cacheConfirmPending.value = true
+    window.clearTimeout(cacheConfirmTimer)
+    cacheConfirmTimer = window.setTimeout(() => {
+      cacheConfirmPending.value = false
+    }, 4000)
+    return
+  }
+
+  window.clearTimeout(cacheConfirmTimer)
+  cacheConfirmPending.value = false
+  settingsStore.clearCache()
+}
+
+onBeforeUnmount(() => {
+  window.clearTimeout(cacheConfirmTimer)
+})
 </script>
 
 <template>
@@ -458,14 +481,6 @@ function handleLogout() {
           <small>已用 {{ cacheUsedGb.toFixed(2) }} GB / 共 10 GB</small>
         </div>
 
-        <button class="setting-line setting-line--action" type="button" @click="settingsStore.clearCache">
-          <span class="setting-line__copy">
-            <strong>缓存设置</strong>
-            <small>自动清理 30 天前的缓存文件</small>
-          </span>
-          <span class="line-arrow">›</span>
-        </button>
-
         <div class="setting-line">
           <span class="setting-line__copy">
             <strong>最大缓存大小</strong>
@@ -473,9 +488,14 @@ function handleLogout() {
           <span class="select-pill select-pill--static">10 GB</span>
         </div>
 
-        <button class="settings-button settings-button--danger" type="button" @click="settingsStore.clearCache">
+        <button
+          class="settings-button settings-button--danger"
+          type="button"
+          :aria-label="cacheConfirmPending ? '再次点击确认清空全部缓存' : '清理缓存'"
+          @click="handleClearCache"
+        >
           <Trash2 class="settings-button__icon" :stroke-width="1.9" />
-          清理缓存
+          {{ cacheConfirmPending ? '再点一次,确认清空全部缓存' : '清理缓存' }}
         </button>
       </section>
 
@@ -530,12 +550,6 @@ function handleLogout() {
           <span class="settings-switch" :class="{ 'is-on': toggles[setting.key] }" aria-hidden="true"></span>
         </button>
 
-        <button class="setting-line setting-line--action" type="button">
-          <span class="setting-line__copy">
-            <strong>隐私设置</strong>
-          </span>
-          <span class="line-arrow">›</span>
-        </button>
       </section>
     </div>
   </section>

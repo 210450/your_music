@@ -392,6 +392,7 @@ onBeforeUnmount(() => {
             max="100"
             step="1"
             :value="volumePercent"
+            aria-label="音量"
             @input="handleVolumeInput"
           />
           <button
@@ -426,6 +427,7 @@ onBeforeUnmount(() => {
           step="0.1"
           :value="progressPercent"
           :disabled="!currentTrack"
+          aria-label="播放进度"
           @input="handleProgressInput"
         />
         <span class="player__time">{{ durationLabel }}</span>
@@ -1235,6 +1237,11 @@ onBeforeUnmount(() => {
 :global(html[data-music-theme='浅色'] .player__queue-item--active .player__queue-name),
 :global(html[data-music-theme='浅色'] .player__queue-item--active .player__queue-duration) {
   color: #2f7570;
+}
+
+/* 深色的淡粉错误色在浅色播放条上几乎不可见,改用主题危险色。 */
+:global(html[data-music-theme='浅色'] .player__library-error) {
+  color: var(--app-danger);
 }
 
 @keyframes spin {

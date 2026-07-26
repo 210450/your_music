@@ -12,6 +12,7 @@ import { usePlayerStore, type PlayerTrack, type RecentPlayerTrack } from '@/stor
 import type { ArtistRef } from '@/types/music'
 import { resolveAlbumRoute } from '@/utils/albumRoute'
 import { buildArtistRoute } from '@/utils/artistRoute'
+import { toFriendlyContentError } from '@/utils/friendlyError'
 import RecentTrackRow from './components/RecentTrackRow.vue'
 
 const router = useRouter()
@@ -257,7 +258,7 @@ async function loadRecentTracks() {
   } catch (error) {
     remoteTracks.value = []
     activeSource.value = 'queue'
-    loadError.value = error instanceof Error ? error.message : '最近播放加载失败'
+    loadError.value = toFriendlyContentError('mini-player', error, '云端最近播放暂时不可用')
   } finally {
     isLoading.value = false
   }

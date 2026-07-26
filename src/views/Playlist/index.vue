@@ -12,6 +12,7 @@ import { usePlayerStore } from '@/stores/player'
 import type { ArtistRef } from '@/types/music'
 import { resolveAlbumRoute } from '@/utils/albumRoute'
 import { buildArtistRoute } from '@/utils/artistRoute'
+import { toFriendlyContentError } from '@/utils/friendlyError'
 import { buildPlayerTrack, formatDurationMs } from '@/utils/playerTrack'
 import { debounce } from '@/utils/timing'
 import { IS_STATIC_PREVIEW } from '@/config/runtime'
@@ -328,7 +329,7 @@ async function loadPlaylist(id: string) {
     }
 
     playlist.value = null
-    error.value = err instanceof Error ? err.message : '歌单加载失败'
+    error.value = toFriendlyContentError('playlist', err, '歌单加载失败,请稍后重试。')
   } finally {
     if (token === requestToken) {
       loading.value = false

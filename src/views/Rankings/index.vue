@@ -1094,7 +1094,7 @@ onMounted(() => {
 
 .ranking-table__row {
   display: grid;
-  grid-template-columns: 40px minmax(220px, 1.6fr) minmax(130px, 0.85fr) minmax(130px, 0.85fr) 62px 164px;
+  grid-template-columns: 40px minmax(0, 1.6fr) minmax(0, 0.85fr) minmax(0, 0.85fr) 62px 164px;
   align-items: center;
   gap: 12px;
   min-height: 50px;
@@ -1603,20 +1603,8 @@ onMounted(() => {
 }
 
 @media (max-width: 1160px) {
-  .rankings-page {
-    grid-template-columns: 240px minmax(0, 1fr);
-  }
-
-  .ranking-table__row {
-    grid-template-columns: 38px minmax(200px, 1.5fr) minmax(120px, 0.9fr) 62px 160px;
-  }
-
-  .ranking-table__cell--album {
-    display: none;
-  }
-}
-
-@media (max-width: 900px) {
+  /* 761–1160px 区间侧栏仍在,双列布局会把表格压到不足行宽,
+     操作列被 overflow:hidden 裁掉;改为榜单导航置顶的单列布局。 */
   .rankings-page {
     grid-template-columns: 1fr;
   }
@@ -1632,6 +1620,16 @@ onMounted(() => {
     overflow: visible;
   }
 
+  .ranking-table__row {
+    grid-template-columns: 38px minmax(0, 1.5fr) minmax(0, 0.9fr) 62px 160px;
+  }
+
+  .ranking-table__cell--album {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
   .ranking-hero {
     grid-template-columns: 116px minmax(0, 1fr);
   }

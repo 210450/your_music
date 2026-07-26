@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { Disc3, MessageSquareMore, X } from 'lucide-vue-next'
 import { getComments, type CommentItem, type CommentTarget, type SongCommentSeed } from '@/api/comment'
+import { toFriendlyContentError } from '@/utils/friendlyError'
 import { formatDurationMs } from '@/utils/playerTrack'
 import CommentsPanel from './CommentsPanel.vue'
 
@@ -111,7 +112,7 @@ async function requestComments(songId: string, offset: number, append: boolean, 
       return
     }
 
-    error.value = err instanceof Error ? err.message : '歌曲评论加载失败'
+    error.value = toFriendlyContentError('song-comments', err, '歌曲评论加载失败,请稍后重试。')
   } finally {
     if (token === requestToken) {
       updateLoading.value = false

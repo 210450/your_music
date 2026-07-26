@@ -13,6 +13,7 @@ import { usePlayerStore } from '@/stores/player'
 import type { ArtistRef } from '@/types/music'
 import { resolveAlbumRoute } from '@/utils/albumRoute'
 import { buildArtistRoute } from '@/utils/artistRoute'
+import { toFriendlyContentError } from '@/utils/friendlyError'
 import { buildPlayerTrack, formatDurationMs } from '@/utils/playerTrack'
 import { debounce } from '@/utils/timing'
 import MvPlayerDialog from '@/views/Mv/components/MvPlayerDialog.vue'
@@ -305,7 +306,7 @@ async function loadArtist(id: string) {
     }
 
     artist.value = null
-    error.value = err instanceof Error ? err.message : '歌手加载失败'
+    error.value = toFriendlyContentError('artist', err, '歌手加载失败,请稍后重试。')
   } finally {
     if (token === requestToken) {
       loading.value = false

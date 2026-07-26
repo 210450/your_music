@@ -11,6 +11,7 @@ import { getAlbumDetail, type AlbumDetail, type AlbumTrack } from '@/api/album'
 import { usePlayerStore } from '@/stores/player'
 import type { ArtistRef } from '@/types/music'
 import { buildArtistRoute } from '@/utils/artistRoute'
+import { toFriendlyContentError } from '@/utils/friendlyError'
 import { buildPlayerTrack, formatDurationMs } from '@/utils/playerTrack'
 import { debounce } from '@/utils/timing'
 
@@ -274,7 +275,7 @@ async function loadAlbum(id: string) {
     }
 
     album.value = null
-    error.value = err instanceof Error ? err.message : '专辑加载失败'
+    error.value = toFriendlyContentError('album', err, '专辑加载失败,请稍后重试。')
   } finally {
     if (token === requestToken) {
       loading.value = false
