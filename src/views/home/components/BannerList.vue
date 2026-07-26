@@ -147,7 +147,7 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 288px;
+  min-height: 220px;
 }
 
 .hero--single {
@@ -157,7 +157,7 @@ onBeforeUnmount(() => {
 .hero__card {
   position: relative;
   width: 100%;
-  min-height: 288px;
+  min-height: 220px;
   padding: 0;
   overflow: hidden;
   border: 1px solid rgba(233, 241, 236, 0.1);
@@ -285,6 +285,65 @@ onBeforeUnmount(() => {
 .hero-controls__dot--active {
   width: 20px;
   background: linear-gradient(90deg, var(--app-accent), var(--app-accent-strong));
+}
+
+:global(html[data-music-theme='浅色'] .hero__card) {
+  border-color: rgba(61, 112, 106, 0.16);
+  background: #eef5f3;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.44),
+    0 18px 36px rgba(54, 93, 88, 0.10);
+  backdrop-filter: none;
+}
+
+:global(html[data-music-theme='浅色'] .hero__card:hover) {
+  border-color: rgba(95, 153, 148, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 20px 42px rgba(54, 93, 88, 0.14);
+}
+
+:global(html[data-music-theme='浅色'] .hero__card:focus-visible) {
+  outline-color: rgba(95, 153, 148, 0.42);
+}
+
+:global(html[data-music-theme='浅色'] .hero__image) {
+  object-position: right center;
+  opacity: 0.92;
+  filter: saturate(0.78) brightness(0.97) contrast(1.02);
+}
+
+:global(html[data-music-theme='浅色'] .hero__scrim) {
+  background:
+    radial-gradient(ellipse at 50% 34%, rgba(255, 255, 255, 0.08), transparent 38%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.01) 42%, rgba(255, 255, 255, 0.06)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(244, 250, 248, 0.04) 56%, rgba(214, 233, 229, 0.08) 100%);
+}
+
+:global(html[data-music-theme='浅色'] .hero__nav) {
+  border-color: rgba(255, 255, 255, 0.70);
+  background: rgba(252, 254, 253, 0.66);
+  color: #315f5a;
+  box-shadow: 0 10px 22px rgba(54, 93, 88, 0.12);
+}
+
+:global(html[data-music-theme='浅色'] .hero__nav:hover),
+:global(html[data-music-theme='浅色'] .hero__nav:focus-visible) {
+  background: rgba(252, 254, 253, 0.86);
+  color: #244f4a;
+}
+
+:global(html[data-music-theme='浅色'] .hero-controls__dot) {
+  background: rgba(81, 128, 121, 0.24);
+}
+
+:global(html[data-music-theme='浅色'] .hero-controls__dot:hover) {
+  background: rgba(81, 128, 121, 0.38);
+}
+
+:global(html[data-music-theme='浅色'] .hero-controls__dot--active) {
+  background: linear-gradient(90deg, #5f9994, #467f7a);
 }
 
 @media (max-width: 920px) {

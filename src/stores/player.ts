@@ -1,6 +1,10 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { getSongPlaybackSource, type SongPlaybackSource } from '@/api/player'
+import {
+  getSongPlaybackSource,
+  type SongPlaybackSource,
+  type SongSourceStrategy,
+} from '@/api/player'
 import { useSettingsStore } from '@/stores/settings'
 import { getSongLevelForQuality } from '@/utils/audioQuality'
 import { throttle } from '@/utils/timing'
@@ -25,9 +29,13 @@ import {
   clamp,
   cloneTrack,
   formatTime,
+  getPlaybackErrorMessage,
+  getPlaybackUrlCandidates,
   getSafeTrackTime,
   getTrackDurationSeconds,
   isSourceExpired,
+  isAutoplayBlocked,
+  selectPlaybackUrl,
 } from './player/utils'
 
 export type { PlayerTrack, PlayerTrackSourceMeta, RecentPlayerTrack } from './player/types'
@@ -56,6 +64,7 @@ export const usePlayerStore = defineStore('player', () => {
   let pendingSeekTimeSeconds = 0
   let lastPersistedSecond = -1
   let lastVolumeBeforeMute = DEFAULT_VOLUME
+  let isRecoveringSource = false
 
   const currentTime = computed(() => formatTime(currentTimeSeconds.value))
   const knownDurationSeconds = computed(() => {
@@ -203,10 +212,17 @@ export const usePlayerStore = defineStore('player', () => {
         continue
       }
 
+      const preferredUrl = selectPlaybackUrl(
+        track.sourceMeta?.directUrl,
+        track.sourceMeta?.streamUrl,
+      ) || track.audioUrl
+
+      track.audioUrl = preferredUrl
+
       const level = track.sourceMeta?.level ?? getSongLevelForQuality(settingsStore.quality)
 
       sourceCache.set(`${track.id}:${level}`, {
-        url: track.audioUrl,
+        url: preferredUrl,
         expiresAt: track.sourceExpiresAt,
       })
     }
@@ -338,6 +354,12 @@ export const usePlayerStore = defineStore('player', () => {
     audio.addEventListener('error', () => {
       isLoading.value = false
       isPlaying.value = false
+
+      if (isRecoveringSource) {
+        syncAudioDiagnostics()
+        return
+      }
+
       error.value = '当前歌曲播放失败，请稍后再试'
       syncAudioDiagnostics()
       persistState(true)
@@ -441,7 +463,27 @@ export const usePlayerStore = defineStore('player', () => {
     persistInteractiveState()
   }
 
-  async function resolveTrackSource(track: PlayerTrack) {
+  async function fetchRemoteTrackSource(
+    track: PlayerTrack,
+    level: string,
+    strategy: SongSourceStrategy = 'preferred',
+  ) {
+    const source = await getSongPlaybackSource(track.id, level, strategy)
+    const expiresAt = source.expiresIn ? Date.now() + source.expiresIn * 1000 : undefined
+    const urls = getPlaybackUrlCandidates(source.url, source.streamUrl)
+
+    assignSourceMeta(track, source)
+    track.sourceExpiresAt = expiresAt
+    track.audioUrl = urls[0] ?? ''
+
+    return {
+      expiresAt,
+      level: source.level ?? level,
+      urls,
+    }
+  }
+
+  async function resolveTrackSource(track: PlayerTrack, options: { forceRefresh?: boolean } = {}) {
     if (track.localAudioPath) {
       const params = new URLSearchParams({
         id: track.id,
@@ -458,7 +500,12 @@ export const usePlayerStore = defineStore('player', () => {
       }
     }
 
-    if (track.audioUrl && !isSourceExpired(track.sourceExpiresAt)) {
+    if (!options.forceRefresh && track.audioUrl && !isSourceExpired(track.sourceExpiresAt)) {
+      track.audioUrl = selectPlaybackUrl(
+        track.sourceMeta?.directUrl,
+        track.sourceMeta?.streamUrl,
+      ) || track.audioUrl
+
       return {
         expiresAt: track.sourceExpiresAt,
         url: track.audioUrl,
@@ -468,32 +515,87 @@ export const usePlayerStore = defineStore('player', () => {
     const preferredLevel = getSongLevelForQuality(settingsStore.quality)
     const cachedSource = sourceCache.get(`${track.id}:${preferredLevel}`)
 
-    if (cachedSource && !isSourceExpired(cachedSource.expiresAt)) {
+    if (!options.forceRefresh && cachedSource && !isSourceExpired(cachedSource.expiresAt)) {
       track.audioUrl = cachedSource.url
       track.sourceExpiresAt = cachedSource.expiresAt
 
       return cachedSource
     }
 
-    const source = await getSongPlaybackSource(track.id, preferredLevel)
-    const expiresAt = source.expiresIn ? Date.now() + source.expiresIn * 1000 : undefined
+    const source = await fetchRemoteTrackSource(track, preferredLevel)
+    const resolvedUrl = track.audioUrl ?? ''
 
-    track.audioUrl = source.streamUrl ?? source.url
-    assignSourceMeta(track, source)
-    track.sourceExpiresAt = expiresAt
-
-    sourceCache.set(`${track.id}:${source.level ?? preferredLevel}`, {
-      url: track.audioUrl,
-      expiresAt,
+    sourceCache.set(`${track.id}:${source.level}`, {
+      url: resolvedUrl,
+      expiresAt: source.expiresAt,
     })
 
     return {
-      url: track.audioUrl,
-      expiresAt,
+      url: resolvedUrl,
+      expiresAt: source.expiresAt,
     }
   }
 
-  async function startPlayback(track: PlayerTrack, options: { startTimeSeconds?: number } = {}) {
+  async function tryFallbackSources(track: PlayerTrack, token: number, failedUrl: string) {
+    if (!audio || track.localAudioPath) {
+      return false
+    }
+
+    const preferredLevel = getSongLevelForQuality(settingsStore.quality)
+    const fallbackLevel = preferredLevel === 'standard' ? 'exhigh' : 'standard'
+    const attempts: Array<{ level: string; strategy: SongSourceStrategy }> = [
+      { level: fallbackLevel, strategy: 'preferred' },
+      { level: 'standard', strategy: 'browser' },
+    ]
+    const attemptedUrls = new Set([failedUrl, audio.currentSrc].filter(Boolean))
+
+    for (const attempt of attempts) {
+      if (token !== requestToken) {
+        return false
+      }
+
+      let source: Awaited<ReturnType<typeof fetchRemoteTrackSource>>
+
+      try {
+        source = await fetchRemoteTrackSource(track, attempt.level, attempt.strategy)
+      } catch {
+        continue
+      }
+
+      for (const url of source.urls) {
+        if (!url || attemptedUrls.has(url) || token !== requestToken) {
+          continue
+        }
+
+        attemptedUrls.add(url)
+        track.audioUrl = url
+        audio.src = url
+        audio.load()
+        applyPlaybackSettings()
+        syncAudioDiagnostics()
+
+        try {
+          await audio.play()
+        } catch {
+          continue
+        }
+
+        sourceCache.set(`${track.id}:${source.level}`, {
+          url,
+          expiresAt: source.expiresAt,
+        })
+
+        return true
+      }
+    }
+
+    return false
+  }
+
+  async function startPlayback(
+    track: PlayerTrack,
+    options: { forceRefresh?: boolean; startTimeSeconds?: number } = {},
+  ) {
     ensureAudio()
 
     if (!audio) {
@@ -510,7 +612,9 @@ export const usePlayerStore = defineStore('player', () => {
     persistState(true)
 
     try {
-      const source = await resolveTrackSource(track)
+      const source = await resolveTrackSource(track, {
+        forceRefresh: options.forceRefresh,
+      })
 
       if (token !== requestToken) {
         return
@@ -533,9 +637,26 @@ export const usePlayerStore = defineStore('player', () => {
         return
       }
 
+      const canRetry = !isAutoplayBlocked(err)
+
+      if (canRetry) {
+        isRecoveringSource = true
+
+        try {
+          const recovered = await tryFallbackSources(track, token, audio.currentSrc || track.audioUrl || '')
+
+          if (recovered) {
+            error.value = ''
+            return
+          }
+        } finally {
+          isRecoveringSource = false
+        }
+      }
+
       isLoading.value = false
       isPlaying.value = false
-      error.value = err instanceof Error ? err.message : '播放失败，请稍后再试'
+      error.value = getPlaybackErrorMessage(err)
       persistState(true)
     }
   }
@@ -644,8 +765,11 @@ export const usePlayerStore = defineStore('player', () => {
         }
 
         await audio.play()
-      } catch (err) {
-        error.value = err instanceof Error ? err.message : '播放失败，请稍后再试'
+      } catch {
+        await startPlayback(currentTrack.value, {
+          forceRefresh: true,
+          startTimeSeconds: currentTimeSeconds.value,
+        })
       }
       return
     }

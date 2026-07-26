@@ -16,7 +16,7 @@
 
         <div class="playlist-grid">
           <article
-            v-for="item in props.recommendedPlaylists.slice(0, 12)"
+            v-for="item in props.recommendedPlaylists.slice(0, 6)"
             :key="item.id"
             class="playlist-card"
             role="button"
@@ -27,11 +27,12 @@
           >
             <div class="playlist-card__cover">
               <img
-                :src="item.coverUrl"
+                :src="item.coverUrl || FALLBACK_PLAYLIST_COVER"
                 :alt="item.title"
                 loading="lazy"
                 decoding="async"
                 fetchpriority="low"
+                referrerpolicy="no-referrer"
               />
               <span class="playlist-card__count">{{ formatPlayCount(item.playCount) }}</span>
             </div>
@@ -47,6 +48,7 @@ import { useRouter } from 'vue-router'
 import { type HomePlaylist } from '@/api/home'
 
 const router = useRouter()
+const FALLBACK_PLAYLIST_COVER = '/jiangnan/jiangnan-cover-bridge-v2.png'
 
 function formatPlayCount(value?: number) {
   if (!value) {
@@ -90,7 +92,7 @@ function openDiscoverPage() {
 }
 
 .playlist-card {
-  padding: 10px;
+  padding: 9px;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -152,6 +154,9 @@ function openDiscoverPage() {
 }
 
 .playlist-card__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   filter: saturate(0.8) brightness(0.88) contrast(0.96);
   transition:
     filter 220ms ease,
@@ -194,6 +199,71 @@ function openDiscoverPage() {
 .playlist-card__meta {
   color: rgba(184, 197, 191, 0.68);
   font-size: 12px;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-card) {
+  padding: 9px;
+  gap: 8px;
+  border-color: rgba(61, 112, 106, 0.10);
+  border-radius: 16px;
+  background: rgba(249, 252, 250, 0.96);
+  box-shadow: 0 8px 20px rgba(54, 93, 88, 0.08);
+  backdrop-filter: none;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-card:hover) {
+  transform: translateY(-4px);
+  border-color: rgba(61, 143, 136, 0.20);
+  background: #fbfdfc;
+  box-shadow: 0 14px 28px rgba(54, 93, 88, 0.12);
+}
+
+:global(html[data-music-theme='浅色'] .playlist-card:focus-visible) {
+  outline: 2px solid rgba(95, 153, 148, 0.38);
+  outline-offset: 2px;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-card__cover) {
+  border-radius: 12px;
+  background: #dceae6;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.72),
+    0 12px 22px rgba(54, 93, 88, 0.12);
+}
+
+:global(html[data-music-theme='浅色'] .playlist-card__cover::after) {
+  background:
+    linear-gradient(180deg, rgba(45, 102, 95, 0.10) 0%, rgba(32, 75, 70, 0.22) 100%),
+    radial-gradient(circle at 84% 14%, rgba(255, 255, 255, 0.10), transparent 28%);
+}
+
+:global(html[data-music-theme='浅色'] .playlist-card__cover img) {
+  opacity: 1;
+  filter: saturate(0.60) brightness(0.94) contrast(1.06);
+}
+
+:global(html[data-music-theme='浅色'] .playlist-card:hover .playlist-card__cover img) {
+  opacity: 1;
+  filter: saturate(0.90) brightness(1.01) contrast(0.98);
+}
+
+:global(html[data-music-theme='浅色'] .playlist-card__count) {
+  border-color: rgba(255, 255, 255, 0.26);
+  background: rgba(41, 71, 68, 0.72);
+  color: #f6faf8;
+  box-shadow: 0 6px 14px rgba(54, 93, 88, 0.08);
+}
+
+:global(html[data-music-theme='浅色'] .playlist-card__title) {
+  color: #294744;
+  font-weight: 700;
+  line-height: 1.45;
+  min-height: 0;
+  -webkit-line-clamp: 1;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-card__meta) {
+  color: #6f8884;
 }
 
 @media (max-width: 1180px) {

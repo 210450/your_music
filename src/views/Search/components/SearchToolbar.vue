@@ -257,6 +257,64 @@ const emit = defineEmits<{
   text-align: center;
 }
 
+:global(html[data-music-theme='浅色'] .search-toolbar){
+  border-bottom-color: rgba(95, 153, 148, 0.12);
+}
+
+:global(html[data-music-theme='浅色'] .search-tabs),
+:global(html[data-music-theme='浅色'] .search-pager){
+  border-color: rgba(255, 255, 255, 0.62) !important;
+  background: rgba(225, 241, 238, 0.52) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.66),
+    0 8px 20px rgba(52, 86, 81, 0.06) !important;
+}
+
+:global(html[data-music-theme='浅色'] .search-tabs__item){
+  color: rgba(38, 63, 61, 0.58) !important;
+}
+
+:global(html[data-music-theme='浅色'] .search-tabs__item:hover){
+  color: #263f3d !important;
+  background: rgba(255, 255, 255, 0.32);
+}
+
+:global(html[data-music-theme='浅色'] .search-tabs__item--active){
+  color: #2f6f6a !important;
+  background:
+    radial-gradient(circle at 32% 18%, rgba(255, 255, 255, 0.78), transparent 48%),
+    rgba(252, 254, 253, 0.86) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.86),
+    0 8px 18px rgba(52, 86, 81, 0.08) !important;
+}
+
+:global(html[data-music-theme='浅色'] .search-toolbar__play-all){
+  background: linear-gradient(135deg, rgba(95, 153, 148, 0.94), rgba(145, 187, 181, 0.84)) !important;
+  color: #f7fbfa !important;
+  box-shadow: 0 10px 22px rgba(95, 153, 148, 0.18) !important;
+}
+
+:global(html[data-music-theme='浅色'] .search-toolbar__query),
+:global(html[data-music-theme='浅色'] .search-toolbar__count),
+:global(html[data-music-theme='浅色'] .search-pager__label){
+  color: rgba(38, 63, 61, 0.62) !important;
+}
+
+:global(html[data-music-theme='浅色'] .search-toolbar__query strong){
+  color: #263f3d !important;
+}
+
+:global(html[data-music-theme='浅色'] .search-pager__button){
+  color: rgba(38, 63, 61, 0.68) !important;
+}
+
+:global(html[data-music-theme='浅色'] .search-pager__button:hover:not(:disabled)),
+:global(html[data-music-theme='浅色'] .search-pager__button:focus-visible:not(:disabled)){
+  background: rgba(252, 254, 253, 0.78) !important;
+  color: #2f6f6a !important;
+}
+
 @media (max-width: 1200px) {
   .search-toolbar {
     align-items: start;

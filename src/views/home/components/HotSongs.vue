@@ -353,6 +353,60 @@ function openDiscoverPage() {
   justify-content: flex-end;
 }
 
+:global(html[data-music-theme='浅色'] .song-item) {
+  border-color: rgba(255, 255, 255, 0.60);
+  background:
+    radial-gradient(circle at 8% 0%, rgba(255, 255, 255, 0.22), transparent 34%),
+    linear-gradient(180deg, rgba(252, 254, 253, 0.36), rgba(238, 247, 245, 0.24));
+}
+
+:global(html[data-music-theme='浅色'] .song-item:hover),
+:global(html[data-music-theme='浅色'] .song-item:focus-visible) {
+  transform: translateY(-3px);
+  border-color: rgba(95, 153, 148, 0.18);
+  background:
+    radial-gradient(circle at 8% 0%, rgba(255, 255, 255, 0.30), transparent 34%),
+    linear-gradient(180deg, rgba(95, 153, 148, 0.12), rgba(238, 247, 245, 0.34));
+  box-shadow: 0 10px 22px rgba(54, 93, 88, 0.09);
+}
+
+:global(html[data-music-theme='浅色'] .song-item--active) {
+  border-color: rgba(95, 153, 148, 0.24);
+  background:
+    linear-gradient(90deg, rgba(95, 153, 148, 0.18), rgba(255, 255, 255, 0.18)),
+    rgba(229, 243, 240, 0.46);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.48),
+    0 10px 22px rgba(54, 93, 88, 0.10);
+}
+
+:global(html[data-music-theme='浅色'] .song-item:focus-visible) {
+  outline-color: rgba(95, 153, 148, 0.42);
+}
+
+:global(html[data-music-theme='浅色'] .song-item__cover) {
+  border-color: rgba(255, 255, 255, 0.68);
+  filter: saturate(0.76) brightness(1.04) contrast(0.96);
+}
+
+:global(html[data-music-theme='浅色'] .song-item__name) {
+  color: #263f3d;
+}
+
+:global(html[data-music-theme='浅色'] .song-item__artists),
+:global(html[data-music-theme='浅色'] .song-item__duration) {
+  color: rgba(75, 102, 98, 0.58);
+}
+
+:global(html[data-music-theme='浅色'] .song-item__artist-link:hover),
+:global(html[data-music-theme='浅色'] .song-item__artist-link:focus-visible) {
+  color: #315f5a;
+}
+
+:global(html[data-music-theme='浅色'] .song-item__artist-separator) {
+  color: rgba(75, 102, 98, 0.32);
+}
+
 @media (max-width: 640px) {
   // 小屏幕时收缩为单列，并隐藏时长，优先保留歌名和歌手信息。
   .song-list {

@@ -289,6 +289,74 @@ function handleCoverError(event: Event) {
   margin-left: 1px;
 }
 
+:global(html[data-music-theme='浅色'] .mv-card){
+  border-color: rgba(255, 255, 255, 0.58);
+  background:
+    radial-gradient(circle at 16% 12%, rgba(255, 255, 255, 0.38), transparent 28%),
+    linear-gradient(180deg, rgba(252, 254, 253, 0.50), rgba(232, 244, 241, 0.30));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    0 14px 34px rgba(52, 86, 81, 0.10);
+}
+
+:global(html[data-music-theme='浅色'] .mv-card:hover),
+:global(html[data-music-theme='浅色'] .mv-card:focus-visible){
+  border-color: rgba(95, 153, 148, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 20px 40px rgba(52, 86, 81, 0.14);
+}
+
+:global(html[data-music-theme='浅色'] .mv-card__cover){
+  filter: saturate(0.78) brightness(1.04) contrast(0.94);
+}
+
+:global(html[data-music-theme='浅色'] .mv-card__metric){
+  border-color: rgba(255, 255, 255, 0.24);
+  background: rgba(5, 18, 16, 0.50);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+:global(html[data-music-theme='浅色'] .mv-card__spotlight){
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.12), transparent 24%),
+    linear-gradient(180deg, rgba(5, 20, 18, 0.01) 0%, rgba(5, 20, 18, 0.08) 46%, rgba(3, 13, 12, 0.58) 100%);
+}
+
+:global(html[data-music-theme='浅色'] .mv-card__shadow){
+  background:
+    linear-gradient(180deg, rgba(4, 16, 14, 0) 48%, rgba(4, 16, 14, 0.16) 66%, rgba(3, 13, 12, 0.64) 100%),
+    linear-gradient(90deg, rgba(95, 153, 148, 0.10), rgba(145, 187, 181, 0.08));
+}
+
+:global(html[data-music-theme='浅色'] .mv-card__body){
+  background:
+    radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.40), transparent 32%),
+    radial-gradient(circle at 82% 10%, rgba(95, 153, 148, 0.10), transparent 28%),
+    linear-gradient(180deg, rgba(252, 254, 253, 0.62), rgba(232, 244, 241, 0.46));
+}
+
+:global(html[data-music-theme='浅色'] .mv-card__badge){
+  border-color: rgba(95, 153, 148, 0.16);
+  background: rgba(95, 153, 148, 0.10);
+  color: #2f6f6a;
+}
+
+:global(html[data-music-theme='浅色'] .mv-card__hint),
+:global(html[data-music-theme='浅色'] .mv-card__artist),
+:global(html[data-music-theme='浅色'] .mv-card__subline){
+  color: rgba(75, 102, 98, 0.58);
+}
+
+:global(html[data-music-theme='浅色'] .mv-card__title){
+  color: #263f3d;
+}
+
+:global(html[data-music-theme='浅色'] .mv-card__action){
+  background: rgba(95, 153, 148, 0.12);
+  color: #2f6f6a;
+}
+
 @media (max-width: 640px) {
   .mv-card__body {
     min-height: 110px;

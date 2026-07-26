@@ -5,7 +5,9 @@ const SETTINGS_STORAGE_KEY = 'your-music:settings:v1'
 const SETTINGS_STORAGE_VERSION = 1
 
 export const QUALITY_OPTIONS = ['智能推荐', '无损优先', '标准'] as const
-export const THEME_OPTIONS = ['跟随系统', '浅色', '深色', '夜航极光'] as const
+// “江南乐府”采用固定的月白雾青视觉，避免旧浏览器持久化的深色主题
+// 覆盖页面专门设计的浅色玻璃样式。
+export const THEME_OPTIONS = ['浅色'] as const
 export const FONT_SIZE_OPTIONS = ['A-', '标准', 'A+'] as const
 export const PRESET_OPTIONS = ['深夜', '通勤', '专注', '流行', '摇滚'] as const
 export const DOWNLOAD_TASK_OPTIONS = ['1', '3', '5'] as const
@@ -67,7 +69,7 @@ const DEFAULT_SETTINGS: SettingsSnapshot = {
   nameFormat: '歌手 - 歌曲名',
   preset: '深夜',
   quality: '无损优先',
-  theme: '深色',
+  theme: '浅色',
   toggles: { ...DEFAULT_TOGGLES },
   tuningStrength: 68,
 }
@@ -296,7 +298,8 @@ export const useSettingsStore = defineStore('settings', () => {
     tuningStrength.value = DEFAULT_SETTINGS.tuningStrength
   }
 
-  watch(snapshot, persistSettings, { deep: true })
+  // 初始化时立即回写规范化结果，把旧版本保存的深色主题迁移为浅色。
+  watch(snapshot, persistSettings, { deep: true, immediate: true })
   watch([theme, fontSize, blurStrength, toggles], applyAppearancePreferences, { deep: true, immediate: true })
 
   return {

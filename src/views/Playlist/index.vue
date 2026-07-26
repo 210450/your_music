@@ -1210,4 +1210,161 @@ onBeforeUnmount(() => {
     grid-template-columns: 26px minmax(0, 1fr);
   }
 }
+
+@media (min-width: 561px) and (max-width: 900px) {
+  .playlist-hero {
+    grid-template-columns: 160px minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .playlist-hero__cover-shell {
+    width: 160px;
+  }
+}
+
+/* 浅色主题只让背景提供江南氛围，正文卡片保持足够的不透明度与对比度。 */
+:global(html[data-music-theme='浅色'] .playlist-detail__state) {
+  border-color: rgba(255, 255, 255, 0.78);
+  border-radius: 24px;
+  background: rgba(247, 251, 249, 0.92);
+  box-shadow: 0 16px 36px rgba(54, 93, 88, 0.1);
+  color: #607a76;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-detail__state--error) {
+  color: #a35349;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-hero) {
+  border-color: rgba(255, 255, 255, 0.82);
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(239, 247, 244, 0.97), rgba(215, 232, 228, 0.93));
+  box-shadow: 0 18px 42px rgba(54, 93, 88, 0.13);
+}
+
+:global(html[data-music-theme='浅色'] .playlist-hero__backdrop) {
+  filter: blur(38px) saturate(0.72);
+  opacity: 0.14;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-hero__veil) {
+  background:
+    radial-gradient(circle at 88% 8%, rgba(255, 255, 255, 0.72), transparent 36%),
+    linear-gradient(90deg, rgba(249, 252, 251, 0.3), rgba(215, 232, 228, 0.12));
+}
+
+:global(html[data-music-theme='浅色'] .playlist-hero__cover) {
+  border-color: rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  box-shadow: 0 16px 30px rgba(41, 71, 68, 0.18);
+}
+
+:global(html[data-music-theme='浅色'] .playlist-hero__badge) {
+  border-color: rgba(76, 130, 123, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.58);
+  color: #607a76;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-hero__badge--type) {
+  background: rgba(61, 143, 136, 0.12);
+  color: #2e6f69;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-hero__title),
+:global(html[data-music-theme='浅色'] .playlist-table__title) {
+  color: #294744;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-hero__meta),
+:global(html[data-music-theme='浅色'] .playlist-hero__desc),
+:global(html[data-music-theme='浅色'] .playlist-hero__stats) {
+  color: #607a76;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-hero__creator) {
+  color: #3d6f69;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-hero__action--primary) {
+  background: linear-gradient(90deg, #3d8f88, #68aaa4);
+  box-shadow: 0 10px 22px rgba(61, 143, 136, 0.2);
+}
+
+:global(html[data-music-theme='浅色'] .playlist-hero__action--ghost),
+:global(html[data-music-theme='浅色'] .playlist-hero__icon) {
+  border-color: rgba(76, 130, 123, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.62);
+  color: #3d6f69;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-hero__icon--active) {
+  background: rgba(177, 77, 62, 0.1);
+  color: #a35349;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-hero__hint) {
+  color: #8b5a52;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-toolbar__tab:hover),
+:global(html[data-music-theme='浅色'] .playlist-toolbar__tab:focus-visible) {
+  color: #294744;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-table) {
+  border-color: rgba(76, 130, 123, 0.12);
+  border-radius: 22px;
+  background: rgba(247, 251, 249, 0.94);
+  box-shadow: 0 14px 32px rgba(54, 93, 88, 0.09);
+}
+
+:global(html[data-music-theme='浅色'] .playlist-table__row--head) {
+  border-bottom-color: rgba(76, 130, 123, 0.1);
+  background: rgba(222, 236, 232, 0.82);
+  color: #6f8884;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-table__body .playlist-table__row) {
+  border-bottom-color: rgba(76, 130, 123, 0.08);
+  color: #355651;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-table__row--interactive:hover),
+:global(html[data-music-theme='浅色'] .playlist-table__row--interactive:focus-visible) {
+  background: rgba(61, 143, 136, 0.07);
+  box-shadow: inset 3px 0 #3d8f88;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-table__row--active) {
+  background: linear-gradient(90deg, rgba(61, 143, 136, 0.13), rgba(61, 143, 136, 0.035));
+}
+
+:global(html[data-music-theme='浅色'] .playlist-table__cell--rank),
+:global(html[data-music-theme='浅色'] .playlist-table__cell--numeric),
+:global(html[data-music-theme='浅色'] .playlist-table__sub),
+:global(html[data-music-theme='浅色'] .playlist-table__cell--artist),
+:global(html[data-music-theme='浅色'] .playlist-table__cell--album),
+:global(html[data-music-theme='浅色'] .playlist-table__artist-separator),
+:global(html[data-music-theme='浅色'] .playlist-table__empty) {
+  color: #6f8884;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-table__artist-link:hover),
+:global(html[data-music-theme='浅色'] .playlist-table__artist-link:focus-visible),
+:global(html[data-music-theme='浅色'] .playlist-table__album-link:hover),
+:global(html[data-music-theme='浅色'] .playlist-table__album-link:focus-visible) {
+  color: #2e6f69;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-table__action) {
+  background: rgba(61, 143, 136, 0.08);
+  color: #50736e;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-table__action:hover) {
+  background: rgba(61, 143, 136, 0.15);
+}
 </style>

@@ -488,9 +488,9 @@ onBeforeUnmount(() => {
   grid-template-areas: 'meta transport tools';
   align-items: center;
   gap: 0 18px;
-  height: 76px;
-  min-height: 76px;
-  padding: 13px 16px 8px;
+  height: 80px;
+  min-height: 80px;
+  padding: 15px 18px 8px;
   border-radius: 18px 18px 0 0;
   background:
     radial-gradient(circle at 92% 50%, rgba(214, 168, 102, 0.075), transparent 18%),
@@ -655,7 +655,7 @@ onBeforeUnmount(() => {
 
 .player__name {
   color: rgba(250, 239, 208, 0.98);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
 }
@@ -668,7 +668,7 @@ onBeforeUnmount(() => {
   align-items: center;
   row-gap: 2px;
   color: rgba(225, 216, 190, 0.64);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.2;
 }
@@ -782,15 +782,15 @@ onBeforeUnmount(() => {
   justify-self: center;
   justify-content: center;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .player__timeline {
   grid-area: timeline;
   position: absolute;
-  left: 16px;
-  right: 16px;
-  top: 4px;
+  left: 18px;
+  right: 18px;
+  top: 6px;
   display: grid;
   grid-template-columns: 38px minmax(0, 1fr) 38px;
   align-items: center;
@@ -799,7 +799,7 @@ onBeforeUnmount(() => {
 
 .player__time {
   color: rgba(230, 220, 194, 0.68);
-  font-size: 9px;
+  font-size: 10px;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
@@ -816,8 +816,8 @@ onBeforeUnmount(() => {
 }
 
 .player__icon-button {
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
   border-radius: 999px;
   background: transparent;
 }
@@ -848,8 +848,8 @@ onBeforeUnmount(() => {
 }
 
 .player__play {
-  width: 36px;
-  height: 36px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   background:
     radial-gradient(circle at 32% 22%, rgba(255, 245, 211, 0.36), transparent 36%),
@@ -906,7 +906,7 @@ onBeforeUnmount(() => {
   justify-self: end;
   justify-content: flex-end;
   align-items: center;
-  gap: 0;
+  gap: 4px;
 }
 
 .player__mix-console {
@@ -934,7 +934,7 @@ onBeforeUnmount(() => {
   --player-progress: 0%;
   appearance: none;
   width: 100%;
-  height: 2px;
+  height: 3px;
   border-radius: 999px;
   cursor: pointer;
   outline: none;
@@ -1137,6 +1137,104 @@ onBeforeUnmount(() => {
   width: 14px;
   height: 14px;
   color: rgba(248, 238, 208, 0.9);
+}
+
+:global(html[data-music-theme='浅色'] .player__shell) {
+  background: var(--app-player);
+  border-color: rgba(61, 112, 106, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.74),
+    0 10px 28px rgba(54, 93, 88, 0.10);
+  backdrop-filter: blur(12px) saturate(0.96);
+}
+
+:global(html[data-music-theme='浅色'] .player__shell::before) {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.18), transparent 26%, transparent 74%, rgba(255, 255, 255, 0.14)),
+    radial-gradient(circle at 50% 50%, rgba(95, 153, 148, 0.06), transparent 30%);
+  opacity: 0.48;
+}
+
+:global(html[data-music-theme='浅色'] .player__shell::after) {
+  background: rgba(255, 255, 255, 0.62);
+}
+
+:global(html[data-music-theme='浅色'] .player__name),
+:global(html[data-music-theme='浅色'] .player__queue-name),
+:global(html[data-music-theme='浅色'] .player__queue-title) {
+  color: #294744;
+}
+
+:global(html[data-music-theme='浅色'] .player__artist),
+:global(html[data-music-theme='浅色'] .player__queue-artist),
+:global(html[data-music-theme='浅色'] .player__queue-meta),
+:global(html[data-music-theme='浅色'] .player__queue-subline),
+:global(html[data-music-theme='浅色'] .player__queue-order),
+:global(html[data-music-theme='浅色'] .player__queue-duration),
+:global(html[data-music-theme='浅色'] .player__time) {
+  color: #6f8884;
+}
+
+:global(html[data-music-theme='浅色'] .player__track-action),
+:global(html[data-music-theme='浅色'] .player__icon-button),
+:global(html[data-music-theme='浅色'] .player__lucide-icon) {
+  color: rgba(41, 71, 68, 0.82);
+}
+
+:global(html[data-music-theme='浅色'] .player__track-action:hover:not(:disabled)),
+:global(html[data-music-theme='浅色'] .player__icon-button:hover:not(:disabled)),
+:global(html[data-music-theme='浅色'] .player__icon-button--active) {
+  background: rgba(75, 151, 146, 0.12);
+  color: #2f7570;
+}
+
+:global(html[data-music-theme='浅色'] .player__play) {
+  background:
+    radial-gradient(circle at 32% 22%, rgba(255, 255, 255, 0.42), transparent 34%),
+    linear-gradient(180deg, #65aaa4, #3d8984);
+  color: #f7fbfa;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    0 8px 18px rgba(60, 137, 132, 0.24);
+}
+
+:global(html[data-music-theme='浅色'] .player__range) {
+  background:
+    linear-gradient(90deg, #4b9792 0%, #4b9792 var(--player-progress), rgba(76, 120, 114, 0.16) var(--player-progress), rgba(76, 120, 114, 0.16) 100%);
+}
+
+:global(html[data-music-theme='浅色'] .player__range::-webkit-slider-thumb),
+:global(html[data-music-theme='浅色'] .player__range::-moz-range-thumb) {
+  border: 1px solid rgba(95, 153, 148, 0.28);
+  background: #f8fcfb;
+  box-shadow:
+    0 0 0 3px rgba(75, 151, 146, 0.18),
+    0 2px 8px rgba(54, 93, 88, 0.14);
+}
+
+:global(html[data-music-theme='浅色'] .player__queue-panel) {
+  border-color: rgba(255, 255, 255, 0.78);
+  background:
+    radial-gradient(circle at 88% 12%, rgba(255, 255, 255, 0.38), transparent 28%),
+    linear-gradient(180deg, rgba(250, 254, 253, 0.74), rgba(230, 242, 239, 0.58));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    0 18px 38px rgba(54, 93, 88, 0.14);
+  backdrop-filter: blur(18px) saturate(0.94);
+}
+
+:global(html[data-music-theme='浅色'] .player__queue-head) {
+  border-bottom-color: rgba(65, 112, 105, 0.10);
+}
+
+:global(html[data-music-theme='浅色'] .player__queue-item:hover),
+:global(html[data-music-theme='浅色'] .player__queue-item--active) {
+  background: rgba(75, 151, 146, 0.09);
+}
+
+:global(html[data-music-theme='浅色'] .player__queue-item--active .player__queue-name),
+:global(html[data-music-theme='浅色'] .player__queue-item--active .player__queue-duration) {
+  color: #2f7570;
 }
 
 @keyframes spin {

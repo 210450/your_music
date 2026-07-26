@@ -36,7 +36,7 @@ interface FilterOption<T extends string | number> {
 }
 
 const FALLBACK_COVER_URL =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff5faf'/%3E%3Cstop offset='1' stop-color='%2351a8ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='240' height='240' rx='42' fill='url(%23g)'/%3E%3Ccircle cx='120' cy='94' r='30' fill='rgba(255,255,255,.72)'/%3E%3Crect x='58' y='146' width='124' height='38' rx='19' fill='rgba(255,255,255,.48)'/%3E%3C/svg%3E"
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235f9994'/%3E%3Cstop offset='1' stop-color='%23d8e8e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='240' height='240' rx='42' fill='url(%23g)'/%3E%3Ccircle cx='120' cy='94' r='30' fill='rgba(255,255,255,.72)'/%3E%3Crect x='58' y='146' width='124' height='38' rx='19' fill='rgba(255,255,255,.48)'/%3E%3C/svg%3E"
 const PAGE_SIZE: Record<DiscoverSection, number> = {
   artists: 30,
   playlists: 30,
@@ -77,6 +77,12 @@ const ARTIST_INITIAL_OPTIONS: Array<FilterOption<string | number>> = [
   { label: '#', value: 0 },
 ]
 const QUICK_PLAYLIST_TAGS = ['Hi-Res', '精选', '经典', '网络', '游戏', 'DJ热碟', '情歌对唱', '舞曲', 'KTV']
+const DISCOVER_JIANGNAN_COVERS = [
+  '/jiangnan/jiangnan-cover-bridge.png',
+  '/jiangnan/jiangnan-cover-boat.png',
+  '/jiangnan/jiangnan-cover-alley.png',
+  '/jiangnan/jiangnan-cover-lotus.png',
+] as const
 const FALLBACK_PLAYLIST_GROUPS: PlaylistCategoryGroup[] = [
   {
     id: 'language',
@@ -180,6 +186,10 @@ function handleCoverError(event: Event) {
 
   image.dataset.fallbackApplied = 'true'
   image.src = FALLBACK_COVER_URL
+}
+
+function resolveDiscoverPlaylistCover(index: number) {
+  return DISCOVER_JIANGNAN_COVERS[index % DISCOVER_JIANGNAN_COVERS.length]
 }
 
 function scrollToTop() {
@@ -656,7 +666,7 @@ watch(
 
     <section v-else-if="activeSection === 'playlists'" class="playlist-grid" aria-label="推荐歌单列表">
       <button
-        v-for="item in playlists"
+        v-for="(item, index) in playlists"
         :key="item.id"
         class="playlist-card"
         type="button"
@@ -664,7 +674,7 @@ watch(
       >
         <div class="playlist-card__cover">
           <img
-            :src="item.coverUrl || FALLBACK_COVER_URL"
+            :src="resolveDiscoverPlaylistCover(index)"
             :alt="item.title"
             loading="lazy"
             decoding="async"
@@ -859,9 +869,9 @@ watch(
   padding: 22px 24px;
   border-radius: 0;
   background:
-    radial-gradient(circle at 18% 18%, rgba(255, 111, 206, 0.14), transparent 26%),
-    radial-gradient(circle at 82% 14%, rgba(75, 160, 255, 0.16), transparent 28%),
-    linear-gradient(135deg, rgba(79, 24, 145, 0.62), rgba(22, 24, 92, 0.72));
+    radial-gradient(circle at 18% 18%, rgba(216, 168, 102, 0.10), transparent 26%),
+    radial-gradient(circle at 82% 14%, rgba(95, 153, 148, 0.16), transparent 28%),
+    linear-gradient(135deg, rgba(22, 54, 48, 0.62), rgba(9, 32, 28, 0.72));
   border: 1px solid var(--app-border);
   color: rgba(246, 248, 255, 0.88);
   box-shadow:
@@ -918,7 +928,7 @@ watch(
 }
 
 .filter-panel__tile--active {
-  background: #1d8cff;
+  background: #5f9994;
   color: #fff;
 }
 
@@ -950,7 +960,7 @@ watch(
 }
 
 .filter-panel__letter--active {
-  color: #1d8cff;
+  color: #5f9994;
 }
 
 .playlist-category-panel {
@@ -1002,7 +1012,7 @@ watch(
 }
 
 .playlist-category-group__tag--active {
-  color: #1d8cff;
+  color: #5f9994;
 }
 
 .discover-state {
@@ -1130,7 +1140,7 @@ watch(
   object-fit: cover;
   border: 3px solid rgba(255, 255, 255, 0.14);
   box-shadow:
-    0 0 0 4px rgba(103, 78, 220, 0.14),
+    0 0 0 4px rgba(95, 153, 148, 0.14),
     0 14px 26px rgba(8, 5, 27, 0.2);
 }
 
@@ -1151,9 +1161,9 @@ watch(
   border: 1px solid rgba(196, 189, 255, 0.14);
   border-radius: 28px;
   background:
-    radial-gradient(circle at 20% 60%, rgba(113, 255, 131, 0.08), transparent 20%),
-    radial-gradient(circle at 52% 18%, rgba(192, 81, 255, 0.12), transparent 20%),
-    linear-gradient(135deg, rgba(24, 21, 56, 0.88), rgba(12, 11, 42, 0.94));
+    radial-gradient(circle at 20% 60%, rgba(216, 168, 102, 0.08), transparent 20%),
+    radial-gradient(circle at 52% 18%, rgba(95, 153, 148, 0.12), transparent 20%),
+    linear-gradient(135deg, rgba(18, 45, 39, 0.88), rgba(7, 27, 23, 0.94));
 }
 
 .song-panel__head {
@@ -1180,7 +1190,7 @@ watch(
   gap: 8px;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, #ff43a9, #ff6ca2);
+  background: linear-gradient(90deg, #5f9994, #467f7a);
   color: #fff;
   font-weight: 700;
   cursor: pointer;
@@ -1320,7 +1330,7 @@ watch(
   align-items: end;
   gap: 2px;
   height: 14px;
-  color: #ff72bb;
+  color: #5f9994;
 }
 
 .song-row__equalizer span {
@@ -1356,6 +1366,170 @@ watch(
   place-items: center;
   color: rgba(225, 232, 255, 0.58);
   font-size: 12px;
+}
+
+:global(html[data-music-theme='浅色'] .discover-title h1) {
+  color: #263f3d;
+  letter-spacing: 0;
+}
+
+:global(html[data-music-theme='浅色'] .filter-panel) {
+  border-color: var(--app-glass-border);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.42), transparent 26%),
+    radial-gradient(circle at 82% 14%, rgba(95, 153, 148, 0.12), transparent 28%),
+    rgba(252, 254, 253, 0.58);
+  color: rgba(38, 63, 61, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 16px 34px rgba(54, 93, 88, 0.10);
+  backdrop-filter: blur(20px);
+}
+
+:global(html[data-music-theme='浅色'] .filter-panel__tile) {
+  background: rgba(255, 255, 255, 0.42);
+  color: rgba(46, 70, 67, 0.72);
+}
+
+:global(html[data-music-theme='浅色'] .filter-panel__tile:hover) {
+  background: rgba(95, 153, 148, 0.10);
+  color: #315f5a;
+}
+
+:global(html[data-music-theme='浅色'] .filter-panel__tile--active) {
+  background: rgba(95, 153, 148, 0.18);
+  color: #244f4a;
+}
+
+:global(html[data-music-theme='浅色'] .filter-panel__letter) {
+  color: rgba(46, 70, 67, 0.68);
+}
+
+:global(html[data-music-theme='浅色'] .filter-panel__letter--active),
+:global(html[data-music-theme='浅色'] .playlist-category-group__tag--active) {
+  color: #315f5a;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-category-panel__state),
+:global(html[data-music-theme='浅色'] .load-status) {
+  color: rgba(75, 102, 98, 0.58);
+}
+
+:global(html[data-music-theme='浅色'] .playlist-category-group) {
+  border-top-color: rgba(62, 104, 98, 0.08);
+}
+
+:global(html[data-music-theme='浅色'] .playlist-category-group h3) {
+  color: #263f3d;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-category-group__tag) {
+  color: rgba(46, 70, 67, 0.70);
+}
+
+:global(html[data-music-theme='浅色'] .discover-state) {
+  border: 1px solid var(--app-glass-border);
+  background: rgba(252, 254, 253, 0.54);
+  color: rgba(75, 102, 98, 0.66);
+}
+
+:global(html[data-music-theme='浅色'] .playlist-card__cover) {
+  border-radius: 18px;
+  background: rgba(221, 237, 233, 0.42);
+}
+
+:global(html[data-music-theme='浅色'] .playlist-card__cover img) {
+  filter: saturate(0.72) brightness(1.05) contrast(0.94);
+}
+
+:global(html[data-music-theme='浅色'] .playlist-card__count) {
+  background: rgba(38, 63, 61, 0.42);
+  color: rgba(255, 255, 255, 0.90);
+}
+
+:global(html[data-music-theme='浅色'] .playlist-card__title),
+:global(html[data-music-theme='浅色'] .artist-card__name),
+:global(html[data-music-theme='浅色'] .song-panel__head h2),
+:global(html[data-music-theme='浅色'] .song-row__title) {
+  color: #263f3d;
+}
+
+:global(html[data-music-theme='浅色'] .playlist-card__meta),
+:global(html[data-music-theme='浅色'] .artist-card__meta),
+:global(html[data-music-theme='浅色'] .song-panel__eyebrow),
+:global(html[data-music-theme='浅色'] .song-row__rank),
+:global(html[data-music-theme='浅色'] .song-row__duration),
+:global(html[data-music-theme='浅色'] .song-row__artists),
+:global(html[data-music-theme='浅色'] .song-row__album) {
+  color: rgba(75, 102, 98, 0.58);
+}
+
+:global(html[data-music-theme='浅色'] .artist-card__avatar) {
+  border-color: rgba(255, 255, 255, 0.76);
+  filter: saturate(0.86) brightness(1.04) contrast(0.96);
+  box-shadow:
+    0 0 0 4px rgba(95, 153, 148, 0.08),
+    0 14px 26px rgba(54, 93, 88, 0.12);
+}
+
+:global(html[data-music-theme='浅色'] .song-panel) {
+  border-color: var(--app-glass-border);
+  background:
+    radial-gradient(circle at 20% 60%, rgba(255, 255, 255, 0.34), transparent 24%),
+    radial-gradient(circle at 52% 18%, rgba(95, 153, 148, 0.10), transparent 24%),
+    rgba(252, 254, 253, 0.56);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.76),
+    0 16px 34px rgba(54, 93, 88, 0.10);
+}
+
+:global(html[data-music-theme='浅色'] .song-panel__head) {
+  border-bottom-color: rgba(62, 104, 98, 0.08);
+}
+
+:global(html[data-music-theme='浅色'] .song-panel__play-all) {
+  background: linear-gradient(90deg, #5f9994, #467f7a);
+  color: #f9fffd;
+  box-shadow: 0 10px 20px rgba(70, 127, 122, 0.16);
+}
+
+:global(html[data-music-theme='浅色'] .song-row) {
+  border-bottom-color: rgba(62, 104, 98, 0.07);
+}
+
+:global(html[data-music-theme='浅色'] .song-row:hover),
+:global(html[data-music-theme='浅色'] .song-row:focus-visible) {
+  background: rgba(95, 153, 148, 0.10);
+}
+
+:global(html[data-music-theme='浅色'] .song-row--active) {
+  background:
+    linear-gradient(90deg, rgba(95, 153, 148, 0.18), rgba(255, 255, 255, 0.16)),
+    rgba(229, 243, 240, 0.44);
+}
+
+:global(html[data-music-theme='浅色'] .song-row__cover) {
+  background: rgba(221, 237, 233, 0.46);
+  filter: saturate(0.76) brightness(1.04) contrast(0.96);
+}
+
+:global(html[data-music-theme='浅色'] .song-row__artist-link:hover),
+:global(html[data-music-theme='浅色'] .song-row__artist-link:focus-visible),
+:global(html[data-music-theme='浅色'] .song-row__album-link:hover),
+:global(html[data-music-theme='浅色'] .song-row__album-link:focus-visible) {
+  color: #315f5a;
+}
+
+:global(html[data-music-theme='浅色'] .song-row__artist-separator) {
+  color: rgba(75, 102, 98, 0.32);
+}
+
+:global(html[data-music-theme='浅色'] .song-row__actions) {
+  color: rgba(75, 102, 98, 0.62);
+}
+
+:global(html[data-music-theme='浅色'] .song-row__equalizer) {
+  color: #5f9994;
 }
 
 @keyframes equalizer {

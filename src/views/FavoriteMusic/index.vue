@@ -265,7 +265,7 @@ function handleShowComments(track: RecentPlayerTrack) {
   display: flex;
   flex-direction: column;
   background:
-    linear-gradient(90deg, rgba(177, 55, 230, 0.96) 0%, rgba(89, 28, 152, 0.96) 23%, rgba(36, 18, 107, 0.98) 58%, rgba(15, 14, 61, 0.99) 100%);
+    linear-gradient(90deg, rgba(16, 45, 39, 0.92) 0%, rgba(10, 33, 28, 0.94) 52%, rgba(5, 20, 17, 0.98) 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
     0 20px 38px rgba(9, 7, 32, 0.18);
@@ -294,14 +294,14 @@ function handleShowComments(track: RecentPlayerTrack) {
 .local-shell__glow--pink {
   top: -54px;
   left: 14%;
-  background: rgba(255, 76, 230, 0.72);
+  background: rgba(216, 168, 102, 0.42);
 }
 
 .local-shell__glow--blue {
   left: 38%;
   bottom: -38px;
   width: 360px;
-  background: rgba(41, 181, 255, 0.42);
+  background: rgba(101, 142, 116, 0.38);
 }
 
 .local-toolbar,
@@ -351,10 +351,10 @@ function handleShowComments(track: RecentPlayerTrack) {
 }
 
 .local-chip--active {
-  background: linear-gradient(180deg, rgba(255, 104, 208, 0.96), rgba(216, 88, 239, 0.88));
+  background: linear-gradient(180deg, rgba(216, 168, 102, 0.94), rgba(111, 142, 114, 0.86));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 10px 20px rgba(245, 90, 213, 0.16);
+    0 10px 20px rgba(216, 168, 102, 0.14);
 }
 
 .local-chip strong {
@@ -407,11 +407,11 @@ function handleShowComments(track: RecentPlayerTrack) {
 }
 
 .local-action--primary {
-  background: linear-gradient(180deg, rgba(255, 104, 207, 0.96), rgba(181, 72, 244, 0.88));
+  background: linear-gradient(180deg, rgba(216, 168, 102, 0.94), rgba(111, 142, 114, 0.86));
   color: #fff;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 10px 22px rgba(248, 91, 212, 0.18);
+    0 10px 22px rgba(216, 168, 102, 0.14);
 }
 
 .local-meta {
@@ -503,6 +503,109 @@ function handleShowComments(track: RecentPlayerTrack) {
   width: 34px;
   height: 34px;
   color: rgba(255, 255, 255, 0.36);
+}
+
+:global(html[data-music-theme='浅色'] .local-page){
+  color: #263f3d;
+}
+
+:global(html[data-music-theme='浅色'] .local-shell){
+  border: 1px solid rgba(255, 255, 255, 0.62) !important;
+  background:
+    radial-gradient(circle at 16% 12%, rgba(255, 255, 255, 0.48), transparent 28%),
+    radial-gradient(circle at 86% 88%, rgba(95, 153, 148, 0.14), transparent 32%),
+    linear-gradient(180deg, rgba(252, 254, 253, 0.54), rgba(232, 244, 241, 0.34)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.68),
+    0 18px 44px rgba(52, 86, 81, 0.10) !important;
+  backdrop-filter: blur(16px) saturate(0.94);
+}
+
+:global(html[data-music-theme='浅色'] .local-shell::before){
+  background:
+    radial-gradient(circle at 74% 10%, rgba(255, 255, 255, 0.34), transparent 30%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.16), transparent 20%, transparent 82%, rgba(255, 255, 255, 0.12)) !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-shell__glow){
+  opacity: 0.22;
+  filter: blur(72px);
+}
+
+:global(html[data-music-theme='浅色'] .local-shell__glow--pink){
+  background: rgba(95, 153, 148, 0.30) !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-shell__glow--blue){
+  background: rgba(145, 187, 181, 0.28) !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-chip),
+:global(html[data-music-theme='浅色'] .local-action--ghost){
+  border: 1px solid rgba(95, 153, 148, 0.14) !important;
+  background: rgba(252, 254, 253, 0.54) !important;
+  color: rgba(38, 63, 61, 0.72) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.66) !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-chip--active),
+:global(html[data-music-theme='浅色'] .local-action--primary){
+  border-color: rgba(95, 153, 148, 0.24) !important;
+  background: linear-gradient(135deg, rgba(95, 153, 148, 0.94), rgba(145, 187, 181, 0.84)) !important;
+  color: #f7fbfa !important;
+  box-shadow: 0 10px 22px rgba(95, 153, 148, 0.18) !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-chip strong){
+  background: rgba(255, 255, 255, 0.24);
+}
+
+:global(html[data-music-theme='浅色'] .local-meta__text){
+  color: rgba(75, 102, 98, 0.62) !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-meta__icon){
+  color: #5f9994;
+}
+
+:global(html[data-music-theme='浅色'] .local-meta__dot){
+  background: rgba(95, 153, 148, 0.28);
+}
+
+:global(html[data-music-theme='浅色'] .local-board){
+  border: 1px solid rgba(255, 255, 255, 0.58) !important;
+  background:
+    radial-gradient(circle at 92% 0%, rgba(255, 255, 255, 0.36), transparent 24%),
+    radial-gradient(circle at 16% 100%, rgba(95, 153, 148, 0.10), transparent 30%),
+    linear-gradient(180deg, rgba(252, 254, 253, 0.48), rgba(232, 244, 241, 0.30)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    0 12px 30px rgba(52, 86, 81, 0.08) !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-board__header){
+  color: rgba(75, 102, 98, 0.54) !important;
+  background:
+    linear-gradient(180deg, rgba(252, 254, 253, 0.72), rgba(232, 244, 241, 0.46)) !important;
+  border-bottom: 1px solid rgba(95, 153, 148, 0.12);
+}
+
+:global(html[data-music-theme='浅色'] .local-board__body::-webkit-scrollbar-thumb){
+  background: rgba(95, 153, 148, 0.24) !important;
+  background-clip: padding-box !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-state){
+  border-color: rgba(255, 255, 255, 0.50) !important;
+  background:
+    radial-gradient(circle at 24% 18%, rgba(255, 255, 255, 0.34), transparent 30%),
+    rgba(252, 254, 253, 0.32) !important;
+  color: rgba(75, 102, 98, 0.66) !important;
+  box-shadow: none !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-state__icon){
+  color: rgba(95, 153, 148, 0.46);
 }
 
 @media (max-width: 960px) {

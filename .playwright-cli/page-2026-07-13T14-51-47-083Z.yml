@@ -1,0 +1,269 @@
+- generic [ref=e3]:
+  - button "返回上一页" [ref=e4] [cursor=pointer]
+  - complementary [ref=e7]:
+    - navigation "Sidebar" [ref=e8]:
+      - generic [ref=e9]:
+        - generic [ref=e10]:
+          - generic [ref=e17]: 江南乐府
+          - generic [ref=e18]: JIANGNAN YUEFU
+        - generic [ref=e19]:
+          - paragraph [ref=e20]: 平台首页
+          - generic [ref=e21]:
+            - link "发现" [ref=e22] [cursor=pointer]:
+              - /url: /home
+            - link "排行榜" [ref=e27] [cursor=pointer]:
+              - /url: /rankings
+            - link "视频" [ref=e31] [cursor=pointer]:
+              - /url: /mv
+        - generic [ref=e35]:
+          - paragraph [ref=e36]: 我的音乐
+          - generic [ref=e37]:
+            - link "本地音乐" [ref=e38] [cursor=pointer]:
+              - /url: /local-music
+            - link "最近播放" [ref=e42] [cursor=pointer]:
+              - /url: /mini-player
+            - link "我的收藏" [ref=e48] [cursor=pointer]:
+              - /url: /favorite-music
+  - generic [ref=e52]:
+    - region "全局搜索" [ref=e54]:
+      - combobox "搜索音乐" [ref=e60]
+      - button "AI 点歌" [ref=e61] [cursor=pointer]:
+        - generic [ref=e68]: 问小江
+        - tooltip "AI 点歌"
+      - button "登录 / 注册" [ref=e70] [cursor=pointer]
+    - generic [ref=e130]:
+      - generic [ref=e131]:
+        - generic [ref=e132]:
+          - button "上一张 Banner" [ref=e133] [cursor=pointer]:
+            - generic [ref=e134]: ‹
+          - button [ref=e135] [cursor=pointer]:
+            - img "桥畔听雨" [ref=e136]
+          - button "下一张 Banner" [ref=e138] [cursor=pointer]:
+            - generic [ref=e139]: ›
+        - generic "Banner indicators" [ref=e141]:
+          - button "切换到第 1 张 Banner" [ref=e142] [cursor=pointer]
+          - button "切换到第 2 张 Banner" [ref=e143] [cursor=pointer]
+          - button "切换到第 3 张 Banner" [ref=e144] [cursor=pointer]
+      - generic [ref=e145]:
+        - generic [ref=e146]:
+          - generic [ref=e147]:
+            - generic [ref=e148]: 编辑精选与情绪歌单
+            - heading "推荐歌单" [level=2] [ref=e149]
+          - button "更多" [ref=e150] [cursor=pointer]
+        - generic [ref=e151]:
+          - button "前奏一响起 我就瞬间释怀了 2.5万 前奏一响起 我就瞬间释怀了 猜你喜欢" [ref=e152] [cursor=pointer]:
+            - generic [ref=e153]:
+              - img "前奏一响起 我就瞬间释怀了" [ref=e154]
+              - generic [ref=e155]: 2.5万
+            - generic [ref=e156]: 前奏一响起 我就瞬间释怀了
+            - generic [ref=e157]: 猜你喜欢
+          - button "00后流行歌曲热力榜 16.7万 00后流行歌曲热力榜 猜你喜欢" [ref=e158] [cursor=pointer]:
+            - generic [ref=e159]:
+              - img "00后流行歌曲热力榜" [ref=e160]
+              - generic [ref=e161]: 16.7万
+            - generic [ref=e162]: 00后流行歌曲热力榜
+            - generic [ref=e163]: 猜你喜欢
+          - button "90后三巨头：许嵩 徐良 汪苏泷 3.8万 90后三巨头：许嵩 徐良 汪苏泷 猜你喜欢" [ref=e164] [cursor=pointer]:
+            - generic [ref=e165]:
+              - img "90后三巨头：许嵩 徐良 汪苏泷" [ref=e166]
+              - generic [ref=e167]: 3.8万
+            - generic [ref=e168]: 90后三巨头：许嵩 徐良 汪苏泷
+            - generic [ref=e169]: 猜你喜欢
+          - button "中文顶级说唱Rap 36.1万 中文顶级说唱Rap 猜你喜欢" [ref=e170] [cursor=pointer]:
+            - generic [ref=e171]:
+              - img "中文顶级说唱Rap" [ref=e172]
+              - generic [ref=e173]: 36.1万
+            - generic [ref=e174]: 中文顶级说唱Rap
+            - generic [ref=e175]: 猜你喜欢
+          - button "慵懒小调：R&B的迷情夜晚 4.6万 慵懒小调：R&B的迷情夜晚 猜你喜欢" [ref=e176] [cursor=pointer]:
+            - generic [ref=e177]:
+              - img "慵懒小调：R&B的迷情夜晚" [ref=e178]
+              - generic [ref=e179]: 4.6万
+            - generic [ref=e180]: 慵懒小调：R&B的迷情夜晚
+            - generic [ref=e181]: 猜你喜欢
+          - button "写作业时听了速度就能飞雷神 12.1万 写作业时听了速度就能飞雷神 猜你喜欢" [ref=e182] [cursor=pointer]:
+            - generic [ref=e183]:
+              - img "写作业时听了速度就能飞雷神" [ref=e184]
+              - generic [ref=e185]: 12.1万
+            - generic [ref=e186]: 写作业时听了速度就能飞雷神
+            - generic [ref=e187]: 猜你喜欢
+      - generic [ref=e188]:
+        - generic [ref=e189]:
+          - generic [ref=e190]:
+            - generic [ref=e191]: 最近关注度很高的声音
+            - heading "热门歌手" [level=2] [ref=e192]
+          - button "更多" [ref=e193] [cursor=pointer]
+        - generic [ref=e194]:
+          - button "林俊杰 林俊杰" [ref=e195] [cursor=pointer]:
+            - img "林俊杰" [ref=e196]
+            - generic [ref=e197]: 林俊杰
+          - button "陈奕迅 陈奕迅" [ref=e198] [cursor=pointer]:
+            - img "陈奕迅" [ref=e199]
+            - generic [ref=e200]: 陈奕迅
+          - button "薛之谦 薛之谦" [ref=e201] [cursor=pointer]:
+            - img "薛之谦" [ref=e202]
+            - generic [ref=e203]: 薛之谦
+          - button "郑润泽 郑润泽" [ref=e204] [cursor=pointer]:
+            - img "郑润泽" [ref=e205]
+            - generic [ref=e206]: 郑润泽
+          - button "颜人中 颜人中" [ref=e207] [cursor=pointer]:
+            - img "颜人中" [ref=e208]
+            - generic [ref=e209]: 颜人中
+          - button "孙燕姿 孙燕姿" [ref=e210] [cursor=pointer]:
+            - img "孙燕姿" [ref=e211]
+            - generic [ref=e212]: 孙燕姿
+          - button "G.E.M.邓紫棋 G.E.M.邓紫棋" [ref=e213] [cursor=pointer]:
+            - img "G.E.M.邓紫棋" [ref=e214]
+            - generic [ref=e215]: G.E.M.邓紫棋
+          - button "汪苏泷 汪苏泷" [ref=e216] [cursor=pointer]:
+            - img "汪苏泷" [ref=e217]
+            - generic [ref=e218]: 汪苏泷
+          - button "李荣浩 李荣浩" [ref=e219] [cursor=pointer]:
+            - img "李荣浩" [ref=e220]
+            - generic [ref=e221]: 李荣浩
+          - button "h3R3 h3R3" [ref=e222] [cursor=pointer]:
+            - img "h3R3" [ref=e223]
+            - generic [ref=e224]: h3R3
+      - generic [ref=e225]:
+        - generic [ref=e226]:
+          - generic [ref=e227]:
+            - generic [ref=e228]: 今天值得直接点开的曲目
+            - heading "热门歌曲榜单" [level=2] [ref=e229]
+          - button "更多" [ref=e230] [cursor=pointer]
+        - generic [ref=e231]:
+          - button "甲乙丙丁 (你我怎么两清) 甲乙丙丁 (你我怎么两清) 打开歌手 李佳薇 03:30 播放 下一首播放 下载到本地音乐 收藏歌曲 查看歌曲评论" [active] [ref=e232] [cursor=pointer]:
+            - img "甲乙丙丁 (你我怎么两清)" [ref=e233]
+            - generic [ref=e234]:
+              - generic [ref=e235]: 甲乙丙丁 (你我怎么两清)
+              - button "打开歌手 李佳薇" [ref=e237]: 李佳薇
+            - generic [ref=e238]: 03:30
+            - generic [ref=e240]:
+              - button "播放" [ref=e355]
+              - button "下一首播放" [ref=e358]
+              - button "下载到本地音乐" [ref=e360]
+              - button "收藏歌曲" [ref=e241]
+              - button "查看歌曲评论" [ref=e244]
+          - button "玻璃 玻璃 打开歌手 Gareth.T 03:05 播放 下一首播放 下载到本地音乐 收藏歌曲 查看歌曲评论" [ref=e247] [cursor=pointer]:
+            - img "玻璃" [ref=e248]
+            - generic [ref=e249]:
+              - generic [ref=e250]: 玻璃
+              - button "打开歌手 Gareth.T" [ref=e252]: Gareth.T
+            - generic [ref=e253]: 03:05
+            - generic [ref=e255]:
+              - button "播放"
+              - button "下一首播放"
+              - button "下载到本地音乐"
+              - button "收藏歌曲" [ref=e256]
+              - button "查看歌曲评论" [ref=e259]
+          - button "最后的借口 最后的借口 打开歌手 h3R3 打开歌手 罗可Lorkin 03:44 播放 下一首播放 下载到本地音乐 收藏歌曲 查看歌曲评论" [ref=e262] [cursor=pointer]:
+            - img "最后的借口" [ref=e263]
+            - generic [ref=e264]:
+              - generic [ref=e265]: 最后的借口
+              - generic [ref=e266]:
+                - button "打开歌手 h3R3" [ref=e267]: h3R3
+                - text: /
+                - button "打开歌手 罗可Lorkin" [ref=e268]: 罗可Lorkin
+            - generic [ref=e269]: 03:44
+            - generic [ref=e271]:
+              - button "播放"
+              - button "下一首播放"
+              - button "下载到本地音乐"
+              - button "收藏歌曲" [ref=e272]
+              - button "查看歌曲评论" [ref=e275]
+          - button "顺其自然 顺其自然 打开歌手 国产阿发 02:00 播放 下一首播放 下载到本地音乐 收藏歌曲 查看歌曲评论" [ref=e278] [cursor=pointer]:
+            - img "顺其自然" [ref=e279]
+            - generic [ref=e280]:
+              - generic [ref=e281]: 顺其自然
+              - button "打开歌手 国产阿发" [ref=e283]: 国产阿发
+            - generic [ref=e284]: 02:00
+            - generic [ref=e286]:
+              - button "播放"
+              - button "下一首播放"
+              - button "下载到本地音乐"
+              - button "收藏歌曲" [ref=e287]
+              - button "查看歌曲评论" [ref=e290]
+          - button "复刻回忆 复刻回忆 打开歌手 周深 04:03 播放 下一首播放 下载到本地音乐 收藏歌曲 查看歌曲评论" [ref=e293] [cursor=pointer]:
+            - img "复刻回忆" [ref=e294]
+            - generic [ref=e295]:
+              - generic [ref=e296]: 复刻回忆
+              - button "打开歌手 周深" [ref=e298]: 周深
+            - generic [ref=e299]: 04:03
+            - generic [ref=e301]:
+              - button "播放"
+              - button "下一首播放"
+              - button "下载到本地音乐"
+              - button "收藏歌曲" [ref=e302]
+              - button "查看歌曲评论" [ref=e305]
+          - button "Forever(永不凋零) (Live) Forever(永不凋零) (Live) 打开歌手 弹壳Danko 打开歌手 BrAnTB白景屹 04:03 播放 下一首播放 下载到本地音乐 收藏歌曲 查看歌曲评论" [ref=e308] [cursor=pointer]:
+            - img "Forever(永不凋零) (Live)" [ref=e309]
+            - generic [ref=e310]:
+              - generic [ref=e311]: Forever(永不凋零) (Live)
+              - generic [ref=e312]:
+                - button "打开歌手 弹壳Danko" [ref=e313]: 弹壳Danko
+                - text: /
+                - button "打开歌手 BrAnTB白景屹" [ref=e314]: BrAnTB白景屹
+            - generic [ref=e315]: 04:03
+            - generic [ref=e317]:
+              - button "播放"
+              - button "下一首播放"
+              - button "下载到本地音乐"
+              - button "收藏歌曲" [ref=e318]
+              - button "查看歌曲评论" [ref=e321]
+          - button "小河淌水（2026雷击顿） 小河淌水（2026雷击顿） 打开歌手 YKKKK马丹阳 打开歌手 白族之子 02:34 播放 下一首播放 下载到本地音乐 收藏歌曲 查看歌曲评论" [ref=e324] [cursor=pointer]:
+            - img "小河淌水（2026雷击顿）" [ref=e325]
+            - generic [ref=e326]:
+              - generic [ref=e327]: 小河淌水（2026雷击顿）
+              - generic [ref=e328]:
+                - button "打开歌手 YKKKK马丹阳" [ref=e329]: YKKKK马丹阳
+                - text: /
+                - button "打开歌手 白族之子" [ref=e330]: 白族之子
+            - generic [ref=e331]: 02:34
+            - generic [ref=e333]:
+              - button "播放"
+              - button "下一首播放"
+              - button "下载到本地音乐"
+              - button "收藏歌曲" [ref=e334]
+              - button "查看歌曲评论" [ref=e337]
+          - button "如果某天有人读懂我的安静 如果某天有人读懂我的安静 打开歌手 肖白_ 03:07 播放 下一首播放 下载到本地音乐 收藏歌曲 查看歌曲评论" [ref=e340] [cursor=pointer]:
+            - img "如果某天有人读懂我的安静" [ref=e341]
+            - generic [ref=e342]:
+              - generic [ref=e343]: 如果某天有人读懂我的安静
+              - button "打开歌手 肖白_" [ref=e345]: 肖白_
+            - generic [ref=e346]: 03:07
+            - generic [ref=e348]:
+              - button "播放"
+              - button "下一首播放"
+              - button "下载到本地音乐"
+              - button "收藏歌曲" [ref=e349]
+              - button "查看歌曲评论" [ref=e352]
+  - generic [ref=e76]:
+    - contentinfo "Playback controls":
+      - generic [ref=e77] [cursor=pointer]:
+        - generic [ref=e78]:
+          - button "打开播放详情" [ref=e79]:
+            - img "甲乙丙丁 (你我怎么两清)" [ref=e364]
+          - generic [ref=e82]:
+            - generic [ref=e84]:
+              - button "搜索歌曲 甲乙丙丁 (你我怎么两清)" [ref=e365]:
+                - generic [ref=e86]: 甲乙丙丁 (你我怎么两清)
+              - generic "李佳薇" [ref=e366]:
+                - button "打开歌手 李佳薇" [ref=e367]:
+                  - generic [ref=e368]: 李佳薇
+            - generic "Current song actions" [ref=e88]:
+              - button "收藏歌曲" [ref=e89]
+              - button "下载到本地音乐" [ref=e92]
+              - button "查看歌曲评论" [ref=e96]
+        - generic [ref=e99]:
+          - button "Previous track" [disabled] [ref=e100]
+          - button "Play" [ref=e103]
+          - button "Next track" [ref=e105]
+        - generic "Volume and queue controls" [ref=e109]:
+          - button "播放模式：顺序播放，点击切换" [ref=e110]
+          - button "静音" [ref=e113]
+          - slider [ref=e118]: "72"
+          - button "播放队列，共 8 首" [ref=e370]
+          - button "打开歌词" [ref=e122]
+        - generic [ref=e126]:
+          - generic [ref=e127]: 00:00
+          - slider [ref=e128]: "0"
+          - generic [ref=e129]: 03:30

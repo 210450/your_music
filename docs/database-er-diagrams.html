@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>数据库 E-R 图</title>
+  <style>
+    :root {
+      --ink: #1f2937;
+      --muted: #5b6677;
+      --line: #263244;
+      --entity: #e9f4ff;
+      --entity-border: #2563a9;
+      --attr: #f7fbf3;
+      --attr-border: #5b8d4f;
+      --rel: #fff3dc;
+      --rel-border: #b97812;
+      --panel: #f6f8fb;
+      --border: #d8e1ee;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font-family: "Microsoft YaHei", "SimSun", Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 48px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      text-align: center;
+      font-size: 28px;
+    }
+
+    h2 {
+      margin: 30px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      font-size: 21px;
+    }
+
+    h3 {
+      margin: 16px 0 8px;
+      font-size: 17px;
+    }
+
+    .intro {
+      margin: 0 auto 18px;
+      max-width: 900px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      justify-content: center;
+      margin: 18px 0 24px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sample {
+      display: inline-block;
+      width: 34px;
+      height: 18px;
+      border: 2px solid currentColor;
+    }
+
+    .sample.entity {
+      color: var(--entity-border);
+      background: var(--entity);
+    }
+
+    .sample.attr {
+      color: var(--attr-border);
+      background: var(--attr);
+      border-radius: 50%;
+    }
+
+    .sample.rel {
+      width: 22px;
+      height: 22px;
+      color: var(--rel-border);
+      background: var(--rel);
+      transform: rotate(45deg);
+    }
+
+    .sheet {
+      margin-bottom: 28px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+    }
+
+    .diagram-wrap {
+      overflow-x: auto;
+      padding: 10px 0;
+      border: 1px solid #e3e9f2;
+      border-radius: 6px;
+      background: #fcfdff;
+    }
+
+    svg {
+      display: block;
+      min-width: 980px;
+      height: auto;
+      margin: 0 auto;
+      font-size: 15px;
+    }
+
+    .line {
+      fill: none;
+      stroke: var(--line);
+      stroke-width: 1.7;
+    }
+
+    .entity-shape {
+      fill: var(--entity);
+      stroke: var(--entity-border);
+      stroke-width: 2;
+    }
+
+    .attr-shape {
+      fill: var(--attr);
+      stroke: var(--attr-border);
+      stroke-width: 1.8;
+    }
+
+    .double-attr {
+      fill: none;
+      stroke: var(--attr-border);
+      stroke-width: 1.4;
+    }
+
+    .rel-shape {
+      fill: var(--rel);
+      stroke: var(--rel-border);
+      stroke-width: 2;
+    }
+
+    .label {
+      fill: var(--ink);
+      font-size: 15px;
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+
+    .small {
+      font-size: 13px;
+    }
+
+    .cardinality {
+      fill: #111827;
+      font-size: 18px;
+      font-weight: 700;
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+
+    .pk {
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    .fk {
+      color: #6d28d9;
+    }
+
+    .schema {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background: var(--panel);
+      font-size: 15px;
+    }
+
+    .schema p {
+      margin: 5px 0;
+    }
+
+    @media print {
+      main {
+        width: 100%;
+        padding: 0;
+      }
+
+      .sheet,
+      .diagram-wrap {
+        border: 0;
+      }
+
+      .sheet {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>第七章课后作业 E-R 图</h1>
+    <p class="intro">按教材常见画法绘制：矩形表示实体，椭圆表示属性，菱形表示联系；主码属性加下划线，多值属性用双椭圆，连线旁标明联系类型。</p>
+
+    <div class="legend">
+      <span><i class="sample entity"></i>实体</span>
+      <span><i class="sample attr"></i>属性</span>
+      <span><i class="sample rel"></i>联系</span>
+      <span><span class="pk">下划线</span>：主码</span>
+      <span>1 / n / m：联系类型</span>
+    </div>
+
+    <section class="sheet">
+      <h2>1. 销售部、职工、产品</h2>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 1120 520" role="img" aria-label="销售部、职工、产品 E-R 图">
+          <line class="line" x1="260" y1="250" x2="315" y2="250" />
+          <line class="line" x1="445" y1="250" x2="500" y2="250" />
+          <line class="line" x1="680" y1="250" x2="735" y2="250" />
+          <line class="line" x1="865" y1="250" x2="920" y2="250" />
+
+          <line class="line" x1="180" y1="215" x2="90" y2="110" />
+          <line class="line" x1="180" y1="215" x2="180" y2="90" />
+          <line class="line" x1="180" y1="215" x2="285" y2="110" />
+          <line class="line" x1="590" y1="215" x2="500" y2="110" />
+          <line class="line" x1="590" y1="215" x2="590" y2="90" />
+          <line class="line" x1="590" y1="215" x2="690" y2="110" />
+          <line class="line" x1="1000" y1="215" x2="890" y2="110" />
+          <line class="line" x1="1000" y1="215" x2="1000" y2="90" />
+          <line class="line" x1="1000" y1="215" x2="1085" y2="110" />
+          <line class="line" x1="800" y1="210" x2="800" y2="140" />
+
+          <ellipse class="attr-shape" cx="90" cy="110" rx="58" ry="28" />
+          <text class="label pk" x="90" y="110">职工号</text>
+          <ellipse class="attr-shape" cx="180" cy="90" rx="48" ry="28" />
+          <text class="label" x="180" y="90">姓名</text>
+          <ellipse class="attr-shape" cx="285" cy="110" rx="48" ry="28" />
+          <text class="label" x="285" y="110">性别</text>
+
+          <ellipse class="attr-shape" cx="500" cy="110" rx="66" ry="28" />
+          <text class="label pk" x="500" y="110">部门名称</text>
+          <ellipse class="attr-shape" cx="590" cy="90" rx="48" ry="28" />
+          <text class="label" x="590" y="90">地区</text>
+          <ellipse class="attr-shape" cx="690" cy="110" rx="48" ry="28" />
+          <text class="label" x="690" y="110">电话</text>
+
+          <ellipse class="attr-shape" cx="890" cy="110" rx="66" ry="28" />
+          <text class="label pk" x="890" y="110">产品编号</text>
+          <ellipse class="attr-shape" cx="1000" cy="90" rx="48" ry="28" />
+          <text class="label" x="1000" y="90">品名</text>
+          <ellipse class="attr-shape" cx="1085" cy="110" rx="48" ry="28" />
+          <text class="label" x="1085" y="110">单价</text>
+          <ellipse class="attr-shape" cx="800" cy="112" rx="48" ry="28" />
+          <text class="label" x="800" y="112">数量</text>
+
+          <rect class="entity-shape" x="100" y="215" width="160" height="70" />
+          <text class="label" x="180" y="250">职工</text>
+          <polygon class="rel-shape" points="380,210 445,250 380,290 315,250" />
+          <text class="label" x="380" y="250">聘用</text>
+          <rect class="entity-shape" x="500" y="215" width="180" height="70" />
+          <text class="label" x="590" y="250">销售部</text>
+          <polygon class="rel-shape" points="800,210 865,250 800,290 735,250" />
+          <text class="label" x="800" y="250">销售</text>
+          <rect class="entity-shape" x="920" y="215" width="160" height="70" />
+          <text class="label" x="1000" y="250">产品</text>
+
+          <text class="cardinality" x="285" y="228">n</text>
+          <text class="cardinality" x="470" y="228">1</text>
+          <text class="cardinality" x="710" y="228">m</text>
+          <text class="cardinality" x="890" y="228">n</text>
+        </svg>
+      </div>
+      <div class="schema">
+        <h3>关系模式、主码和外码</h3>
+        <p>销售部(<span class="pk">部门名称</span>, 地区, 电话)</p>
+        <p>职工(<span class="pk">职工号</span>, 姓名, 性别, <span class="fk">部门名称</span>)</p>
+        <p>产品(<span class="pk">产品编号</span>, 品名, 单价)</p>
+        <p>销售(<span class="pk fk">部门名称</span>, <span class="pk fk">产品编号</span>, 数量)</p>
+        <p>外码：职工.部门名称 → 销售部.部门名称；销售.部门名称 → 销售部.部门名称；销售.产品编号 → 产品.产品编号。</p>
+      </div>
+    </section>
+
+    <section class="sheet">
+      <h2>2（1）顾客有多个地址和多个电话号码</h2>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 1120 620" role="img" aria-label="顾客有多个地址和多个电话号码 E-R 图">
+          <line class="line" x1="500" y1="285" x2="620" y2="285" />
+          <line class="line" x1="420" y1="250" x2="250" y2="110" />
+          <line class="line" x1="420" y1="250" x2="420" y2="95" />
+          <line class="line" x1="420" y1="320" x2="250" y2="455" />
+          <line class="line" x1="420" y1="320" x2="505" y2="455" />
+          <line class="line" x1="710" y1="250" x2="650" y2="110" />
+          <line class="line" x1="710" y1="250" x2="810" y2="95" />
+          <line class="line" x1="710" y1="250" x2="935" y2="130" />
+          <line class="line" x1="250" y1="485" x2="120" y2="560" />
+          <line class="line" x1="250" y1="485" x2="210" y2="570" />
+          <line class="line" x1="250" y1="485" x2="295" y2="570" />
+          <line class="line" x1="250" y1="485" x2="385" y2="560" />
+          <line class="line" x1="505" y1="485" x2="455" y2="570" />
+          <line class="line" x1="505" y1="485" x2="555" y2="570" />
+
+          <ellipse class="attr-shape" cx="250" cy="110" rx="72" ry="28" />
+          <text class="label pk" x="250" y="110">身份证号</text>
+          <ellipse class="attr-shape" cx="420" cy="95" rx="48" ry="28" />
+          <text class="label" x="420" y="95">姓名</text>
+          <ellipse class="attr-shape" cx="250" cy="485" rx="62" ry="30" />
+          <ellipse class="double-attr" cx="250" cy="485" rx="70" ry="38" />
+          <text class="label" x="250" y="485">地址</text>
+          <ellipse class="attr-shape" cx="505" cy="485" rx="72" ry="30" />
+          <ellipse class="double-attr" cx="505" cy="485" rx="80" ry="38" />
+          <text class="label" x="505" y="485">电话号码</text>
+
+          <ellipse class="attr-shape" cx="120" cy="560" rx="38" ry="24" />
+          <text class="label small" x="120" y="560">省</text>
+          <ellipse class="attr-shape" cx="210" cy="570" rx="38" ry="24" />
+          <text class="label small" x="210" y="570">市</text>
+          <ellipse class="attr-shape" cx="295" cy="570" rx="38" ry="24" />
+          <text class="label small" x="295" y="570">区</text>
+          <ellipse class="attr-shape" cx="385" cy="560" rx="46" ry="24" />
+          <text class="label small" x="385" y="560">街道</text>
+          <ellipse class="attr-shape" cx="455" cy="570" rx="42" ry="24" />
+          <text class="label small" x="455" y="570">区号</text>
+          <ellipse class="attr-shape" cx="555" cy="570" rx="42" ry="24" />
+          <text class="label small" x="555" y="570">号码</text>
+
+          <ellipse class="attr-shape" cx="650" cy="110" rx="48" ry="28" />
+          <text class="label pk" x="650" y="110">卡号</text>
+          <ellipse class="attr-shape" cx="810" cy="95" rx="48" ry="28" />
+          <text class="label" x="810" y="95">等级</text>
+          <ellipse class="attr-shape" cx="935" cy="130" rx="48" ry="28" />
+          <text class="label" x="935" y="130">积分</text>
+
+          <rect class="entity-shape" x="340" y="250" width="160" height="70" />
+          <text class="label" x="420" y="285">顾客</text>
+          <polygon class="rel-shape" points="560,245 625,285 560,325 495,285" />
+          <text class="label" x="560" y="285">办理</text>
+          <rect class="entity-shape" x="620" y="250" width="180" height="70" />
+          <text class="label" x="710" y="285">会员卡</text>
+          <text class="cardinality" x="520" y="262">1</text>
+          <text class="cardinality" x="600" y="262">1</text>
+        </svg>
+      </div>
+      <div class="schema">
+        <h3>关系模式、主码和外码</h3>
+        <p>顾客(<span class="pk">身份证号</span>, 姓名, 卡号, 等级, 积分)</p>
+        <p>顾客地址(<span class="pk fk">身份证号</span>, <span class="pk">省</span>, <span class="pk">市</span>, <span class="pk">区</span>, <span class="pk">街道</span>)</p>
+        <p>顾客电话(<span class="pk fk">身份证号</span>, <span class="pk">区号</span>, <span class="pk">号码</span>)</p>
+        <p>外码：顾客地址.身份证号、顾客电话.身份证号 → 顾客.身份证号。</p>
+      </div>
+    </section>
+
+    <section class="sheet">
+      <h2>2（2）顾客有多个地址，每个地址有多个电话号码</h2>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 1120 660" role="img" aria-label="顾客有多个地址且每个地址有多个电话号码 E-R 图">
+          <line class="line" x1="500" y1="230" x2="620" y2="230" />
+          <line class="line" x1="420" y1="195" x2="250" y2="92" />
+          <line class="line" x1="420" y1="195" x2="420" y2="78" />
+          <line class="line" x1="420" y1="265" x2="420" y2="400" />
+          <line class="line" x1="710" y1="195" x2="650" y2="92" />
+          <line class="line" x1="710" y1="195" x2="810" y2="78" />
+          <line class="line" x1="710" y1="195" x2="930" y2="110" />
+          <line class="line" x1="420" y1="430" x2="250" y2="510" />
+          <line class="line" x1="420" y1="430" x2="350" y2="552" />
+          <line class="line" x1="420" y1="430" x2="465" y2="552" />
+          <line class="line" x1="420" y1="430" x2="580" y2="510" />
+          <line class="line" x1="580" y1="510" x2="760" y2="560" />
+          <line class="line" x1="760" y1="590" x2="705" y2="632" />
+          <line class="line" x1="760" y1="590" x2="818" y2="632" />
+
+          <ellipse class="attr-shape" cx="250" cy="92" rx="72" ry="28" />
+          <text class="label pk" x="250" y="92">身份证号</text>
+          <ellipse class="attr-shape" cx="420" cy="78" rx="48" ry="28" />
+          <text class="label" x="420" y="78">姓名</text>
+          <ellipse class="attr-shape" cx="420" cy="430" rx="62" ry="30" />
+          <ellipse class="double-attr" cx="420" cy="430" rx="70" ry="38" />
+          <text class="label" x="420" y="430">地址</text>
+          <ellipse class="attr-shape" cx="250" cy="510" rx="38" ry="24" />
+          <text class="label small" x="250" y="510">省</text>
+          <ellipse class="attr-shape" cx="350" cy="552" rx="38" ry="24" />
+          <text class="label small" x="350" y="552">市</text>
+          <ellipse class="attr-shape" cx="465" cy="552" rx="38" ry="24" />
+          <text class="label small" x="465" y="552">区</text>
+          <ellipse class="attr-shape" cx="580" cy="510" rx="46" ry="24" />
+          <text class="label small" x="580" y="510">街道</text>
+          <ellipse class="attr-shape" cx="760" cy="590" rx="72" ry="30" />
+          <ellipse class="double-attr" cx="760" cy="590" rx="80" ry="38" />
+          <text class="label" x="760" y="590">电话号码</text>
+          <ellipse class="attr-shape" cx="705" cy="632" rx="42" ry="22" />
+          <text class="label small" x="705" y="632">区号</text>
+          <ellipse class="attr-shape" cx="818" cy="632" rx="42" ry="22" />
+          <text class="label small" x="818" y="632">号码</text>
+
+          <ellipse class="attr-shape" cx="650" cy="92" rx="48" ry="28" />
+          <text class="label pk" x="650" y="92">卡号</text>
+          <ellipse class="attr-shape" cx="810" cy="78" rx="48" ry="28" />
+          <text class="label" x="810" y="78">等级</text>
+          <ellipse class="attr-shape" cx="930" cy="110" rx="48" ry="28" />
+          <text class="label" x="930" y="110">积分</text>
+
+          <rect class="entity-shape" x="340" y="195" width="160" height="70" />
+          <text class="label" x="420" y="230">顾客</text>
+          <polygon class="rel-shape" points="560,190 625,230 560,270 495,230" />
+          <text class="label" x="560" y="230">办理</text>
+          <rect class="entity-shape" x="620" y="195" width="180" height="70" />
+          <text class="label" x="710" y="230">会员卡</text>
+          <text class="cardinality" x="520" y="208">1</text>
+          <text class="cardinality" x="600" y="208">1</text>
+        </svg>
+      </div>
+      <div class="schema">
+        <h3>关系模式、主码和外码</h3>
+        <p>顾客(<span class="pk">身份证号</span>, 姓名, 卡号, 等级, 积分)</p>
+        <p>顾客地址(<span class="pk fk">身份证号</span>, <span class="pk">省</span>, <span class="pk">市</span>, <span class="pk">区</span>, <span class="pk">街道</span>)</p>
+        <p>地址电话(<span class="pk fk">身份证号</span>, <span class="pk fk">省</span>, <span class="pk fk">市</span>, <span class="pk fk">区</span>, <span class="pk fk">街道</span>, <span class="pk">区号</span>, <span class="pk">号码</span>)</p>
+        <p>外码：顾客地址.身份证号 → 顾客.身份证号；地址电话中的身份证号、省、市、区、街道 → 顾客地址对应主码。</p>
+      </div>
+    </section>
+
+    <section class="sheet">
+      <h2>3. 部门、员工、实习生、项目</h2>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 1180 820" role="img" aria-label="部门、员工、实习生、项目 E-R 图">
+          <line class="line" x1="440" y1="250" x2="545" y2="250" />
+          <line class="line" x1="675" y1="250" x2="780" y2="250" />
+          <line class="line" x1="440" y1="315" x2="545" y2="315" />
+          <line class="line" x1="675" y1="315" x2="780" y2="315" />
+          <line class="line" x1="320" y1="330" x2="320" y2="505" />
+          <line class="line" x1="900" y1="330" x2="900" y2="505" />
+          <line class="line" x1="820" y1="330" x2="820" y2="505" />
+          <line class="line" x1="440" y1="550" x2="545" y2="550" />
+          <line class="line" x1="675" y1="550" x2="780" y2="550" />
+
+          <line class="line" x1="320" y1="210" x2="130" y2="90" />
+          <line class="line" x1="320" y1="210" x2="320" y2="80" />
+          <line class="line" x1="320" y1="210" x2="515" y2="90" />
+          <line class="line" x1="900" y1="210" x2="700" y2="90" />
+          <line class="line" x1="900" y1="210" x2="900" y2="80" />
+          <line class="line" x1="900" y1="210" x2="1080" y2="90" />
+          <line class="line" x1="320" y1="595" x2="130" y2="735" />
+          <line class="line" x1="320" y1="595" x2="320" y2="750" />
+          <line class="line" x1="320" y1="595" x2="515" y2="735" />
+          <line class="line" x1="900" y1="595" x2="710" y2="735" />
+          <line class="line" x1="900" y1="595" x2="900" y2="750" />
+          <line class="line" x1="900" y1="595" x2="1070" y2="720" />
+          <line class="line" x1="900" y1="595" x2="1070" y2="640" />
+          <line class="line" x1="820" y1="410" x2="690" y2="410" />
+
+          <ellipse class="attr-shape" cx="130" cy="90" rx="66" ry="28" />
+          <text class="label pk" x="130" y="90">部门编号</text>
+          <ellipse class="attr-shape" cx="320" cy="80" rx="66" ry="28" />
+          <text class="label" x="320" y="80">部门名称</text>
+          <ellipse class="attr-shape" cx="515" cy="90" rx="66" ry="28" />
+          <text class="label" x="515" y="90">办公地点</text>
+          <ellipse class="attr-shape" cx="700" cy="90" rx="66" ry="28" />
+          <text class="label pk" x="700" y="90">员工编号</text>
+          <ellipse class="attr-shape" cx="900" cy="80" rx="48" ry="28" />
+          <text class="label" x="900" y="80">姓名</text>
+          <ellipse class="attr-shape" cx="1080" cy="90" rx="48" ry="28" />
+          <text class="label" x="1080" y="90">级别</text>
+          <ellipse class="attr-shape" cx="130" cy="735" rx="66" ry="28" />
+          <text class="label pk" x="130" y="735">实习编号</text>
+          <ellipse class="attr-shape" cx="320" cy="750" rx="48" ry="28" />
+          <text class="label" x="320" y="750">姓名</text>
+          <ellipse class="attr-shape" cx="515" cy="735" rx="48" ry="28" />
+          <text class="label" x="515" y="735">年龄</text>
+          <ellipse class="attr-shape" cx="710" cy="735" rx="66" ry="28" />
+          <text class="label pk" x="710" y="735">项目编号</text>
+          <ellipse class="attr-shape" cx="900" cy="750" rx="66" ry="28" />
+          <text class="label" x="900" y="750">项目名称</text>
+          <ellipse class="attr-shape" cx="1070" cy="720" rx="66" ry="28" />
+          <text class="label" x="1070" y="720">开始日期</text>
+          <ellipse class="attr-shape" cx="1070" cy="640" rx="66" ry="28" />
+          <text class="label" x="1070" y="640">结束日期</text>
+          <ellipse class="attr-shape" cx="690" cy="410" rx="72" ry="28" />
+          <text class="label small" x="690" y="410">工作时间比</text>
+
+          <rect class="entity-shape" x="200" y="210" width="240" height="120" />
+          <text class="label" x="320" y="270">部门</text>
+          <rect class="entity-shape" x="780" y="210" width="240" height="120" />
+          <text class="label" x="900" y="270">员工</text>
+          <rect class="entity-shape" x="200" y="505" width="240" height="90" />
+          <text class="label" x="320" y="550">实习生</text>
+          <rect class="entity-shape" x="780" y="505" width="240" height="90" />
+          <text class="label" x="900" y="550">项目</text>
+
+          <polygon class="rel-shape" points="610,210 675,250 610,290 545,250" />
+          <text class="label" x="610" y="250">工作</text>
+          <polygon class="rel-shape" points="610,275 675,315 610,355 545,315" />
+          <text class="label" x="610" y="315">管理</text>
+          <polygon class="rel-shape" points="320,370 385,410 320,450 255,410" />
+          <text class="label" x="320" y="410">实习</text>
+          <polygon class="rel-shape" points="900,370 965,410 900,450 835,410" />
+          <text class="label" x="900" y="410">负责</text>
+          <polygon class="rel-shape" points="820,370 885,410 820,450 755,410" />
+          <text class="label" x="820" y="410">参与</text>
+          <polygon class="rel-shape" points="610,510 675,550 610,590 545,550" />
+          <text class="label" x="610" y="550">参与</text>
+
+          <text class="cardinality" x="480" y="230">1</text>
+          <text class="cardinality" x="735" y="230">n</text>
+          <text class="cardinality" x="480" y="295">1</text>
+          <text class="cardinality" x="735" y="295">1</text>
+          <text class="cardinality" x="340" y="365">1</text>
+          <text class="cardinality" x="340" y="480">n</text>
+          <text class="cardinality" x="920" y="365">1</text>
+          <text class="cardinality" x="920" y="480">1</text>
+          <text class="cardinality" x="800" y="365">m</text>
+          <text class="cardinality" x="800" y="480">n</text>
+          <text class="cardinality" x="480" y="530">n</text>
+          <text class="cardinality" x="735" y="530">1</text>
+        </svg>
+      </div>
+      <div class="schema">
+        <h3>关系模式、主码和外码</h3>
+        <p>部门(<span class="pk">部门编号</span>, 部门名称, 办公地点, <span class="fk">经理员工编号</span>)</p>
+        <p>员工(<span class="pk">员工编号</span>, 姓名, 级别, <span class="fk">部门编号</span>)</p>
+        <p>实习生(<span class="pk">实习编号</span>, 姓名, 年龄, <span class="fk">部门编号</span>, <span class="fk">项目编号</span>)</p>
+        <p>项目(<span class="pk">项目编号</span>, 项目名称, 开始日期, 结束日期, <span class="fk">负责人员工编号</span>)</p>
+        <p>员工参与项目(<span class="pk fk">员工编号</span>, <span class="pk fk">项目编号</span>, 工作时间比)</p>
+        <p>外码：员工.部门编号 → 部门.部门编号；部门.经理员工编号 → 员工.员工编号；实习生.部门编号 → 部门.部门编号；实习生.项目编号 → 项目.项目编号；项目.负责人员工编号 → 员工.员工编号。</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

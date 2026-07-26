@@ -1079,8 +1079,8 @@ button.setting-line:hover {
   border-radius: 999px;
   background:
     repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0 4px, transparent 4px 9px),
-    linear-gradient(180deg, #ff68e8 0%, #38dcff 46%, #2872ff 100%);
-  box-shadow: 0 0 16px rgba(83, 211, 255, 0.24);
+    linear-gradient(180deg, #d6a866 0%, #85a992 46%, #5f9994 100%);
+  box-shadow: 0 0 16px rgba(95, 153, 148, 0.20);
   animation: meter-float 1.9s ease-in-out infinite alternate;
 }
 
@@ -1165,8 +1165,8 @@ button.setting-line:hover {
 }
 
 .settings-button--primary {
-  background: linear-gradient(135deg, rgba(84, 147, 255, 0.95), rgba(193, 67, 238, 0.94));
-  box-shadow: 0 12px 24px rgba(96, 76, 225, 0.22);
+  background: linear-gradient(135deg, rgba(216, 168, 102, 0.94), rgba(95, 153, 148, 0.90));
+  box-shadow: 0 12px 24px rgba(95, 153, 148, 0.18);
 }
 
 .settings-button--ghost {
@@ -1258,6 +1258,268 @@ button.setting-line:hover {
   height: 15px;
   flex: none;
   color: #bd9dff;
+}
+
+:global(html[data-music-theme='浅色'] .settings-page){
+  color: #263f3d;
+}
+
+:global(html[data-music-theme='浅色'] .settings-heading h1){
+  color: #263f3d !important;
+  letter-spacing: 0 !important;
+}
+
+:global(html[data-music-theme='浅色'] .settings-heading p){
+  color: rgba(38, 63, 61, 0.62) !important;
+}
+
+:global(html[data-music-theme='浅色'] .settings-heading__chips span){
+  border: 1px solid rgba(255, 255, 255, 0.58) !important;
+  background: rgba(252, 254, 253, 0.48) !important;
+  color: rgba(75, 102, 98, 0.62) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.66),
+    0 8px 18px rgba(52, 86, 81, 0.06) !important;
+}
+
+:global(html[data-music-theme='浅色'] .settings-heading__chips strong){
+  color: #263f3d;
+}
+
+:global(html[data-music-theme='浅色'] .settings-dashboard),
+:global(html[data-music-theme='浅色'] .settings-lower-grid){
+  gap: 16px;
+}
+
+:global(html[data-music-theme='浅色'] .settings-dashboard){
+  margin-top: 18px;
+}
+
+:global(html[data-music-theme='浅色'] .settings-lower-grid){
+  margin-top: 16px;
+}
+
+:global(html[data-music-theme='浅色'] .account-strip),
+:global(html[data-music-theme='浅色'] .settings-card){
+  border-color: rgba(255, 255, 255, 0.62) !important;
+  background:
+    radial-gradient(circle at 16% 12%, rgba(255, 255, 255, 0.46), transparent 28%),
+    radial-gradient(circle at 88% 86%, rgba(95, 153, 148, 0.10), transparent 32%),
+    linear-gradient(180deg, rgba(252, 254, 253, 0.54), rgba(232, 244, 241, 0.34)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.68),
+    0 18px 44px rgba(52, 86, 81, 0.10) !important;
+  backdrop-filter: blur(16px) saturate(0.94);
+}
+
+:global(html[data-music-theme='浅色'] .account-strip::before),
+:global(html[data-music-theme='浅色'] .settings-card::before){
+  background:
+    radial-gradient(circle at 44% 12%, rgba(255, 255, 255, 0.34), transparent 34%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.14), transparent 20%, transparent 82%, rgba(255, 255, 255, 0.10)) !important;
+}
+
+:global(html[data-music-theme='浅色'] .settings-card){
+  padding: 18px;
+}
+
+:global(html[data-music-theme='浅色'] .account-strip__avatar){
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.48), transparent 38%),
+    linear-gradient(135deg, rgba(95, 153, 148, 0.72), rgba(145, 187, 181, 0.60)) !important;
+  color: #f7fbfa !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.64),
+    0 14px 28px rgba(52, 86, 81, 0.14) !important;
+}
+
+:global(html[data-music-theme='浅色'] .account-strip__avatar::after){
+  border-color: rgba(252, 254, 253, 0.82) !important;
+  background: #5f9994 !important;
+  color: #f7fbfa !important;
+}
+
+:global(html[data-music-theme='浅色'] .account-strip__content h2),
+:global(html[data-music-theme='浅色'] .card-heading h2),
+:global(html[data-music-theme='浅色'] .setting-line__copy strong),
+:global(html[data-music-theme='浅色'] .preset-note strong),
+:global(html[data-music-theme='浅色'] .cache-panel__head strong){
+  color: #263f3d !important;
+  letter-spacing: 0 !important;
+}
+
+:global(html[data-music-theme='浅色'] .account-strip__content p),
+:global(html[data-music-theme='浅色'] .setting-line__copy small),
+:global(html[data-music-theme='浅色'] .preset-note span),
+:global(html[data-music-theme='浅色'] .cache-panel small),
+:global(html[data-music-theme='浅色'] .cache-panel__head),
+:global(html[data-music-theme='浅色'] .hint-pill){
+  color: rgba(75, 102, 98, 0.62) !important;
+}
+
+:global(html[data-music-theme='浅色'] .sync-pill),
+:global(html[data-music-theme='浅色'] .beta-pill){
+  border: 1px solid rgba(95, 153, 148, 0.14) !important;
+  background: rgba(95, 153, 148, 0.12) !important;
+  color: #2f6f6a !important;
+}
+
+:global(html[data-music-theme='浅色'] .account-strip__arrow),
+:global(html[data-music-theme='浅色'] .line-arrow){
+  color: rgba(75, 102, 98, 0.42) !important;
+}
+
+:global(html[data-music-theme='浅色'] .card-heading__icon--pink),
+:global(html[data-music-theme='浅色'] .card-heading__icon--blue),
+:global(html[data-music-theme='浅色'] .card-heading__icon--violet),
+:global(html[data-music-theme='浅色'] .card-heading__icon--cyan){
+  color: #2f6f6a !important;
+  background:
+    radial-gradient(circle at 34% 18%, rgba(255, 255, 255, 0.66), transparent 48%),
+    rgba(225, 241, 238, 0.70) !important;
+}
+
+:global(html[data-music-theme='浅色'] .setting-line){
+  min-height: 46px;
+  padding: 12px 2px;
+  border: 0 !important;
+  border-top: 1px solid rgba(95, 153, 148, 0.10) !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #263f3d;
+}
+
+:global(html[data-music-theme='浅色'] .card-heading + .setting-line),
+:global(html[data-music-theme='浅色'] .card-heading + .cache-panel){
+  border-top: 0 !important;
+}
+
+:global(html[data-music-theme='浅色'] .setting-line + .setting-line),
+:global(html[data-music-theme='浅色'] .setting-line + .settings-button),
+:global(html[data-music-theme='浅色'] .cache-panel + .setting-line),
+:global(html[data-music-theme='浅色'] .hint-pill){
+  margin-top: 0;
+}
+
+:global(html[data-music-theme='浅色'] button.setting-line:hover){
+  transform: none;
+  background: rgba(95, 153, 148, 0.08) !important;
+  border-color: rgba(95, 153, 148, 0.12) !important;
+}
+
+:global(html[data-music-theme='浅色'] .settings-segment),
+:global(html[data-music-theme='浅色'] .preset-row){
+  border-color: rgba(95, 153, 148, 0.12) !important;
+  background: rgba(225, 241, 238, 0.56) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    0 8px 18px rgba(52, 86, 81, 0.05) !important;
+}
+
+:global(html[data-music-theme='浅色'] .preset-row){
+  padding: 4px;
+  border: 1px solid rgba(95, 153, 148, 0.12);
+  border-radius: 11px;
+}
+
+:global(html[data-music-theme='浅色'] .settings-segment button),
+:global(html[data-music-theme='浅色'] .preset-row button){
+  color: rgba(38, 63, 61, 0.58) !important;
+}
+
+:global(html[data-music-theme='浅色'] .settings-segment button:hover),
+:global(html[data-music-theme='浅色'] .preset-row button:hover){
+  color: #263f3d !important;
+  background: rgba(255, 255, 255, 0.34) !important;
+}
+
+:global(html[data-music-theme='浅色'] .settings-segment button.is-active),
+:global(html[data-music-theme='浅色'] .preset-row button.is-active){
+  background:
+    radial-gradient(circle at 32% 18%, rgba(255, 255, 255, 0.76), transparent 48%),
+    rgba(252, 254, 253, 0.86) !important;
+  color: #2f6f6a !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.86),
+    0 8px 18px rgba(52, 86, 81, 0.08) !important;
+}
+
+:global(html[data-music-theme='浅色'] .select-pill),
+:global(html[data-music-theme='浅色'] .mini-button){
+  border-color: rgba(95, 153, 148, 0.14) !important;
+  background: rgba(252, 254, 253, 0.62) !important;
+  color: rgba(38, 63, 61, 0.78) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.68) !important;
+}
+
+:global(html[data-music-theme='浅色'] .settings-button){
+  color: #f7fbfa !important;
+}
+
+:global(html[data-music-theme='浅色'] .settings-button--primary){
+  background: linear-gradient(135deg, rgba(95, 153, 148, 0.94), rgba(145, 187, 181, 0.84)) !important;
+  box-shadow: 0 10px 22px rgba(95, 153, 148, 0.18) !important;
+}
+
+:global(html[data-music-theme='浅色'] .settings-button--ghost){
+  border: 1px solid rgba(95, 153, 148, 0.14);
+  background: rgba(252, 254, 253, 0.56) !important;
+  color: rgba(38, 63, 61, 0.74) !important;
+}
+
+:global(html[data-music-theme='浅色'] .settings-button--danger){
+  background: linear-gradient(135deg, rgba(168, 95, 89, 0.92), rgba(190, 126, 112, 0.82)) !important;
+  box-shadow: 0 10px 22px rgba(168, 95, 89, 0.14) !important;
+}
+
+:global(html[data-music-theme='浅色'] .settings-switch){
+  background: rgba(95, 153, 148, 0.14) !important;
+  box-shadow: inset 0 0 0 1px rgba(95, 153, 148, 0.12) !important;
+}
+
+:global(html[data-music-theme='浅色'] .settings-switch::before),
+:global(html[data-music-theme='浅色'] .settings-range::-webkit-slider-thumb),
+:global(html[data-music-theme='浅色'] .settings-range::-moz-range-thumb){
+  background: #f7fbfa !important;
+  box-shadow: 0 0 0 4px rgba(95, 153, 148, 0.14) !important;
+}
+
+:global(html[data-music-theme='浅色'] .settings-switch.is-on),
+:global(html[data-music-theme='浅色'] .cache-panel__track span),
+:global(html[data-music-theme='浅色'] .equalizer__band span){
+  background: linear-gradient(180deg, #5f9994, #91bbb5) !important;
+}
+
+:global(html[data-music-theme='浅色'] .settings-range){
+  background:
+    linear-gradient(90deg, #5f9994 0%, #91bbb5 var(--settings-progress, 55%), rgba(95, 153, 148, 0.14) var(--settings-progress, 55%), rgba(95, 153, 148, 0.14) 100%) !important;
+}
+
+:global(html[data-music-theme='浅色'] .equalizer),
+:global(html[data-music-theme='浅色'] .cache-panel),
+:global(html[data-music-theme='浅色'] .preset-note),
+:global(html[data-music-theme='浅色'] .hint-pill){
+  border-color: rgba(255, 255, 255, 0.54) !important;
+  background:
+    radial-gradient(circle at 16% 12%, rgba(255, 255, 255, 0.36), transparent 30%),
+    rgba(252, 254, 253, 0.40) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    0 10px 24px rgba(52, 86, 81, 0.07) !important;
+}
+
+:global(html[data-music-theme='浅色'] .equalizer__band small){
+  color: rgba(75, 102, 98, 0.58);
+}
+
+:global(html[data-music-theme='浅色'] .preset-note svg),
+:global(html[data-music-theme='浅色'] .hint-pill svg){
+  color: #5f9994;
+}
+
+:global(html[data-music-theme='浅色'] .cache-panel__track){
+  background: rgba(95, 153, 148, 0.14);
 }
 
 @keyframes meter-float {

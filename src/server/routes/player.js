@@ -21,8 +21,12 @@ const downloadedAudioPaths = new Map()
 router.get('/api/player/song-url', createRouteHandler(async (req, res) => {
   const id = getRequiredQueryString(req, 'id', 'song id is required')
   const level = String(req.query.level ?? DEFAULT_SONG_LEVEL)
+  const strategy = String(req.query.strategy ?? 'preferred')
   const cookie = readAuthCookie(req)
-  const { song, sourceMode } = await resolveSongSource(id, level, { cookie })
+  const { song, sourceMode } = await resolveSongSource(id, level, {
+    cookie,
+    preferBrowser: strategy === 'browser',
+  })
 
   if (!song?.url) {
     throw new HttpError(404, '当前歌曲暂无可用音源')

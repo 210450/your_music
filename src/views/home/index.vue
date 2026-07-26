@@ -3,10 +3,6 @@
     <div v-if="loading" class="home__state home__state--loading">加载中...</div>
     <div v-else-if="error" class="home__state home__state--error">{{ error }}</div>
     <template v-else>
-      <div v-if="previewMessage" class="home__preview-note">
-        {{ previewMessage }}
-      </div>
-
       <div class="home__content" :inert="isStaticPreview || undefined">
         <BannerList :banners="homeData.banners" />
         <RecomendSongs :recommendedPlaylists="homeData.recommendedPlaylists" />
@@ -33,7 +29,6 @@ const INITIAL_SONG_LIMIT = 8
 
 const loading = ref(true)
 const error = ref('')
-const previewMessage = ref('')
 const homeData = ref<HomePageData>({
   banners: [],
   recommendedPlaylists: [],
@@ -42,18 +37,15 @@ const homeData = ref<HomePageData>({
 })
 const isStaticPreview = IS_STATIC_PREVIEW
 
-function applyJiangnanHomeData(message = '') {
+function applyJiangnanHomeData() {
   homeData.value = STATIC_HOME_PAGE_DATA
-  previewMessage.value = message
 }
 
 async function loadHomePage() {
   loading.value = true
   error.value = ''
-  previewMessage.value = ''
-
   if (IS_STATIC_PREVIEW) {
-    applyJiangnanHomeData('静态演示模式已载入江南乐府示例数据，搜索、登录、播放和评论等完整能力需要连接 API 服务。')
+    applyJiangnanHomeData()
     loading.value = false
     return
   }
@@ -67,7 +59,7 @@ async function loadHomePage() {
       banners: STATIC_HOME_PAGE_DATA.banners,
     }
   } catch (err) {
-    applyJiangnanHomeData('接口数据暂时不可用，已切换到江南乐府本地示例图片与内容。')
+    applyJiangnanHomeData()
     console.warn('Home page API fallback:', err)
   } finally {
     loading.value = false
@@ -112,7 +104,7 @@ onMounted(() => {
 .home__content {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 14px;
 }
 
 .home__preview-note {
@@ -133,6 +125,35 @@ onMounted(() => {
 
 .home__state--error {
   color: #ffd7e4;
+}
+
+:global(html[data-music-theme='浅色'] .home__state),
+:global(html[data-music-theme='浅色'] .home__empty) {
+  border-color: rgba(255, 255, 255, 0.62);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.34), transparent 20%),
+    radial-gradient(circle at 84% 16%, rgba(95, 153, 148, 0.08), transparent 24%),
+    rgba(252, 254, 253, 0.44);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.64),
+    0 14px 30px rgba(54, 93, 88, 0.08);
+  color: rgba(38, 63, 61, 0.72);
+}
+
+:global(html[data-music-theme='浅色'] .home__preview-note) {
+  border-color: rgba(255, 255, 255, 0.58);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.28), transparent 20%),
+    radial-gradient(circle at 88% 8%, rgba(95, 153, 148, 0.08), transparent 22%),
+    rgba(252, 254, 253, 0.38);
+  color: rgba(38, 63, 61, 0.70);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    0 10px 24px rgba(54, 93, 88, 0.06);
+}
+
+:global(html[data-music-theme='浅色'] .home__state--error) {
+  color: #a85f59;
 }
 
 .home--static-preview .home__content {

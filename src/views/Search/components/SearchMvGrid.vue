@@ -181,6 +181,46 @@ const emit = defineEmits<{
   flex: none;
 }
 
+:global(html[data-music-theme='浅色'] .search-mv-card__media){
+  border: 1px solid rgba(255, 255, 255, 0.58) !important;
+  background: rgba(252, 254, 253, 0.50) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.66),
+    0 12px 26px rgba(52, 86, 81, 0.12) !important;
+}
+
+:global(html[data-music-theme='浅色'] .search-mv-card:hover .search-mv-card__media),
+:global(html[data-music-theme='浅色'] .search-mv-card:focus-visible .search-mv-card__media){
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.76),
+    0 0 0 2px rgba(95, 153, 148, 0.14),
+    0 18px 34px rgba(52, 86, 81, 0.15) !important;
+  filter: saturate(0.9) brightness(1.03);
+}
+
+:global(html[data-music-theme='浅色'] .search-mv-card__cover){
+  filter: saturate(0.76) brightness(1.04) contrast(0.94);
+}
+
+:global(html[data-music-theme='浅色'] .search-mv-card__shade){
+  background:
+    linear-gradient(180deg, rgba(8, 20, 18, 0.02) 0%, rgba(8, 20, 18, 0.10) 40%, rgba(5, 16, 14, 0.66) 100%) !important;
+}
+
+:global(html[data-music-theme='浅色'] .search-mv-card__title){
+  color: rgba(255, 255, 255, 0.98) !important;
+}
+
+:global(html[data-music-theme='浅色'] .search-mv-card__artist){
+  color: rgba(238, 248, 246, 0.76) !important;
+}
+
+:global(html[data-music-theme='浅色'] .search-card-badge){
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  background: rgba(5, 18, 16, 0.50) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
 @media (max-width: 960px) {
   .search-mv-grid {
     grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));

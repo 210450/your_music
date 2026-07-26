@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { Compass, RefreshCw } from 'lucide-vue-next'
 import type { SongCommentSeed } from '@/api/comment'
 import type { MvPlaybackSeed } from '@/api/mv'
 import type { SearchMv, SearchSong } from '@/api/search'
+import { FRIENDLY_CONTENT_DISCOVER_LABEL, FRIENDLY_CONTENT_RETRY_LABEL } from '@/utils/friendlyError'
 import SongCommentsDialog from '@/components/comments/SongCommentsDialog.vue'
 import MvPlayerDialog from '@/views/Mv/components/MvPlayerDialog.vue'
 import SearchMvGrid from './components/SearchMvGrid.vue'
@@ -24,7 +26,9 @@ const {
   currentPage,
   currentTrackId,
   error,
+  errorDescription,
   formattedTotalCount,
+  goToDiscover,
   handleTrackSelect,
   hasKeyword,
   hasNextPage,
@@ -42,6 +46,7 @@ const {
   startIndex,
   switchSearchType,
   totalPages,
+  retrySearch,
   visibleItemCount,
 } = useSearchPage()
 
@@ -101,7 +106,20 @@ function handleSongComments(song: SearchSong) {
         在顶部固定搜索框输入关键词后，这里会展示 {{ activeTypeLabel }} 结果并支持分页。
       </div>
 
-      <div v-else-if="error" class="search-status search-status--error">{{ error }}</div>
+      <div v-else-if="error" class="search-status search-status--error">
+        <strong>{{ error }}</strong>
+        <span>{{ errorDescription }}</span>
+        <div class="search-status__actions">
+          <button class="search-status__button search-status__button--primary" type="button" @click="retrySearch">
+            <RefreshCw :size="14" :stroke-width="2" />
+            <span>{{ FRIENDLY_CONTENT_RETRY_LABEL }}</span>
+          </button>
+          <button class="search-status__button" type="button" @click="goToDiscover">
+            <Compass :size="14" :stroke-width="2" />
+            <span>{{ FRIENDLY_CONTENT_DISCOVER_LABEL }}</span>
+          </button>
+        </div>
+      </div>
       <div v-else-if="loading && !searchResult" class="search-status search-status--inline">
         正在搜索 {{ activeTypeLabel }}...
       </div>

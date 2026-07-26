@@ -183,9 +183,9 @@ const artistTitle = computed(() => trackArtists.value.map((artist) => artist.nam
   grid-template-columns: 38px minmax(0, 2.5fr) minmax(0, 1.65fr) minmax(0, 1.6fr) 74px 202px;
   align-items: center;
   gap: 14px;
-  min-height: 54px;
-  padding: 4px 18px;
-  border-radius: 12px;
+  min-height: 64px;
+  padding: 6px 20px;
+  border-radius: 16px;
   transition:
     background 180ms ease,
     border-color 180ms ease,
@@ -193,11 +193,11 @@ const artistTitle = computed(() => trackArtists.value.map((artist) => artist.nam
 }
 
 .history-row + .history-row {
-  margin-top: 3px;
+  margin-top: 2px;
 }
 
 .history-row:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(83, 145, 138, 0.07);
 }
 
 .history-row--active {
@@ -250,9 +250,9 @@ const artistTitle = computed(() => trackArtists.value.map((artist) => artist.nam
 .history-row__song {
   min-width: 0;
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr);
+  grid-template-columns: 42px minmax(0, 1fr);
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -262,9 +262,9 @@ const artistTitle = computed(() => trackArtists.value.map((artist) => artist.nam
 }
 
 .history-row__cover {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
   object-fit: cover;
   background: rgba(255, 255, 255, 0.08);
   box-shadow:
@@ -294,8 +294,8 @@ const artistTitle = computed(() => trackArtists.value.map((artist) => artist.nam
   text-overflow: ellipsis;
   white-space: nowrap;
   color: rgba(252, 249, 255, 0.92);
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 650;
 }
 
 .history-row__playing-dot {
@@ -393,6 +393,164 @@ const artistTitle = computed(() => trackArtists.value.map((artist) => artist.nam
 .history-row__icon svg {
   width: 14px;
   height: 14px;
+}
+
+:global(html[data-music-theme='浅色'] .local-page .history-row){
+  color: #263f3d !important;
+  border-bottom-color: rgba(95, 153, 148, 0.08) !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-page .history-row:hover){
+  background: rgba(95, 153, 148, 0.08) !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-page .history-row--active){
+  background:
+    linear-gradient(90deg, rgba(95, 153, 148, 0.16), rgba(255, 255, 255, 0.28)),
+    rgba(232, 244, 241, 0.40) !important;
+  box-shadow:
+    inset 3px 0 0 rgba(95, 153, 148, 0.56),
+    0 8px 18px rgba(52, 86, 81, 0.08) !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-page .history-row__index),
+:global(html[data-music-theme='浅色'] .local-page .history-row__artist),
+:global(html[data-music-theme='浅色'] .local-page .history-row__album),
+:global(html[data-music-theme='浅色'] .local-page .history-row__duration){
+  color: rgba(75, 102, 98, 0.58) !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-page .history-row__title){
+  color: #263f3d !important;
+  font-weight: 650;
+}
+
+:global(html[data-music-theme='浅色'] .local-page .history-row__cover){
+  background: rgba(252, 254, 253, 0.64) !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.62),
+    0 8px 18px rgba(52, 86, 81, 0.10) !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-page .history-row__cover--placeholder){
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.08)),
+    linear-gradient(135deg, rgba(95, 153, 148, 0.70), rgba(145, 187, 181, 0.66)) !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-page .history-row__artist-link:hover),
+:global(html[data-music-theme='浅色'] .local-page .history-row__artist-link:focus-visible),
+:global(html[data-music-theme='浅色'] .local-page .history-row__album-link:hover),
+:global(html[data-music-theme='浅色'] .local-page .history-row__album-link:focus-visible){
+  color: #2f6f6a !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-page .history-row__artist-separator){
+  color: rgba(75, 102, 98, 0.30) !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-page .history-row__icon){
+  background: rgba(252, 254, 253, 0.54) !important;
+  color: rgba(38, 63, 61, 0.62) !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-page .history-row__icon:hover){
+  background: rgba(95, 153, 148, 0.12) !important;
+  color: #2f6f6a !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-page .history-row__icon--favorite){
+  color: #a85f59 !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-page .history-row__equalizer){
+  color: #5f9994 !important;
+}
+
+:global(html[data-music-theme='浅色'] .local-page .history-row__equalizer span),
+:global(html[data-music-theme='浅色'] .local-page .history-row__playing-dot){
+  background: #5f9994 !important;
+  box-shadow: 0 0 12px rgba(95, 153, 148, 0.22) !important;
+}
+
+:global(html[data-music-theme='浅色'] .recent-page .history-row){
+  color: #244542 !important;
+  border-bottom-color: rgba(95, 153, 148, 0.08) !important;
+}
+
+:global(html[data-music-theme='浅色'] .recent-page .history-row:hover){
+  background: rgba(83, 145, 138, 0.09) !important;
+}
+
+:global(html[data-music-theme='浅色'] .recent-page .history-row--active){
+  background:
+    linear-gradient(90deg, rgba(83, 145, 138, 0.17), rgba(247, 251, 250, 0.74)),
+    rgba(232, 244, 241, 0.54) !important;
+  box-shadow:
+    inset 3px 0 0 rgba(68, 134, 128, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.86),
+    0 5px 14px rgba(52, 86, 81, 0.06) !important;
+}
+
+:global(html[data-music-theme='浅色'] .recent-page .history-row__index),
+:global(html[data-music-theme='浅色'] .recent-page .history-row__artist),
+:global(html[data-music-theme='浅色'] .recent-page .history-row__album),
+:global(html[data-music-theme='浅色'] .recent-page .history-row__duration){
+  color: rgba(45, 76, 72, 0.66) !important;
+}
+
+:global(html[data-music-theme='浅色'] .recent-page .history-row__title){
+  color: #203f3c !important;
+  font-weight: 700 !important;
+}
+
+:global(html[data-music-theme='浅色'] .recent-page .history-row__cover){
+  background: rgba(252, 254, 253, 0.82) !important;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.86),
+    0 7px 16px rgba(52, 86, 81, 0.10) !important;
+}
+
+:global(html[data-music-theme='浅色'] .recent-page .history-row__cover--placeholder){
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.08)),
+    linear-gradient(135deg, rgba(95, 153, 148, 0.70), rgba(145, 187, 181, 0.66));
+}
+
+:global(html[data-music-theme='浅色'] .recent-page .history-row__artist-link:hover),
+:global(html[data-music-theme='浅色'] .recent-page .history-row__artist-link:focus-visible),
+:global(html[data-music-theme='浅色'] .recent-page .history-row__album-link:hover),
+:global(html[data-music-theme='浅色'] .recent-page .history-row__album-link:focus-visible){
+  color: #286d67 !important;
+}
+
+:global(html[data-music-theme='浅色'] .recent-page .history-row__artist-separator){
+  color: rgba(45, 76, 72, 0.30) !important;
+}
+
+:global(html[data-music-theme='浅色'] .recent-page .history-row__icon){
+  background: rgba(248, 252, 251, 0.76) !important;
+  color: rgba(36, 78, 73, 0.68) !important;
+  box-shadow: inset 0 0 0 1px rgba(77, 132, 126, 0.06);
+}
+
+:global(html[data-music-theme='浅色'] .recent-page .history-row__icon:hover){
+  background: rgba(83, 145, 138, 0.14) !important;
+  color: #286d67 !important;
+}
+
+:global(html[data-music-theme='浅色'] .recent-page .history-row__icon--favorite){
+  color: #a85f59 !important;
+}
+
+:global(html[data-music-theme='浅色'] .recent-page .history-row__equalizer){
+  color: #4d918b !important;
+}
+
+:global(html[data-music-theme='浅色'] .recent-page .history-row__equalizer span),
+:global(html[data-music-theme='浅色'] .recent-page .history-row__playing-dot){
+  background: #4d918b !important;
+  box-shadow: 0 0 10px rgba(77, 145, 139, 0.24) !important;
 }
 
 @keyframes equalizer {

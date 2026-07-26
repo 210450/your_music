@@ -1,0 +1,1266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Your Music 前端知识全景学习手册</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --paper: rgba(255, 255, 255, 0.9);
+      --paper-strong: #ffffff;
+      --ink: #17332f;
+      --ink-soft: #4f6762;
+      --ink-faint: #748781;
+      --line: rgba(31, 85, 76, 0.14);
+      --line-strong: rgba(31, 85, 76, 0.25);
+      --accent: #287f73;
+      --accent-strong: #17675e;
+      --accent-soft: #e2f2ee;
+      --warm: #9b6b25;
+      --warm-soft: #fff4dd;
+      --danger: #a14949;
+      --danger-soft: #fff0f0;
+      --code: #102b27;
+      --code-ink: #dcf3ed;
+      --shadow: 0 18px 48px rgba(27, 66, 59, 0.1);
+      --radius: 18px;
+      --sidebar: 286px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #071613;
+      --paper: rgba(16, 38, 33, 0.9);
+      --paper-strong: #112b25;
+      --ink: #edf7f3;
+      --ink-soft: #bdd0ca;
+      --ink-faint: #91a8a1;
+      --line: rgba(218, 238, 231, 0.13);
+      --line-strong: rgba(218, 238, 231, 0.24);
+      --accent: #79c8ba;
+      --accent-strong: #a5e1d5;
+      --accent-soft: #173f37;
+      --warm: #e1bb78;
+      --warm-soft: #3a2e18;
+      --danger: #ffb4b4;
+      --danger-soft: #432525;
+      --code: #06110f;
+      --code-ink: #d7eee8;
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(circle at 82% 4%, rgba(70, 155, 139, 0.13), transparent 26rem),
+        radial-gradient(circle at 8% 82%, rgba(190, 152, 82, 0.1), transparent 28rem),
+        var(--bg);
+      color: var(--ink);
+      font: 15px/1.76 Inter, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    a { color: inherit; }
+    button, input { font: inherit; }
+    code, pre { font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; }
+    code {
+      padding: 0.14em 0.42em;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 0.91em;
+      overflow-wrap: anywhere;
+    }
+
+    .progress {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      height: 3px;
+      background: transparent;
+    }
+
+    .progress > span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--warm));
+    }
+
+    .page { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); min-height: 100vh; }
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 26px 20px;
+      overflow: auto;
+      border-right: 1px solid var(--line);
+      background: color-mix(in srgb, var(--paper-strong) 88%, transparent);
+      backdrop-filter: blur(20px);
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+    .brand__mark {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, var(--accent), var(--accent-strong));
+      color: white;
+      box-shadow: 0 10px 24px rgba(40, 127, 115, 0.22);
+      font-weight: 800;
+    }
+    .brand strong { display: block; font-size: 16px; }
+    .brand small { color: var(--ink-faint); }
+
+    .doc-search {
+      width: 100%;
+      margin: 0 0 18px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      outline: none;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .doc-search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+    .search-status { display: block; min-height: 1.5em; margin: -12px 2px 12px; color: var(--ink-faint); font-size: 11px; }
+    .nav-title { margin: 18px 10px 7px; color: var(--ink-faint); font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+    .toc { display: grid; gap: 3px; }
+    .toc a {
+      padding: 7px 10px;
+      border-radius: 9px;
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .toc a:hover, .toc a.is-active { background: var(--accent-soft); color: var(--accent-strong); }
+    .side-actions { display: flex; gap: 8px; margin-top: 22px; }
+    .mini-button {
+      flex: 1;
+      padding: 8px 9px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--paper);
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+    .mini-button:hover { border-color: var(--accent); color: var(--accent-strong); }
+
+    main { width: min(1240px, 100%); margin-inline: auto; padding: 42px clamp(24px, 4vw, 64px) 96px; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 390px;
+      padding: clamp(34px, 6vw, 72px);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(255, 255, 255, 0.2), transparent 24%),
+        linear-gradient(135deg, #164f47, #0b2924 70%);
+      color: #eefaf6;
+      box-shadow: var(--shadow);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      right: -110px;
+      bottom: -170px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 50%;
+      box-shadow: 0 0 0 44px rgba(255,255,255,.025), 0 0 0 90px rgba(255,255,255,.018);
+    }
+    .eyebrow { color: #9bd5c8; font-size: 12px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+    h1 { max-width: 900px; margin: 18px 0 14px; font-size: clamp(35px, 6vw, 68px); line-height: 1.08; letter-spacing: -0.04em; }
+    .hero__lead { max-width: 800px; margin: 0; color: rgba(236, 248, 244, 0.78); font-size: clamp(16px, 2vw, 20px); }
+    .hero__meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .hero__meta span { padding: 7px 11px; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; background: rgba(255,255,255,.06); font-size: 12px; }
+
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 18px 0 50px; }
+    .metric { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: 0 8px 26px rgba(26,70,62,.05); }
+    .metric strong { display: block; color: var(--accent-strong); font-size: 28px; line-height: 1.15; }
+    .metric span { color: var(--ink-faint); font-size: 12px; }
+
+    .chapter { margin-top: 64px; }
+    .chapter[hidden], .module[hidden] { display: none !important; }
+    .chapter-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; margin-bottom: 22px; }
+    .chapter-no { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: var(--accent-soft); color: var(--accent-strong); font-weight: 900; }
+    h2 { margin: 0; font-size: clamp(26px, 4vw, 38px); line-height: 1.2; letter-spacing: -0.025em; }
+    .chapter-head p { margin: 7px 0 0; color: var(--ink-soft); }
+    h3 { margin: 0 0 10px; font-size: 19px; line-height: 1.35; }
+    h4 { margin: 18px 0 6px; font-size: 15px; }
+    p { margin: 8px 0; }
+    ul, ol { margin: 8px 0 8px 1.25em; padding: 0; }
+    li + li { margin-top: 5px; }
+
+    .grid-2, .grid-3, .grid-4 { display: grid; gap: 14px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .card, .module {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--paper);
+      box-shadow: 0 10px 30px rgba(27, 66, 59, 0.055);
+    }
+    .card { padding: 22px; }
+    .card p, .card li, .module p, .module li { color: var(--ink-soft); }
+    .module { margin-top: 14px; overflow: clip; }
+    .module > summary { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 22px; cursor: pointer; list-style: none; }
+    .module > summary::-webkit-details-marker { display: none; }
+    .module > summary::after { content: "+"; color: var(--accent); font-size: 22px; }
+    .module[open] > summary::after { content: "−"; }
+    .module-title { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; font-weight: 800; }
+    .module-body { padding: 0 22px 22px; border-top: 1px solid var(--line); }
+    .module-body > *:first-child { margin-top: 18px; }
+    .source { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); font: 11px/1.5 "Cascadia Code", monospace; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .tag { padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-soft); background: var(--paper-strong); font-size: 11px; }
+    .tag--hot { border-color: color-mix(in srgb, var(--warm) 35%, transparent); background: var(--warm-soft); color: var(--warm); }
+
+    .callout { margin: 16px 0; padding: 15px 17px; border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; background: var(--accent-soft); color: var(--ink-soft); }
+    .callout strong { color: var(--accent-strong); }
+    .callout--warm { border-color: var(--warm); background: var(--warm-soft); }
+    .callout--warm strong { color: var(--warm); }
+    .callout--danger { border-color: var(--danger); background: var(--danger-soft); }
+    .callout--danger strong { color: var(--danger); }
+    .evidence { margin: 12px 0; padding: 12px 14px; border: 1px dashed var(--line-strong); border-radius: 11px; background: color-mix(in srgb, var(--paper-strong) 76%, transparent); color: var(--ink-faint); font-size: 12px; }
+    .evidence strong { color: var(--ink-soft); }
+
+    pre { margin: 14px 0; padding: 17px; overflow: auto; border-radius: 14px; background: var(--code); color: var(--code-ink); font-size: 12.5px; line-height: 1.65; }
+    pre code { padding: 0; background: transparent; color: inherit; }
+    .table-wrap { margin: 15px 0; overflow: auto; border: 1px solid var(--line); border-radius: 14px; }
+    table { width: 100%; min-width: 720px; border-collapse: collapse; background: var(--paper); }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--accent-soft); color: var(--accent-strong); font-size: 12px; }
+    td { color: var(--ink-soft); }
+    tr:last-child td { border-bottom: 0; }
+
+    .flow { display: grid; grid-template-columns: repeat(6, minmax(120px, 1fr)); gap: 8px; margin: 20px 0; overflow-x: auto; }
+    .flow-step { position: relative; min-width: 120px; padding: 16px 13px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); text-align: center; }
+    .flow-step:not(:last-child)::after { content: "→"; position: absolute; z-index: 2; right: -12px; top: 50%; transform: translateY(-50%); color: var(--accent); font-weight: 900; }
+    .flow-step strong { display: block; color: var(--accent-strong); font-size: 13px; }
+    .flow-step small { color: var(--ink-faint); }
+    .level { display: flex; gap: 12px; align-items: stretch; margin: 9px 0; }
+    .level__label { flex: 0 0 118px; display: grid; place-items: center; padding: 12px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-strong); font-weight: 800; }
+    .level__content { flex: 1; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink-soft); }
+    .level__arrow { text-align: center; color: var(--accent); font-weight: 900; }
+
+    .checklist { display: grid; gap: 8px; list-style: none; margin-left: 0; }
+    .checklist li { position: relative; padding-left: 28px; }
+    .checklist li::before { content: "✓"; position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 6px; background: var(--accent-soft); color: var(--accent-strong); font-size: 11px; font-weight: 900; }
+    .footnote { margin-top: 50px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--ink-faint); font-size: 12px; }
+    mark.search-hit { padding: 0 2px; border-radius: 3px; background: #ffe38a; color: #392b00; }
+
+    @media (max-width: 1040px) {
+      :root { --sidebar: 240px; }
+      .metrics, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 780px) {
+      .page { display: block; }
+      .sidebar { position: relative; width: 100%; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      .toc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      main { padding: 24px 16px 70px; }
+      .hero { min-height: 0; padding: 36px 24px; border-radius: 22px; }
+      .metrics, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .chapter { margin-top: 48px; }
+      .level { display: block; }
+      .level__label { margin-bottom: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+    @media print {
+      :root { --bg: white; --paper: white; --paper-strong: white; --ink: #111; --ink-soft: #333; --ink-faint: #555; --line: #ccc; }
+      body { background: white; font-size: 11px; }
+      .sidebar, .progress, .side-actions { display: none !important; }
+      .page { display: block; }
+      main { width: 100%; padding: 0; }
+      .hero { min-height: 0; padding: 28px; color: white; print-color-adjust: exact; }
+      .chapter { break-before: page; margin-top: 24px; }
+      .module { break-inside: avoid; }
+      .module > summary::after { display: none; }
+      .module-body { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"><span id="reading-progress"></span></div>
+  <div class="page">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand__mark">YM</span>
+        <div><strong>前端学习手册</strong><small>Your Music · 源码版</small></div>
+      </div>
+      <label>
+        <span class="nav-title">全文筛选</span>
+        <input id="doc-search" class="doc-search" type="search" placeholder="输入 Vue、播放器、SSE…" aria-describedby="doc-search-status" />
+      </label>
+      <small id="doc-search-status" class="search-status" aria-live="polite">16 个章节 · 45 个折叠知识模块</small>
+      <nav class="toc" aria-label="文档目录">
+        <a href="#reading">00 阅读说明</a>
+        <a href="#architecture">01 全景架构</a>
+        <a href="#engineering">02 工程化基础</a>
+        <a href="#vue-core">03 Vue 核心知识</a>
+        <a href="#routing">04 路由与布局</a>
+        <a href="#data-layer">05 数据请求层</a>
+        <a href="#stores">06 Pinia 状态系统</a>
+        <a href="#content-pages">07 内容页面</a>
+        <a href="#media">08 播放与媒体</a>
+        <a href="#auth-library">09 登录与音乐库</a>
+        <a href="#assistant">10 AI 助手</a>
+        <a href="#ui-css">11 UI、CSS 与无障碍</a>
+        <a href="#typescript">12 TypeScript 与工具</a>
+        <a href="#flows">13 端到端流程</a>
+        <a href="#roadmap">14 风险与学习路线</a>
+        <a href="#index">15 源码索引</a>
+      </nav>
+      <div class="side-actions">
+        <button id="theme-toggle" class="mini-button" type="button" aria-pressed="false">切换深色</button>
+        <button class="mini-button" type="button" onclick="window.print()">打印 / PDF</button>
+      </div>
+    </aside>
+
+    <main>
+      <header class="hero">
+        <div class="eyebrow">SOURCE-BASED FRONTEND LEARNING ATLAS</div>
+        <h1>Your Music<br />前端知识全景学习手册</h1>
+        <p class="hero__lead">以当前工作区源码为证据，逐模块解释 Vue 3、TypeScript、Pinia、路由、Axios、原生媒体 API、SSE、浏览器存储、响应式设计与可访问性是如何协作成一个音乐客户端的。</p>
+        <div class="hero__meta">
+          <span>分析日期：2026-07-13</span>
+          <span>范围：src 中的前端代码</span>
+          <span>版本：当前工作区（含未提交修改）</span>
+          <span>文档：单文件、离线可读</span>
+        </div>
+      </header>
+
+      <section class="metrics" aria-label="项目统计">
+        <div class="metric"><strong>43</strong><span>个 Vue 单文件组件</span></div>
+        <div class="metric"><strong>13</strong><span>个页面视图目录</span></div>
+        <div class="metric"><strong>5</strong><span>个核心 Pinia Store</span></div>
+        <div class="metric"><strong>30k+</strong><span>前端代码行（含样式）</span></div>
+      </section>
+
+      <section id="reading" class="chapter searchable">
+        <div class="chapter-head"><span class="chapter-no">00</span><div><h2>先这样读：事实、推断与学习重点</h2><p>这不是依赖清单，而是一份按真实数据流组织的源码教材。</p></div></div>
+        <div class="grid-3">
+          <article class="card"><h3>已确认事实</h3><p>来自当前文件的导入、类型、状态、事件、模板与样式。每个重点都给出源码路径和行号，便于回到项目验证。</p></article>
+          <article class="card"><h3>教学性解释</h3><p>“为什么这样写”“适合解决什么问题”“常见坑是什么”属于基于源码的教学归纳，不代表原作者的正式设计文档。</p></article>
+          <article class="card"><h3>范围边界</h3><p>重点是 <code>src</code> 下的 Vue 前端。<code>src/server</code> 与 <code>api-enhanced</code> 只在解释浏览器与后端边界时出现，不展开后端实现。</p></article>
+        </div>
+        <div class="callout"><strong>推荐顺序：</strong>新手先读“全景架构 → Vue 核心 → 路由 → 内容页面”；有 Vue 基础后重点读“状态系统 → 播放器 → AI 助手 → 端到端流程”。</div>
+      </section>
+
+      <section id="architecture" class="chapter searchable">
+        <div class="chapter-head"><span class="chapter-no">01</span><div><h2>全景架构：六层前端模型</h2><p>项目的关键不是某一个组件，而是稳定的数据结构在各层之间流动。</p></div></div>
+
+        <div class="level"><div class="level__label">1 · 工程入口</div><div class="level__content"><code>main.ts</code> 创建 Vue 应用并安装 Pinia、Router；<code>App.vue</code> 初始化设置 Store 后只渲染 <code>RouterView</code>。</div></div>
+        <div class="level__arrow">↓</div>
+        <div class="level"><div class="level__label">2 · 导航外壳</div><div class="level__content"><code>router/index.ts</code> 决定页面映射与鉴权；<code>MainLayout.vue</code> 让侧栏、全局搜索、底部播放器、登录框、AI 面板跨页面常驻。</div></div>
+        <div class="level__arrow">↓</div>
+        <div class="level"><div class="level__label">3 · 页面与组件</div><div class="level__content">13 组 views 负责页面编排，通用 components 负责搜索建议、评论、播放器、登录和歌曲操作。页面通过 props / emits / v-model 组合组件。</div></div>
+        <div class="level__arrow">↓</div>
+        <div class="level"><div class="level__label">4 · 状态与领域</div><div class="level__content">player、auth、musicLibrary、assistant、settings 五个 Store 保存跨页面状态，并承载播放、轮询、下载队列、流式对话和持久化等领域逻辑。</div></div>
+        <div class="level__arrow">↓</div>
+        <div class="level"><div class="level__label">5 · API 与适配</div><div class="level__content"><code>src/api/*</code> 定义领域类型和请求函数；<code>utils/request.ts</code> 统一 URL、Cookie、JSON、业务包裹与错误；<code>playerTrack.ts</code> 等适配页面数据。</div></div>
+        <div class="level__arrow">↓</div>
+        <div class="level"><div class="level__label">6 · 浏览器 / 服务</div><div class="level__content">浏览器提供 Audio、Video、localStorage、IntersectionObserver、Clipboard、ReadableStream；Express 中间层统一代理网易云与 AI 接口。</div></div>
+
+        <div class="flow" aria-label="典型数据流">
+          <div class="flow-step"><strong>用户操作</strong><small>点击歌曲</small></div>
+          <div class="flow-step"><strong>页面适配</strong><small>buildPlayerTrack</small></div>
+          <div class="flow-step"><strong>Store Action</strong><small>playQueue</small></div>
+          <div class="flow-step"><strong>API</strong><small>解析播放源</small></div>
+          <div class="flow-step"><strong>Audio</strong><small>事件驱动状态</small></div>
+          <div class="flow-step"><strong>全局 UI</strong><small>进度与歌词同步</small></div>
+        </div>
+
+        <div class="table-wrap"><table>
+          <thead><tr><th>目录</th><th>职责</th><th>主要知识点</th><th>不要混淆</th></tr></thead>
+          <tbody>
+            <tr><td><code>src/views</code></td><td>路由页面与页面级业务编排</td><td>组合式 API、异步状态、列表/分页、路由驱动</td><td>不是所有逻辑都应留在页面，大逻辑可抽 composable / store</td></tr>
+            <tr><td><code>src/components</code></td><td>跨页面或局部可复用 UI</td><td>props、emits、v-model、slot、Teleport、可访问性</td><td>展示组件不应反向知道所有页面细节</td></tr>
+            <tr><td><code>src/stores</code></td><td>跨组件状态与领域动作</td><td>Pinia setup store、computed、watch、持久化</td><td>Store 不是“所有变量的垃圾桶”</td></tr>
+            <tr><td><code>src/api</code></td><td>前端领域接口与 DTO 类型</td><td>泛型请求、接口建模、查询参数</td><td>API 返回结构不一定等于 UI / Store 模型</td></tr>
+            <tr><td><code>src/utils</code></td><td>纯函数、适配器、解析器、时序工具</td><td>正则、泛型、type guard、debounce/throttle</td><td>纯工具尽量不要偷偷依赖组件状态</td></tr>
+          </tbody>
+        </table></div>
+        <div class="evidence"><strong>源码依据：</strong><code>src/main.ts:1-9</code>、<code>src/App.vue:1-8</code>、<code>src/router/index.ts:6-115</code>、<code>src/layout/MainLayout.vue:37-89</code>。</div>
+      </section>
+
+      <section id="engineering" class="chapter searchable">
+        <div class="chapter-head"><span class="chapter-no">02</span><div><h2>工程化基础：Vite、TypeScript 与多运行模式</h2><p>这一层决定源码如何开发、检查、打包和部署。</p></div></div>
+
+        <div class="grid-2">
+          <article class="card"><h3>Vue 3 + Vite 7</h3><p><code>@vitejs/plugin-vue</code> 编译 SFC；别名 <code>@</code> 指向 <code>src</code>。Vite 插件在 dev / preview 时把 Express 应用挂到同一服务，前端可以直接请求 <code>/api</code>。</p><div class="tags"><span class="tag">ESM</span><span class="tag">SFC</span><span class="tag">HMR</span><span class="tag">Vite Plugin Hook</span></div><div class="evidence"><code>vite.config.ts:7-32</code></div></article>
+          <article class="card"><h3>TypeScript 6 的约束</h3><p><code>noEmit</code> 让 tsc 只做检查，产物由 Vite 生成；<code>noUnusedLocals</code>、<code>noUnusedParameters</code>、<code>noFallthroughCasesInSwitch</code> 提前暴露低级错误；<code>moduleResolution: bundler</code> 贴合 Vite。</p><div class="tags"><span class="tag">静态检查</span><span class="tag">Path Alias</span><span class="tag">DOM 类型</span></div><div class="evidence"><code>tsconfig.json:2-25</code></div></article>
+          <article class="card"><h3>三种运行语境</h3><p>普通部署使用 History；GitHub Pages 构建使用 Hash History 和仓库子路径；Pages 又未配置 API 时进入静态预览，首页用 mock，依赖后端的请求给出明确提示。</p><div class="tags"><span class="tag">History / Hash</span><span class="tag">import.meta.env</span><span class="tag">Graceful Degradation</span></div><div class="evidence"><code>src/config/runtime.ts:1-8</code>、<code>src/router/index.ts:85-87</code>、<code>src/views/home/index.vue:44-66</code></div></article>
+          <article class="card"><h3>构建与检查链</h3><p><code>npm run build</code> 先 tsc 后 Vite；<code>npm test</code> 又会先构建，再运行 Node 健康检查。根项目暂未配置 ESLint、Prettier、Vitest 或组件测试，这是后续工程化可补的部分。</p><div class="tags"><span class="tag">Build Gate</span><span class="tag">Node Test Runner</span><span class="tag tag--hot">测试缺口</span></div><div class="evidence"><code>package.json:scripts</code>、<code>scripts/project-health.test.mjs</code></div></article>
+        </div>
+
+        <details class="module searchable" open><summary><span class="module-title">入口初始化为什么刻意很薄 <span class="source">main.ts / App.vue</span></span></summary><div class="module-body">
+          <p><code>createApp(App)</code> → <code>app.use(createPinia())</code> → <code>app.use(router)</code> → <code>mount('#app')</code> 是标准 Vue 应用启动顺序。<code>App.vue</code> 没有承载页面 UI，只在 setup 中调用设置 Store，让主题、动态背景和字体缩放在首屏路由渲染前生效。</p>
+          <ul><li><strong>插件机制：</strong><code>app.use</code> 把全局能力注入组件树。</li><li><strong>副作用初始化：</strong>调用 Store 触发其 immediate watch，将设置写到 <code>document.documentElement</code>。</li><li><strong>职责最小化：</strong>路由页面由 <code>RouterView</code> 控制，根组件不重复做布局判断。</li></ul>
+          <pre><code>createApp(App)
+  .use(createPinia())
+  .use(router)
+  .mount('#app')</code></pre>
+          <div class="callout--warm callout"><strong>学习提醒：</strong>“入口薄”不等于没有初始化。应把主题、鉴权、监控等全局副作用放到职责明确的位置，并确保不会在每个页面重复执行。</div>
+        </div></details>
+      </section>
+
+      <section id="vue-core" class="chapter searchable">
+        <div class="chapter-head"><span class="chapter-no">03</span><div><h2>Vue 3 核心知识在项目里的落点</h2><p>从响应式原语到组件通信，都能在真实业务中找到完整例子。</p></div></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>知识点</th><th>项目中的真实用途</th><th>代表源码</th><th>学习判断</th></tr></thead>
+          <tbody>
+            <tr><td><code>ref</code></td><td>加载态、错误、当前列表、弹层开关、DOM 引用</td><td>几乎所有 view / store</td><td>单一可变值和对象引用的基础</td></tr>
+            <tr><td><code>computed</code></td><td>进度百分比、分页总数、过滤后的歌曲、主题派生值</td><td><code>player.ts:60-123</code>、<code>useSearchPage.ts:48-94</code></td><td>只描述“由已有状态推导”，避免在其中写副作用</td></tr>
+            <tr><td><code>watch</code></td><td>路由变化触发请求、弹层滚动锁定、用户切换加载隔离数据、设置持久化</td><td><code>useSearchPage.ts:264-281</code>、<code>settings.ts:299-300</code></td><td>适合响应变化并执行副作用</td></tr>
+            <tr><td>生命周期</td><td>首屏加载、事件监听清理、Observer 断开、定时器取消</td><td><code>HomeDiscover/index.vue</code>、<code>PlayerBar.vue:212-221</code></td><td>注册与清理必须成对</td></tr>
+            <tr><td><code>nextTick</code></td><td>DOM 更新后滚到底部、激活歌词居中、重建无限滚动观察</td><td><code>AiAssistantPanel.vue:143-148</code>、<code>PlayerDetailDialog.vue:343-349</code></td><td>它等待 Vue DOM flush，不等于任意延时</td></tr>
+            <tr><td><code>storeToRefs</code></td><td>解构 Pinia 响应式状态但不丢失响应性</td><td><code>MainLayout.vue:20-21</code>、大量页面</td><td>Store 方法直接解构可用，响应式 state/getter 用 storeToRefs</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="grid-2">
+          <article class="card"><h3>Props：父向子传递稳定契约</h3><p><code>SearchToolbar</code> 接收当前类型、页码、总页数与按钮可用状态；<code>CommentsPanel</code> 用 <code>withDefaults</code> 为可选 props 提供默认值。类型化 props 让模板错误在构建期暴露。</p><div class="evidence"><code>SearchToolbar.vue:8-19</code>、<code>CommentsPanel.vue:6-24</code></div></article>
+          <article class="card"><h3>Emits：子向父报告意图</h3><p>展示组件不直接改路由或请求，而是发出 <code>switch-type</code>、<code>change-page</code>、<code>load-more</code> 等语义事件。这样组件更易复用和测试。</p><div class="evidence"><code>SearchToolbar.vue:21-25</code>、<code>SongRowActions.vue:12-20</code></div></article>
+          <article class="card"><h3>v-model：双向开关的标准协议</h3><p><code>MvPlayerDialog</code> 接收 <code>modelValue</code> 并发出 <code>update:modelValue</code>；父页写 <code>v-model="playerVisible"</code>，把弹层显示状态和内部关闭动作连起来。</p><div class="evidence"><code>MvPlayerDialog.vue:25-32,136-138</code>、<code>Search/index.vue:151-152</code></div></article>
+          <article class="card"><h3>Composable：复用“状态 + 行为”</h3><p><code>useSearchPage</code> 不是普通工具函数，而是组合了路由、Store、响应式状态、请求和行为的页面状态容器。<code>Search/index.vue</code> 因而只负责页面装配。</p><div class="evidence"><code>useSearchPage.ts:33-314</code>、<code>Search/index.vue:17-84</code></div></article>
+        </div>
+
+        <details class="module searchable" open><summary><span class="module-title">条件渲染、列表渲染与状态穷举 <span class="source">views / components</span></span></summary><div class="module-body">
+          <p>多数页面遵循 <code>loading → error → empty → content</code> 的互斥分支。例如搜索页用 <code>v-if / v-else-if / v-else</code> 明确覆盖无关键词、错误、首屏加载、空结果和有结果状态；结果内部再根据判别联合的 <code>type</code> 选择歌曲表格、歌单网格或 MV 网格。</p>
+          <ul><li><strong>好处：</strong>模板状态互斥，减少“加载层和错误层同时出现”。</li><li><strong>列表 key：</strong>歌曲通常用稳定 id；歌手回退到 <code>id/name + index</code>。</li><li><strong>事件修饰符：</strong><code>@submit.prevent</code> 阻止表单刷新；<code>@click.stop</code> 防止行内按钮触发整行播放；<code>@mousedown.prevent</code> 避免建议点击前输入框失焦。</li></ul>
+          <div class="evidence"><code>Search/index.vue:105-148</code>、<code>SearchSuggestionPanel.vue:82-107</code>、<code>SongRowActions.vue:20-79</code></div>
+        </div></details>
+
+        <details class="module searchable"><summary><span class="module-title">Teleport 与 Transition：弹层和动效 <span class="source">AuthDialog / PlayerDetail / MvPlayerDialog</span></span></summary><div class="module-body">
+          <p>对话框需要脱离父级 overflow 和 stacking context，项目用 Teleport 将弹层放到 body；显示隐藏使用 Transition。逻辑层同时处理 Esc 关闭、body 滚动锁定和卸载清理。</p>
+          <ul><li><strong>Teleport 解决布局问题，</strong>不是状态管理。</li><li><strong>Transition 只描述进入/离开阶段，</strong>真正是否渲染仍由 v-if / modelValue 决定。</li><li><strong>滚动锁定要保存旧值，</strong>否则关闭一个弹层可能破坏页面原有 overflow。</li></ul>
+          <div class="evidence"><code>AuthDialog.vue:164-195</code>、<code>PlayerDetailDialog.vue:303-363</code>、<code>MvPlayerDialog.vue:419-475</code></div>
+        </div></details>
+      </section>
+
+      <section id="routing" class="chapter searchable">
+        <div class="chapter-head"><span class="chapter-no">04</span><div><h2>Vue Router：页面映射、懒加载、URL 状态与鉴权</h2><p>项目既把路由当导航工具，也把它当可分享、可回放的页面状态。</p></div></div>
+        <div class="grid-2">
+          <article class="card"><h3>嵌套路由保留全局外壳</h3><p><code>/home</code> 使用 <code>MainLayout</code>，其子路由在内部 <code>RouterView</code> 切换。侧栏、搜索、播放器不会随页面销毁，音乐播放可以持续。</p><div class="evidence"><code>router/index.ts:15-82</code>、<code>MainLayout.vue:56-89</code></div></article>
+          <article class="card"><h3>路由级代码分割</h3><p>每个页面通过 <code>() =&gt; import(...)</code> 懒加载，Vite 会生成异步 chunk。用户进入某页时才下载对应代码，降低首屏负担。</p><div class="evidence"><code>router/index.ts:12-79</code></div></article>
+          <article class="card"><h3>动态参数驱动详情页</h3><p><code>/playlist/:id</code>、<code>/artist/:id</code>、<code>/album/:id</code> 从 <code>route.params</code> 计算 id，再用 immediate watch 加载；同组件内切 id 也能刷新。</p><div class="evidence"><code>Artist/index.vue:44-52,316-329</code>、<code>Album/index.vue:38-46,285-298</code></div></article>
+          <article class="card"><h3>搜索 URL 是单一数据源</h3><p><code>q</code>、<code>type</code>、<code>page</code> 全由路由 query 表达。搜索框、Tab 与分页只改 URL；watch 统一读取 URL 并请求，刷新/后退/分享仍保持页面状态。</p><div class="evidence"><code>Search/utils.ts:17-85</code>、<code>useSearchPage.ts:264-281</code></div></article>
+        </div>
+
+        <details class="module searchable" open><summary><span class="module-title">导航守卫：受保护收藏页 <span class="source">router/index.ts:94-115</span></span></summary><div class="module-body">
+          <ol><li>目标路由没有 <code>requiresAuth</code> 时立即放行。</li><li>需要登录时先 <code>authStore.initialize()</code>，避免仅凭内存状态误判。</li><li>已登录放行；未登录则打开二维码登录弹窗。</li><li>导航回首页，并把原目标写入 <code>?redirect=...</code>。</li><li>登录成功后 Auth Store 校验 redirect 必须以 <code>/</code> 开头，再 <code>router.replace</code> 回原页。</li></ol>
+          <div class="callout"><strong>涉及知识：</strong>路由 meta、异步守卫、登录后重定向、开放重定向的基础防护、replace 与 push 的历史栈差异。</div>
+          <div class="evidence"><code>router/index.ts:69-74,94-115</code>、<code>stores/auth.ts:158-170</code></div>
+        </div></details>
+
+        <details class="module searchable"><summary><span class="module-title">路由适配器：歌手与专辑跳转 <span class="source">utils/artistRoute.ts / albumRoute.ts</span></span></summary><div class="module-body">
+          <p>页面拿到的歌曲有时只有歌手名或专辑名，没有 id。适配器优先生成详情路由；缺 id 时降级到搜索路由，专辑还可通过歌曲元数据接口解析。这样“跳转策略”不会散落在每张表格里。</p>
+          <div class="tags"><span class="tag">RouteLocationRaw</span><span class="tag">Fallback Strategy</span><span class="tag">Adapter Pattern</span></div>
+          <div class="evidence"><code>utils/artistRoute.ts:5-17</code>、<code>utils/albumRoute.ts:5-40</code></div>
+        </div></details>
+      </section>
+
+      <section id="data-layer" class="chapter searchable">
+        <div class="chapter-head"><span class="chapter-no">05</span><div><h2>数据请求层：Axios 统一入口、DTO 与流式 Fetch</h2><p>普通 JSON 请求与 AI 流式请求各用最适合的传输方式。</p></div></div>
+
+        <details class="module searchable" open><summary><span class="module-title">统一 request&lt;T&gt;：把基础设施藏在 API 后面 <span class="source">utils/request.ts</span></span></summary><div class="module-body">
+          <p><code>request&lt;T&gt;</code> 是所有普通接口的统一入口。API 文件只描述路径、方法、参数和返回类型，不重复处理 Axios 细节。</p>
+          <div class="grid-2">
+            <div><h4>请求拦截器做什么</h4><ul><li>用 <code>URL</code> 和 <code>URLSearchParams</code> 拼接并过滤空查询参数。</li><li>兼容普通对象、Headers、数组和 AxiosHeaders。</li><li>普通对象请求体序列化为 JSON，并补 Content-Type。</li><li>默认 <code>credentials: include</code> 映射为 <code>withCredentials</code>。</li></ul></div>
+            <div><h4>响应拦截器做什么</h4><ul><li>保留原始文本，自行检查 content-type 和 JSON 解析。</li><li>识别接口误返回 HTML，给出比“JSON parse error”更清楚的信息。</li><li>统一处理 HTTP 非 2xx 与业务 <code>code !== 200</code>。</li><li>解包 <code>{ code, data, message }</code>，业务只拿真正的 data。</li></ul></div>
+          </div>
+          <pre><code>const data = await request&lt;SearchSongsResponse&gt;('/api/search/songs', {
+  params: { keywords, limit, offset }
+})</code></pre>
+          <div class="evidence"><code>utils/request.ts:31-179,181-267</code></div>
+        </div></details>
+
+        <div class="table-wrap"><table>
+          <thead><tr><th>API 模块</th><th>面向前端的领域</th><th>知识点</th><th>主要消费者</th></tr></thead>
+          <tbody>
+            <tr><td><code>api/home.ts</code></td><td>Banner、歌单、歌手、热门歌曲、分类</td><td>多个请求并行聚合、Omit 复用选项类型</td><td>首页、发现页</td></tr>
+            <tr><td><code>api/search.ts</code></td><td>歌曲/歌单/MV 搜索与分组建议</td><td>联合类型、分页 DTO、建议类型扩展</td><td>全局搜索、搜索页</td></tr>
+            <tr><td><code>api/player.ts</code></td><td>播放源、歌词、元数据、最近播放、下载</td><td>媒体资源类型、下载请求模型</td><td>播放器、音乐库、迷你播放器</td></tr>
+            <tr><td><code>api/auth.ts</code></td><td>二维码、会话、验证码、退出</td><td>Cookie 会话、轮询状态 DTO</td><td>Auth Store</td></tr>
+            <tr><td><code>api/ai.ts</code></td><td>普通 AI 回复与 SSE 流式回复</td><td>Fetch、ReadableStream、TextDecoder、AbortSignal</td><td>Assistant Store</td></tr>
+            <tr><td><code>api/playlist / album / artist / ranking</code></td><td>各详情页稳定模型</td><td>一页一领域 DTO、数据边界</td><td>对应页面</td></tr>
+            <tr><td><code>api/mv.ts</code></td><td>精选、详情、清晰度播放源</td><td>详情与媒体源拆分请求</td><td>MV 页与播放弹层</td></tr>
+            <tr><td><code>api/comment.ts</code></td><td>歌曲/MV/歌单评论</td><td>目标联合类型、统一分发函数</td><td>评论弹层/面板</td></tr>
+          </tbody>
+        </table></div>
+
+        <details class="module searchable"><summary><span class="module-title">为什么 AI 流式请求不用 Axios 封装 <span class="source">api/ai.ts:99-157</span></span></summary><div class="module-body">
+          <p>AI 要边生成边显示，因此需要直接读取 <code>response.body.getReader()</code>。代码用 <code>TextDecoder</code> 增量解码字节，把缓冲区按空行切成 SSE block，解析 <code>data:</code> 行并派发 <code>text-delta / result / error</code>。</p>
+          <ul><li><strong>分块边界问题：</strong>一个 JSON 事件可能跨网络 chunk，所以必须保留 <code>buffer</code>，不能每次 read 就直接 JSON.parse。</li><li><strong>完成信号：</strong>解析 <code>[DONE]</code> 和自定义 done 事件。</li><li><strong>取消：</strong>外部 AbortSignal 传给 fetch，用户可停止响应。</li><li><strong>降级：</strong>流式失败后 Store 再调用普通 JSON 接口。</li></ul>
+          <div class="callout--warm callout"><strong>注意：</strong>该解析器按项目服务端协议实现，不是完整通用 SSE 客户端；理解缓冲和事件边界比机械复制更重要。</div>
+        </div></details>
+      </section>
+
+      <section id="stores" class="chapter searchable">
+        <div class="chapter-head"><span class="chapter-no">06</span><div><h2>Pinia 状态系统：五个领域 Store</h2><p>这里的 Store 不只保存数据，还协调浏览器 API、网络、持久化和跨页面动作。</p></div></div>
+
+        <div class="table-wrap"><table>
+          <thead><tr><th>Store</th><th>核心状态</th><th>关键副作用</th><th>主要消费者</th></tr></thead>
+          <tbody>
+            <tr><td><code>player</code></td><td>当前歌曲、队列、索引、进度、音量、播放模式</td><td>Audio 事件、播放源解析、缓存、localStorage</td><td>所有歌曲页、PlayerBar、PlayerDetail</td></tr>
+            <tr><td><code>auth</code></td><td>会话、用户资料、登录框、二维码状态</td><td>会话同步、二维码轮询、验证码、登录重定向</td><td>路由守卫、Auth 组件、设置、用户隔离 Store</td></tr>
+            <tr><td><code>music-library</code></td><td>收藏、下载、本地曲目、下载任务</td><td>版本化存储、访客合并、并发下载队列</td><td>歌曲操作、收藏页、本地音乐、搜索建议</td></tr>
+            <tr><td><code>assistant</code></td><td>消息、面板、发送态、错误</td><td>SSE、取消、降级、自动执行播放器动作、历史隔离</td><td>AI CommandBar / Panel</td></tr>
+            <tr><td><code>settings</code></td><td>主题、音质、字体、下载并发、AI 开关</td><td>写 CSS 变量和 data-*、localStorage</td><td>设置页、播放器、音乐库、AI</td></tr>
+          </tbody>
+        </table></div>
+
+        <details class="module searchable" open><summary><span class="module-title">Player Store：围绕 HTMLAudioElement 的播放状态机 <span class="source">stores/player.ts</span></span></summary><div class="module-body">
+          <div class="tags"><span class="tag">Pinia Setup Store</span><span class="tag">HTMLAudioElement</span><span class="tag">事件驱动</span><span class="tag">缓存</span><span class="tag">竞态令牌</span><span class="tag">持久化</span></div>
+          <p>Store 在浏览器环境创建唯一 <code>new Audio()</code>，因此页面切换不会销毁音频。UI 不直接操作 audio，而是读 Store 的响应式状态并调用 action。</p>
+          <h4>状态分组</h4>
+          <ul><li><strong>媒体：</strong><code>currentTrack</code>、<code>currentTimeSeconds</code>、<code>durationSeconds</code>、<code>isPlaying/isLoading/error</code>。</li><li><strong>队列：</strong><code>queue</code>、<code>currentIndex</code>、<code>playMode</code>，并计算 hasPrevious/hasNext。</li><li><strong>输出：</strong><code>volume</code>、<code>isMuted</code>、格式化时间、进度百分比。</li><li><strong>基础设施：</strong>播放源 <code>Map</code> 缓存、请求 token、待恢复 seek、诊断快照。</li></ul>
+          <div class="flow">
+            <div class="flow-step"><strong>playQueue</strong><small>克隆并设队列</small></div>
+            <div class="flow-step"><strong>startPlayback</strong><small>设置 loading</small></div>
+            <div class="flow-step"><strong>resolveSource</strong><small>本地 / 缓存 / API</small></div>
+            <div class="flow-step"><strong>audio.src</strong><small>写媒体地址</small></div>
+            <div class="flow-step"><strong>audio.play</strong><small>等待 Promise</small></div>
+            <div class="flow-step"><strong>事件回写</strong><small>UI 自动更新</small></div>
+          </div>
+          <h4>事件为何比手动猜状态可靠</h4>
+          <p><code>loadstart</code> 进入加载；<code>loadedmetadata/canplay</code> 同步时长和待恢复进度；<code>playing/pause/waiting</code> 决定真实 UI；<code>timeupdate</code> 驱动进度；<code>ended</code> 根据模式自动切歌；<code>error</code> 进入失败状态。</p>
+          <h4>播放源的三级策略</h4>
+          <ol><li>有 <code>localAudioPath</code> 时走本地文件服务。</li><li>Track 已有且未过期的 <code>audioUrl</code> 时复用。</li><li>按设置音质查询内存缓存；仍没有才请求播放源 API，并记录过期时间。</li></ol>
+          <h4>四种模式算法</h4>
+          <ul><li><strong>单曲循环：</strong>自动 ended 时仍返回当前索引。</li><li><strong>顺序播放：</strong>手动到末尾不可再下一首；自动结束会回到 0。</li><li><strong>列表循环：</strong>末尾回到 0，开头可回末尾。</li><li><strong>随机：</strong>队列多于一首时循环抽取，直到不等于当前索引。</li></ul>
+          <div class="callout"><strong>值得学：</strong>把媒体对象封装在 Store 内、用事件同步真实状态、用 <code>requestToken</code> 防止快速点歌时旧音源覆盖新歌、用 throttle 降低拖动进度/音量时的 localStorage 写入。</div>
+          <div class="callout--warm callout"><strong>注意：</strong>请求 token 只丢弃旧结果，并未取消旧 HTTP；随机模式没有历史栈；单例 Audio 的事件监听在 Store 生命周期内常驻，这是应用级 Store 的有意选择。</div>
+          <div class="evidence"><code>player.ts:35-58,60-144,173-213,260-347,349-494,496-816</code>；拆分工具见 <code>stores/player/audio.ts</code>、<code>persistence.ts</code>、<code>utils.ts</code>、<code>types.ts</code>。</div>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">Auth Store：并发初始化、二维码轮询与重定向 <span class="source">stores/auth.ts</span></span></summary><div class="module-body">
+          <div class="tags"><span class="tag">Cookie Session</span><span class="tag">Polling</span><span class="tag">Promise 去重</span><span class="tag">Timer 清理</span><span class="tag">状态机</span></div>
+          <p><code>initializePromise</code> 把同时发生的会话初始化合并成同一个 Promise，避免布局、守卫和设置页各发一次 status 请求。<code>initialized</code> 与 <code>loggedIn</code> 分开，能区分“还没检查”和“检查后未登录”。</p>
+          <h4>二维码状态链</h4>
+          <div class="flow">
+            <div class="flow-step"><strong>获取 key</strong><small>getLoginQrKey</small></div>
+            <div class="flow-step"><strong>生成二维码</strong><small>createLoginQrCode</small></div>
+            <div class="flow-step"><strong>2.5s 轮询</strong><small>check status</small></div>
+            <div class="flow-step"><strong>确认授权</strong><small>stopPolling</small></div>
+            <div class="flow-step"><strong>重试会话</strong><small>最多 5 次</small></div>
+            <div class="flow-step"><strong>关闭并返回</strong><small>redirect</small></div>
+          </div>
+          <ul><li><code>pollToken</code> 让旧轮询自动失效；<code>pollTimer</code> 保证可清理。</li><li>二维码过期、切登录方式、关闭弹层、成功和退出都会停止轮询。</li><li>授权后 Cookie 可能尚未写稳，因此间隔 700ms 最多重试五次会话同步。</li><li>风控文案被识别并改写成可操作建议，而非机械展示上游错误。</li><li>登录后只接受以 <code>/</code> 开头的 redirect，降低外部开放重定向风险。</li></ul>
+          <div class="callout--warm callout"><strong>可继续优化：</strong>轮询依赖 <code>window</code>，SSR 需隔离；开放重定向校验还可以更严格地拒绝 <code>//evil.example</code>；网络退避可用指数 backoff。</div>
+          <div class="evidence"><code>auth.ts:22-67,149-170,176-235,237-369,375-470</code></div>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">Music Library Store：版本化本地数据库与并发下载队列 <span class="source">stores/musicLibrary.ts</span></span></summary><div class="module-body">
+          <div class="tags"><span class="tag">localStorage</span><span class="tag">数据迁移</span><span class="tag">Map / Set</span><span class="tag">生产者消费者</span><span class="tag">用户隔离</span></div>
+          <p>收藏和下载不是简单数组：数据按 <code>guest</code> 或 <code>user:&lt;id&gt;</code> 分区，带存储版本，并能迁移旧播放器收藏。所有从 localStorage 读出的 <code>unknown</code> 都经过 normalize，防止陈旧或损坏数据直接进入响应式状态。</p>
+          <h4>派生集合为何用 Set / Map</h4>
+          <p><code>favoriteIdSet</code> 让“这首歌是否收藏”从 O(n) 查找变为平均 O(1)；下载与收藏 Track Map 用于把两套集合合并成统一的 <code>LocalMusicTrack</code>，同时保留下载时间和收藏时间。</p>
+          <h4>下载队列</h4>
+          <ol><li><code>downloadLocalTrack</code> 去重，压入普通数组队列并标记 queued。</li><li><code>runNextDownloadTasks</code> 读取设置中的并发数。</li><li>只要 active 数小于上限就不断 shift 并启动任务。</li><li>任务完成/失败在 finally 减计数并继续调度。</li><li>成功响应转换为可播放本地 Track，写回用户快照。</li></ol>
+          <h4>访客转登录用户</h4>
+          <p><code>currentUserKey</code> watch 在用户变化时加载相应快照；实现还会把访客库合并到首次登录账号，避免用户登录后“刚收藏的歌消失”。</p>
+          <div class="callout"><strong>值得学：</strong>持久化数据必须版本化、校验、迁移；UI 高频查询要用 Set/Map 派生索引；并发任务应有队列、去重集合和 active 计数。</div>
+          <div class="callout--warm callout"><strong>边界：</strong>localStorage 只保存元数据，本地音频由后端下载并通过路径播放；200 首上限和缓存清理属于产品策略，浏览器端不是完整文件数据库。</div>
+          <div class="evidence"><code>musicLibrary.ts:10-39,107-319,364-414,416-509,525-710</code></div>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">Assistant Store：消息状态、流式更新与动作执行 <span class="source">stores/assistant.ts</span></span></summary><div class="module-body">
+          <div class="tags"><span class="tag">SSE</span><span class="tag">AbortController</span><span class="tag">Optimistic UI</span><span class="tag">Fallback</span><span class="tag">命令模式</span></div>
+          <p>每条 UI 消息带 <code>role</code> 和 <code>status: streaming | done | error</code>。发送时先同步插入用户消息和空的 streaming 助手消息，随后 text-delta 逐段追加，最终 result 替换成权威结果并持久化。</p>
+          <h4>sendMessage 的完整策略</h4>
+          <ol><li>拒绝空文本、重复发送和已关闭 AI 功能。</li><li>从最近八条消息构建对话，并附带当前路由、当前歌曲和前六首队列。</li><li>创建 AbortController，先尝试 SSE。</li><li>流式失败后回退普通 <code>/chat</code> 请求。</li><li>最终消息保存 reply、action、diagnostics、source、usedModel。</li><li>若 action 是 play_song / enqueue_song / play_next，安全调用 Player Store。</li></ol>
+          <p>这实际上是“AI 只返回结构化意图，前端执行受控动作”的命令模式。模型没有直接访问 audio；前端只允许白名单 intent。</p>
+          <h4>历史安全</h4>
+          <p>存储时不保留 streaming 消息，最多保存 80 条；歌曲动作最多保留 12 首；所有未知 JSON 均逐字段 sanitize。会话历史也按 guest / user 分区。</p>
+          <div class="callout"><strong>值得学：</strong>流式 UI 要有中间状态；取消和失败要落到可解释消息；模型输出必须验证并映射成有限动作，不能直接执行任意字符串。</div>
+          <div class="evidence"><code>assistant.ts:19-46,116-324,326-477,492-625,628-655</code></div>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">Settings Store：响应式设置驱动 CSS 主题 <span class="source">stores/settings.ts</span></span></summary><div class="module-body">
+          <div class="tags"><span class="tag">as const</span><span class="tag">派生联合类型</span><span class="tag">deep watch</span><span class="tag">CSS Variables</span><span class="tag">data-*</span></div>
+          <p>选项数组用 <code>as const</code> 固定字面量，再通过 <code>(typeof OPTIONS)[number]</code> 得到联合类型。读取存储时用 clamp、pickOption 和 normalizeToggles 防止越界或陌生值。</p>
+          <p><code>snapshot</code> computed 聚合所有设置，deep watch 写 localStorage；另一个 immediate watch 把外观写到根元素：</p>
+          <pre><code>root.dataset.musicTheme = theme.value
+root.dataset.musicDynamicBackground = dynamic ? 'on' : 'off'
+root.style.setProperty('--app-glass-blur', '...px')
+root.style.setProperty('--app-font-scale', scale)</code></pre>
+          <p>这条链让设置页不需要逐个操作所有组件：CSS 变量和属性选择器会级联到整个应用。</p>
+          <div class="callout--warm callout"><strong>可改进：</strong>“跟随系统”当前在全局样式中与深色主题同组，没有监听 <code>prefers-color-scheme</code>；频繁滑动模糊强度会持续写 localStorage，可增加 debounce。</div>
+          <div class="evidence"><code>settings.ts:7-21,75-160,175-230,232-300</code>、<code>style.css:55-183</code></div>
+        </div></details>
+
+        <div class="callout"><strong>Pinia 学习结论：</strong>状态应按领域切分；页面只发意图；跨领域依赖要保持方向清晰：Settings 被 Player/Library/Assistant 读取，Auth 为 Library/Assistant 提供用户键，Assistant 调 Player；避免反向循环依赖。</div>
+      </section>
+
+      <section id="content-pages" class="chapter searchable">
+        <div class="chapter-head"><span class="chapter-no">07</span><div><h2>内容页面：从轻量首页到复杂发现与 MV</h2><p>每个页面都按“职责 → 数据流 → 知识点 → 易错点”拆解。</p></div></div>
+
+        <div class="callout"><strong>共同歌曲链路：</strong>HomeSong / SearchSong / PlaylistTrack / AlbumTrack / ArtistSong / RankingTrack 都先映射为 <code>PlayableSongSeed</code>，再由 <code>buildPlayerTrack()</code> 生成统一 PlayerTrack，最后交给 Player Store。页面 DTO、展示模型和播放器领域模型因此没有绑死。</div>
+
+        <details class="module searchable" open><summary><span class="module-title">首页 Home：聚合首屏与组件化卡片 <span class="source">views/home</span></span></summary><div class="module-body">
+          <p><strong>职责：</strong>一次获取 Banner、推荐歌单、热门歌手、热门歌曲，再把数据向下传给五个子组件。静态 Pages 模式和接口异常时使用江南主题 mock，保证演示可用。</p>
+          <div class="grid-2">
+            <div><h4>主页面机制</h4><ul><li><code>loading / error / content</code> 条件渲染。</li><li><code>onMounted</code> 调 <code>getHomePage({ songLimit: 8 })</code>。</li><li>接口结果展开后覆盖本地 Banner，是对象扩展运算符的实际用途。</li><li>静态预览给内容区加原生 <code>inert</code>，整体禁止交互。</li><li>catch 静默切 mock；当前 error 分支实际不会被 catch 触发。</li></ul></div>
+            <div><h4>组件地图</h4><ul><li><code>BannerList</code>：环形索引、自动播放、暂停与 timer 清理。</li><li><code>RecomendSongs</code>：六列歌单卡、键盘点击、响应式降列。</li><li><code>Hotsinger</code>：圆形头像与歌手详情导航。</li><li><code>HotSongs</code>：当前项、高亮、整页队列、收藏/下载/评论。</li><li><code>EmptyState</code>：局部空状态。</li></ul></div>
+          </div>
+          <h4>BannerList 是一个完整的生命周期练习</h4>
+          <ul><li><code>(index + length) % length</code> 同时解决负数回绕和越界。</li><li>watch Banner 总数并 immediate 启动；异步数据到达后也能重启。</li><li>鼠标进入暂停、离开恢复；onBeforeUnmount 清 interval。</li><li>首图使用 eager / high priority，卡片图使用 lazy / async decoding。</li><li>上一张、下一张、指示点都有 aria-label。</li></ul>
+          <div class="tags"><span class="tag">父子 Props</span><span class="tag">onMounted</span><span class="tag">watch immediate</span><span class="tag">Timer Cleanup</span><span class="tag">CSS Grid</span><span class="tag">Keyboard</span></div>
+          <div class="callout--warm callout"><strong>易错点：</strong>Banner 主卡点击只重新设置当前 index，没有根据 <code>targetType/targetId</code> 跳转；<code>HomeSearchBar.vue</code> 已实现但未装配；<code>RecomendSongs</code> 文件名少一个 m；Banner 数组为空时 currentBanner 的复用健壮性不足。</div>
+          <div class="evidence"><code>home/index.vue:17-71</code>、<code>BannerList.vue:52-137</code>、<code>HotSongs.vue:89-216</code>、<code>RecomendSongs.vue:47-82</code>、<code>Hotsinger.vue:41-67</code></div>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">发现 HomeDiscover：筛选、分页去重与无限滚动 <span class="source">views/HomeDiscover/index.vue</span></span></summary><div class="module-body">
+          <p>一个路由组件承载 <code>playlists | artists | songs</code> 三个分区。路由参数决定当前分区，筛选 refs 决定请求参数，分页状态决定追加还是重置。</p>
+          <h4>TypeScript 与响应式建模</h4>
+          <ul><li><code>DiscoverSection</code> 字面量联合限制合法分区。</li><li><code>FilterOption&lt;T extends string | number&gt;</code> 同时支持数字地区和字母首字母。</li><li>首次 <code>loading</code> 与续页 <code>loadingMore</code> 分开；分类又有独立 loading/error。</li><li><code>activeItems</code> computed 将三套数组统一成“当前集合”。</li><li>非法 route param 回退 playlists。</li></ul>
+          <h4>分页算法</h4>
+          <ol><li>重置时递增 requestToken、offset=0、清错误并恢复 hasMore。</li><li>续页 offset 等于当前项目数。</li><li><code>fetchPage</code> 按当前分区调用不同 API。</li><li>旧 token 返回直接丢弃。</li><li><code>mergeUniqueById</code> 用 Set 去重并保持原顺序。</li><li>返回数量达到 page size 时推测仍有下一页。</li></ol>
+          <h4>IntersectionObserver 无限加载</h4>
+          <p>页面寻找布局内部的 <code>.layout__view-scroll</code> 作为 root，用 <code>rootMargin: 320px</code> 提前加载；sentinel 进入观察区域便追加。DOM 变化后通过 nextTick 重新挂载，卸载时 disconnect。</p>
+          <div class="tags"><span class="tag">Route Param</span><span class="tag">Generic</span><span class="tag">Set 去重</span><span class="tag">IntersectionObserver</span><span class="tag">nextTick</span><span class="tag">请求竞态</span></div>
+          <div class="callout"><strong>优秀点：</strong>首次加载、更多加载、分类加载互不污染；图片 fallback 用 <code>dataset.fallbackApplied</code> 防 error 死循环；窄屏逐列隐藏而不是把表格挤烂。</div>
+          <div class="callout--warm callout"><strong>易错点：</strong>Observer 不可用时没有“加载更多”回退；root 强依赖布局 class；筛选不进 URL；“入驻音乐人”发送的 area 与“全部”相同；歌单封面按索引循环本地图，与真实内容可能错配；整个文件约 1600 行，适合拆 composable 与三类结果组件。</div>
+          <div class="evidence"><code>HomeDiscover/index.vue:26-162,383-539,549-562,571-821</code></div>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">搜索 Search：本项目最清晰的页面分层 <span class="source">views/Search</span></span></summary><div class="module-body">
+          <p><strong>文件分工：</strong><code>index.vue</code> 页面装配；<code>useSearchPage.ts</code> 管状态和行为；<code>types.ts</code> 定判别联合；<code>constants.ts</code> 定类型与分页；<code>utils.ts</code> 管 URL 与格式化；Toolbar、歌曲表、歌单网格、MV 网格分别展示。</p>
+          <h4>URL 是唯一事实来源</h4>
+          <div class="flow">
+            <div class="flow-step"><strong>搜索/Tab/分页</strong><small>用户意图</small></div>
+            <div class="flow-step"><strong>buildSearchRoute</strong><small>统一 query</small></div>
+            <div class="flow-step"><strong>router.push</strong><small>改 URL</small></div>
+            <div class="flow-step"><strong>watch route</strong><small>解析 q/type/page</small></div>
+            <div class="flow-step"><strong>loadSearch</strong><small>分类请求</small></div>
+            <div class="flow-step"><strong>判别联合</strong><small>对应组件</small></div>
+          </div>
+          <ul><li>query 可能是 string/string[]/undefined，先归一化。</li><li>类型白名单，无效值回到 song；页码必须有限、正数并取整。</li><li>默认 song 和第一页不写 URL，地址更短。</li><li>页码超过总页数时 <code>router.replace</code> 修正。</li><li>AI 发起的搜索保留 <code>source=assistant</code>。</li></ul>
+          <h4>判别联合</h4>
+          <pre><code>type SearchResultState =
+  | { type: 'song'; items: SearchSong[]; ... }
+  | { type: 'playlist'; items: SearchPlaylist[]; ... }
+  | { type: 'mv'; items: SearchMv[]; ... }</code></pre>
+          <p>当 <code>type === 'song'</code> 时 TypeScript 自动知道 items 的元素是 SearchSong；模板也能选择唯一正确的结果组件。</p>
+          <h4>组件通信和体验</h4>
+          <ul><li>Toolbar 只有强类型 props/emits，不知道路由和请求。</li><li>加载新页时保留旧内容并盖 overlay，避免整块闪白。</li><li>歌曲表支持键盘行选择、sticky 表头、行内歌手/专辑按钮和分页排名。</li><li>MV 卡只 emit select，父页映射为通用 MvPlaybackSeed 后复用播放器。</li><li>歌曲点击时把“当前页所有可播歌曲”建成队列。</li></ul>
+          <div class="tags"><span class="tag">Composable</span><span class="tag">URL State</span><span class="tag">Discriminated Union</span><span class="tag">Typed Emits</span><span class="tag">Pagination</span><span class="tag">Stale Content</span></div>
+          <div class="callout--warm callout"><strong>易错点：</strong>旧请求只被逻辑忽略未 abort；超界页会先多请求一次；切类型时旧结果短暂保留；SearchPlaylistGrid 没有进入歌单详情；歌曲表内部直接调用 Store，并非完全纯展示；小屏隐藏操作列后手机端缺少收藏/下载入口；Tab ARIA 尚未实现方向键与 roving tabindex。</div>
+          <div class="evidence"><code>Search/types.ts:3-29</code>、<code>Search/utils.ts:17-114</code>、<code>Search/useSearchPage.ts:33-314</code>、<code>Search/index.vue:17-152</code></div>
+        </div></details>
+
+        <details class="module searchable"><summary><span class="module-title">排行榜 Rankings：Master–Detail 与渐进合并 <span class="source">views/Rankings/index.vue</span></span></summary><div class="module-body">
+          <p>左侧摘要列表 + 右侧当前榜单详情。列表请求与详情请求有独立 loading/error；选择后先用 Summary 立即画 hero，再把 Detail 合并回来，缺失封面、描述、频率或预览曲目时以摘要兜底。</p>
+          <ul><li><strong>Master–Detail：</strong>避免一次下载所有榜单的全部曲目。</li><li><strong>渐进渲染：</strong>activeRanking 优先 detail，否则 summary，布局不会空。</li><li><strong>竞态：</strong>切榜单使用 request token。</li><li><strong>播放：</strong>100 首以内构成队列，支持当前项、全播、收藏、下载、评论和实体导航。</li><li><strong>布局：</strong>左导航 sticky，左右内部滚动，歌曲表用六列 Grid，窄屏变单列。</li></ul>
+          <div class="callout--warm callout"><strong>易错点：</strong>榜单 ID 不进 URL，刷新回第一项；多层滚动需实测触控体验；100 行尚可但扩大后需要虚拟列表；通用歌曲操作与多个详情页重复。</div>
+          <div class="evidence"><code>Rankings/index.vue:38-68,130-251,257-330,455-558</code>、<code>api/ranking.ts:4-50</code></div>
+        </div></details>
+
+        <details class="module searchable"><summary><span class="module-title">歌单 Playlist：详情路由、队列与 Fisher–Yates <span class="source">views/Playlist/index.vue</span></span></summary><div class="module-body">
+          <p><code>route.params.id → computed → immediate watch → getPlaylistDetail</code>。同一个组件内切换 ID 会重新请求，token 阻止旧歌单覆盖。</p>
+          <ul><li>hero 用封面动态生成模糊背景，并显示创建者、标签、描述和统计。</li><li>过滤不可播歌曲后构建完整队列，点击当前歌曲切换暂停。</li><li>随机播放使用正确的 Fisher–Yates 原地洗牌，而不是随机 sort。</li><li>歌曲评论与歌单评论复用同一 Dialog，仅 target 不同。</li><li>action hint 用可取消 debounce 1.8 秒清除，卸载时 cancel。</li><li>Clipboard API 复制当前 URL，并处理不支持/失败。</li></ul>
+          <div class="tags"><span class="tag">Dynamic Route</span><span class="tag">watch immediate</span><span class="tag">Fisher–Yates</span><span class="tag">Clipboard</span><span class="tag">debounce</span></div>
+          <div class="callout--warm callout"><strong>易错点：</strong>歌单“喜欢”只是本地 ref，不持久化且切 ID 不重置；错误页无 retry；长歌单一次拉取并渲染；静态预览对未知 ID 回退第一张 mock，可能掩盖无效路由。</div>
+          <div class="evidence"><code>Playlist/index.vue:42-76,126-298,300-356,365-588</code></div>
+        </div></details>
+
+        <details class="module searchable"><summary><span class="module-title">专辑 Album：详情模型与结构化歌手 <span class="source">views/Album/index.vue</span></span></summary><div class="module-body">
+          <p>结构与歌单页相似，但页面模型围绕发行日期、唱片公司、专辑歌手和专辑歌曲。日期 computed 对非法时间做保护；PlayerTrack 保留 albumId，让全局详情能回到专辑。</p>
+          <ul><li>route ID immediate watch + token。</li><li>歌手保持 ArtistRef 数组，歌曲表中可逐一导航。</li><li>播放全部、Fisher–Yates 随机、收藏/下载/下一首/评论。</li><li>动态 backdrop、响应式表格、手机端把歌手移入标题副文本。</li><li>分享使用安全上下文下的 Clipboard。</li></ul>
+          <div class="callout--warm callout"><strong>易错点：</strong>专辑“收藏”仅本地且切实体不重置；hero 的歌手只是拼接文本，没利用带 ID 的数组；错误无 retry；浅色主题专属覆盖比其他页面少；大专辑无分页/虚拟化。</div>
+          <div class="evidence"><code>Album/index.vue:38-80,114-255,257-302</code>、<code>api/album.ts:4-40</code></div>
+        </div></details>
+
+        <details class="module searchable"><summary><span class="module-title">歌手 Artist：一个实体的 Songs / Albums / MVs 三面板 <span class="source">views/Artist/index.vue</span></span></summary><div class="module-body">
+          <p><code>activePanel: 'songs' | 'albums' | 'mvs'</code> 用联合类型限制视图；详情请求一次返回歌手、热门歌曲、MV 与专辑。路由切歌手后重置到 songs，避免落在新歌手的空面板。</p>
+          <ul><li>歌曲面板使用队列、随机、下一首、收藏、下载、评论。</li><li>MV 映射为最小 PlaybackSeed，复用 MvPlayerDialog。</li><li>专辑卡直接进入 album-detail。</li><li>标题/别名/描述/动态背景由 computed 提供。</li><li>MV 16:9、专辑 1:1，四列网格逐级降到单列。</li></ul>
+          <div class="tags"><span class="tag">Union State</span><span class="tag">多面板</span><span class="tag">跨模块复用</span><span class="tag">Route Watch</span></div>
+          <div class="callout--warm callout"><strong>易错点：</strong>关注状态只在本地且不随歌手重置；Tab 不进 URL且缺完整 ARIA tab 语义；图片缺少统一 lazy；切路由时旧 MV 弹层可能仍开着；约 1400 行的 SFC 适合拆 panel。</div>
+          <div class="evidence"><code>Artist/index.vue:28-71,105-285,287-334,342-644</code></div>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">MV：精选分页、渐进弹层和原生 Video API <span class="source">views/Mv</span></span></summary><div class="module-body">
+          <h4>精选页</h4>
+          <ul><li>默认分类在接口前先提供稳定骨架。</li><li>第一页数据切成 featured、latest 4 项和普通 grid。</li><li>分类和分页共同驱动请求，token 防快速切换竞态。</li><li>nextTick 后把内部 grid 滚回顶部。</li><li>错误有友好文案、重试和返回发现；loading 有 shimmer skeleton。</li></ul>
+          <h4>MvFeaturedCard</h4>
+          <p>整卡使用原生 button，天然支持键盘；组件只接 props 并 emit select，不依赖 API、路由和弹层。图片失败只回退一次。</p>
+          <h4>MvPlayerDialog 的三段渐进数据</h4>
+          <div class="flow">
+            <div class="flow-step"><strong>父层 seed</strong><small>标题/封面/id</small></div>
+            <div class="flow-step"><strong>打开 Teleport</strong><small>立即有首屏</small></div>
+            <div class="flow-step"><strong>getMvDetail</strong><small>统计/清晰度</small></div>
+            <div class="flow-step"><strong>getSource</strong><small>默认清晰度</small></div>
+            <div class="flow-step"><strong>video events</strong><small>真实媒体状态</small></div>
+            <div class="flow-step"><strong>按需评论</strong><small>展开才请求</small></div>
+          </div>
+          <p>Video 的 <code>duration/currentTime/seekable</code> 同步到 refs；监听 canplay、durationchange、loadedmetadata、timeupdate、progress、seeked、play、pause、ended、waiting；自定义 range 完成 seek。总时长取真实 duration、seekable end、当前时间与接口时长最大值，容忍流媒体元数据不完整。</p>
+          <p>详情与播放源分开：切清晰度只重新加载 source；评论面板首次展开才请求并支持 offset 加载更多。弹层打开锁 body，关闭推进 token、暂停视频、清状态和恢复滚动。</p>
+          <div class="tags"><span class="tag">Teleport</span><span class="tag">v-model</span><span class="tag">HTMLVideoElement</span><span class="tag">Seekable</span><span class="tag">Lazy Fetch</span><span class="tag">Progressive Data</span></div>
+          <div class="callout--warm callout"><strong>易错点：</strong>切清晰度会从 0 开始；<code>video.play()</code> 未 catch；自定义播放器缺音量/全屏/字幕；modal 没 focus trap 和焦点恢复；range 缺明确 aria-label；评论 append 未按 id 去重；分类/页码不进 URL；第二页仍把前五项称为主推/最新，语义可能不准。</div>
+          <div class="evidence"><code>Mv/index.vue:23-210,222-375</code>、<code>MvFeaturedCard.vue:9-97</code>、<code>MvPlayerDialog.vue:21-475</code></div>
+        </div></details>
+
+        <div class="callout--warm callout"><strong>横向重构机会：</strong>这些页面反复实现播放量格式化、Track 适配、收藏/下载判断、评论 seed、实体跳转和请求 token。适合抽 <code>formatCompactCount</code>、<code>useSongCollectionActions</code>、可取消请求 composable，但应保持各 API DTO 的端点隔离。</div>
+      </section>
+
+      <section id="media" class="chapter searchable">
+        <div class="chapter-head"><span class="chapter-no">08</span><div><h2>播放与媒体 UI：一个引擎，多种视图</h2><p>Audio 实例在 Store；PlayerBar、全屏详情、入口页和最近播放只是不同的控制与展示面。</p></div></div>
+        <div class="callout"><strong>概念区分：</strong>项目使用 <code>HTMLAudioElement</code> / <code>HTMLVideoElement</code>，不是 Web Audio API。前者适合常规播放与媒体事件；若要真正做均衡器、频谱分析和音频节点处理，才需要 AudioContext。</div>
+
+        <details class="module searchable" open><summary><span class="module-title">PlayerBar：全局控制器与播放队列浮层 <span class="source">components/PlayerBar.vue</span></span></summary><div class="module-body">
+          <p>它通过 <code>storeToRefs</code> 读取播放器状态，通过 Store 方法 seek、调音量、切模式、上下首；收藏和下载交给 Music Library，评论交给通用 Dialog，导航交给 Router。</p>
+          <h4>响应式派生</h4>
+          <ul><li>按钮 aria 文案由当前模式、静音、队列长度计算。</li><li>当前歌手由结构化 ArtistRef 或展示字符串统一解析。</li><li>收藏、本地、下载中状态跨 Store computed。</li><li>当前歌曲映射为 SongCommentSeed，评论组件无需理解 PlayerTrack。</li></ul>
+          <h4>交互细节</h4>
+          <ul><li>range 的 input 事件提供实时进度与音量反馈。</li><li>点击当前队列项切暂停，点击其他项按 index 播放。</li><li>document mousedown 检测外部点击；window keydown 处理 Escape。</li><li>队列变空时 watch 自动关浮层；卸载成对移除监听器。</li><li>歌名进入搜索；有 ID 的歌手进入详情，无 ID 退回搜索。</li></ul>
+          <h4>布局技巧</h4>
+          <p>播放条是“歌曲信息 / 控制 / 工具”三列 Grid；固定层外壳 <code>pointer-events:none</code>，实际面板再设 auto，避免透明区域阻挡页面；进度轨用 CSS 变量画已播放段；960/640px 逐步隐藏音量滑杆、歌手、快捷动作、模式和时间。</p>
+          <div class="tags"><span class="tag">storeToRefs</span><span class="tag">range input</span><span class="tag">Document Event</span><span class="tag">CSS Custom Property</span><span class="tag">Responsive Disclosure</span></div>
+          <div class="callout--warm callout"><strong>易错点：</strong>两个 range 缺 aria-label / 关联 label；队列浮层无 focus trap 和焦点恢复；外壳显示 pointer cursor 却无整块点击；队列不能删除/排序/清空；中英 ARIA 文案混用。</div>
+          <div class="evidence"><code>PlayerBar.vue:26-222,229-471,475-1372</code></div>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">PlayerDetailDialog：同步歌词与全屏唱片视觉 <span class="source">components/PlayerDetailDialog.vue</span></span></summary><div class="module-body">
+          <h4>模态生命周期</h4>
+          <p>Teleport 到 body，避免父级 overflow 和 transform；打开时锁 body scroll、关闭恢复；Escape 关闭，但评论子弹层打开时让评论先处理；卸载移除 window 事件并恢复页面。</p>
+          <h4>LRC 解析与合并</h4>
+          <ul><li>正则支持 <code>[mm:ss.xx]</code>、<code>[mm:ss.xxx]</code>、一行多个时间戳和 <code>[offset]</code>。</li><li>每条时间转为秒、丢弃负值、按时间排序。</li><li>翻译行用移动索引在 ±0.6 秒内找最近项，比每行全量扫描更接近线性复杂度。</li><li>纯音乐、未收录、空文本和请求错误都有独立 UI。</li></ul>
+          <h4>当前歌词算法</h4>
+          <p>当前时间加 0.38 秒视觉提前量，然后从末尾向前找到第一条不晚于当前时间的歌词。active index 改变后等待 nextTick，调用活动 DOM 的 <code>scrollIntoView({ block: 'center' })</code>。歌词行用 role=button、tabindex 和 Enter/Space，可点击 seek。</p>
+          <h4>CSS 媒体表现</h4>
+          <ul><li>双列 Grid：唱片信息 + 歌词；窄屏改单列。</li><li>重复径向渐变、伪元素和 aspect-ratio 画黑胶。</li><li>mask-image 让歌词上下渐隐。</li><li>只有播放时才启动唱片旋转。</li><li>浅色主题用 vertical writing-mode 生成封面题字。</li></ul>
+          <div class="tags"><span class="tag">Teleport</span><span class="tag">LRC Regex</span><span class="tag">双指针</span><span class="tag">nextTick</span><span class="tag">scrollIntoView</span><span class="tag">mask-image</span></div>
+          <div class="callout--warm callout"><strong>易错点：</strong>每次 timeupdate 从末尾线性查找，可改二分；modal 无 focus trap/初始焦点/恢复；动画缺 reduced-motion；详情页只能看音量不能调；旧封面到 v2 的资源迁移映射硬编码在组件；大段浅色布局规则有重复覆盖。</div>
+          <div class="evidence"><code>PlayerDetailDialog.vue:31-165,168-300,303-363,367+</code>、<code>utils/lyrics.ts:1-148</code></div>
+        </div></details>
+
+        <details class="module searchable"><summary><span class="module-title">PlayerEntry：主布局之外的品牌入口 <span class="source">views/PlayerEntry/index.vue</span></span></summary><div class="module-body">
+          <p>根路由 <code>/</code> 不使用 MainLayout。点击“试听”时从静态首页数据构造队列，若当前没有歌曲则调用 playQueue；随后进入 <code>/home</code> 并打开全屏详情。Pinia 单例让入口页创建的播放状态跨路由保留。</p>
+          <ul><li>RouterLink 与编程导航并用。</li><li>computed 过滤可播放静态数据，Adapter 构造领域模型。</li><li>100dvh + 100vh 回退、clamp、混合模式、多层绝对定位和多断点。</li><li>装饰层 aria-hidden；此页面还专门处理 <code>prefers-reduced-motion</code>。</li></ul>
+          <div class="callout--warm callout"><strong>易错点：</strong>playQueue 用 void 未等待且无失败反馈；多个导航项都指向 /home；同一选择器后半段覆盖前半段深色概念稿，说明样式历史叠加较重。</div>
+          <div class="evidence"><code>PlayerEntry/index.vue:110-158,162-680</code></div>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">MiniPlayer / 最近播放：远端历史、队列回退与按用户隐藏 <span class="source">views/MiniPlayer</span></span></summary><div class="module-body">
+          <p>登录用户尝试加载最近 40 首；未登录、云端为空或失败时回退当前播放器队列。页面明确维护 activeSource，让文案能解释当前数据来自云端还是队列。</p>
+          <h4>回退数据的构造</h4>
+          <p>当前项放第一，已播放过的前项逆序，后项保持顺序。由于本地队列没有真实播放次数与历史时间，代码按歌曲 ID 生成稳定 seed 合成演示数据——这属于 UI 原型数据，不是事实统计。</p>
+          <h4>隐藏而非删除</h4>
+          <ul><li>用户移除某项时记录 <code>dismissedAt</code>，按 guest / user:id 分区。</li><li>最多保存 500 个隐藏项。</li><li>若云端同歌后来再次播放且 <code>lastPlayedAt &gt; dismissedAt</code>，它重新出现。</li><li>“清空”也只是本地视图隐藏，不删除网易云历史。</li></ul>
+          <h4>RecentTrackRow</h4>
+          <p>行组件只接 track/index/current props，并通过类型化 emits 上抛播放、收藏、歌手、专辑、下一首、下载、评论、移除。<code>@click.stop</code> 解决行播放与子按钮冲突；当前项用 equalizer；断点逐步隐藏专辑、歌手、时长和动作。</p>
+          <div class="tags"><span class="tag">Fallback Data</span><span class="tag">用户隔离</span><span class="tag">时间戳墓碑</span><span class="tag">Typed Emits</span><span class="tag">Resume Playback</span></div>
+          <div class="callout--warm callout"><strong>易错点：</strong>constants 里的分类/排序和 utils 中的进度格式函数尚未使用；请求未 abort；合成统计容易被误认为真实历史；小屏动作区可能很高。</div>
+          <div class="evidence"><code>MiniPlayer/index.vue:33-235,237-382</code>、<code>MiniPlayer/components/RecentTrackRow.vue:11-175</code></div>
+        </div></details>
+
+        <details class="module searchable"><summary><span class="module-title">评论：可复用 Dialog + 纯 CommentsPanel <span class="source">components/comments</span></span></summary><div class="module-body">
+          <p><code>SongCommentsDialog</code> 通过 <code>modelValue/update:modelValue</code> 支持 v-model，并泛化 <code>song | playlist | mv</code> target；保存 hot、normal、total、offset、hasMore 以及首次/更多 loading。打开、换资源或换 target 都用 watch 触发请求，token 防旧响应回写。</p>
+          <p><code>CommentsPanel</code> 用 <code>withDefaults(defineProps())</code> 成为纯展示组件，只 emit retry/load-more。精彩评论与最新评论分区展示；全量错误、部分错误、loading、empty 分开；正文只用 Vue 文本插值，默认转义，避免 v-html XSS。</p>
+          <div class="tags"><span class="tag">Custom v-model</span><span class="tag">withDefaults</span><span class="tag">Pagination</span><span class="tag">XSS Safe Rendering</span><span class="tag">Dialog Lifecycle</span></div>
+          <div class="callout--warm callout"><strong>易错点：</strong>分页 append 不按评论 ID 去重；热门和最新也可能重复；模态焦点管理不足；playlist target 的关闭 aria 文案仍写歌曲；头像无 fallback。</div>
+          <div class="evidence"><code>SongCommentsDialog.vue:11-251</code>、<code>CommentsPanel.vue:1-140</code>、<code>api/comment.ts:3-85</code></div>
+        </div></details>
+      </section>
+
+      <section id="auth-library" class="chapter searchable">
+        <div class="chapter-head"><span class="chapter-no">09</span><div><h2>登录、收藏、本地音乐与设置页</h2><p>这组模块把账号会话、浏览器持久化和可见 UI 连成完整体验。</p></div></div>
+
+        <details class="module searchable" open><summary><span class="module-title">AuthDialog：二维码与短信验证码的双状态 UI <span class="source">components/AuthDialog.vue</span></span></summary><div class="module-body">
+          <h4>表单输入与验证</h4>
+          <ul><li>手机号去除非数字，并兼容 <code>0086</code> / <code>86</code> 前缀。</li><li>大陆手机号使用 <code>^1[3-9]\d{9}$</code>；验证码要求 4–8 位数字。</li><li>60 秒倒计时用 setInterval，并在切 QR、关闭和卸载时清理。</li><li>发送/登录 loading、表单错误与 Store 的业务错误分开。</li></ul>
+          <h4>模态行为</h4>
+          <p>Teleport、Transition、backdrop、Escape、body scroll lock 与响应式模板切换共同构成对话框。二维码内容完全来自 Auth Store；组件只负责表单和视图。</p>
+          <div class="tags"><span class="tag">Form Validation</span><span class="tag">Regex</span><span class="tag">Countdown</span><span class="tag">Teleport</span><span class="tag">Conditional UI</span></div>
+          <div class="callout--warm callout"><strong>易错点：</strong>Store 的登录方式名 <code>password</code> 实际是短信验证码；发送验证码 catch 为空，依赖 Store 写错误，不够直观；Dialog 没 focus trap、初始聚焦和关闭后的焦点恢复。</div>
+          <div class="evidence"><code>AuthDialog.vue:14-195,203-355</code></div>
+        </div></details>
+
+        <div class="grid-2">
+          <article class="card"><h3>AuthQuickAction</h3><p>未登录点击直接开 QR；登录后展示账号菜单。用根 DOM ref + document mousedown 判断外部点击，Escape 关闭，登录状态变 false 自动关闭，并在卸载移除监听。</p><div class="evidence"><code>AuthQuickAction.vue:7-75</code></div></article>
+          <article class="card"><h3>AuthEntry</h3><p>完整侧栏账号卡，可显示头像、昵称、会话状态和退出，但当前全仓没有实际引用，属于备用/遗留组件。学习时应把“代码存在”与“功能已装配”分开。</p><div class="evidence"><code>AuthEntry.vue:1-195</code></div></article>
+        </div>
+
+        <details class="module searchable" open><summary><span class="module-title">LocalMusic：下载集合的可播放视图 <span class="source">views/LocalMusic/index.vue</span></span></summary><div class="module-body">
+          <p>页面从 <code>downloadedCollection</code> 派生 visibleTracks，实时补上收藏和下载中状态；复用 RecentTrackRow 展示，并把 LocalMusicTrack 再映射为 PlayerTrack。</p>
+          <ul><li>播放全部或以 <code>lastTimeSeconds</code> 从某首续播。</li><li>播放后调用 <code>markLocalTrackPlayed</code> 更新本地记录。</li><li>可收藏、插播、重新下载、评论、进入歌手/专辑。</li><li>移除已下载歌曲调用 removeLocalTrack；若仅收藏则取消收藏。</li><li>根据登录状态解释数据隔离，并计算集合总时长。</li></ul>
+          <div class="callout--warm callout"><strong>关键边界：</strong>“本地下载”由 Express 把文件写到运行后端的机器，不是浏览器 File System Access。云部署后文件在云服务器。移除前端记录也不会删除磁盘文件。</div>
+          <div class="evidence"><code>LocalMusic/index.vue:16-170</code>、<code>musicLibrary.ts:594-707</code></div>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">FavoriteMusic：受保护的本地收藏视图 <span class="source">views/FavoriteMusic/index.vue</span></span></summary><div class="module-body">
+          <p>结构与 LocalMusic 基本一致，但数据源是 <code>favoriteCollection</code>；移除就是 toggleFavorite。路由要求登录，Store 却同时支持 guest 收藏：这意味着访客在其他页面可收藏，但必须登录才能进入专门收藏页。</p>
+          <ul><li>收藏与下载是两个正交维度：一首歌可以只收藏、只下载、两者都有。</li><li>computed 根据集合产生数量、总时长和账户说明。</li><li>续播、队列、评论、实体导航都复用相同逻辑。</li></ul>
+          <div class="callout--warm callout"><strong>重复性：</strong>LocalMusic 与 FavoriteMusic 的 Track 转换、总时长、导航和大段样式非常相似，适合抽 <code>useLibraryCollectionPage</code> 或共享页面壳。</div>
+          <div class="evidence"><code>FavoriteMusic/index.vue:16-164</code>、<code>router/index.ts:69-74</code></div>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">Settings 页面：配置驱动 UI 与“真实能力 / 原型能力”辨析 <span class="source">views/Settings/index.vue</span></span></summary><div class="module-body">
+          <p>页面用配置数组 + v-for 渲染开关行，用 storeToRefs 让 select/range 直接 v-model。分段按钮控制音质、主题、字号与预设；range 用 CSS 变量展示强度；账号区联动 Auth；库统计来自 Music Library。</p>
+          <h4>已经真正影响业务的设置</h4>
+          <ul><li><strong>quality：</strong>播放器和下载音质。</li><li><strong>downloadDir / taskCount / nameFormat / downloadLyrics：</strong>下载流程。</li><li><strong>theme / blur / fontSize / dynamicBackground：</strong>根 DOM 和 CSS。</li><li><strong>AI 总开关、smart recommend：</strong>AI 入口与推荐提示。</li></ul>
+          <h4>目前主要是 UI 或标记</h4>
+          <ul><li>tuningStrength 与均衡器预设没有连接 Audio DSP。</li><li>clearCache 只把展示数字清零，不清浏览器缓存、服务端缓存或音频文件。</li><li>rememberListeningPreference、syncPlaybackProgress、personalizedRecommendation 尚无独立行为。</li><li>aiPlaylistGeneration、aiSongInsight 目前只参与“AI 是否启用”的 OR。</li></ul>
+          <div class="tags"><span class="tag">Configuration-driven UI</span><span class="tag">v-model Store Ref</span><span class="tag">Segmented Control</span><span class="tag">Feature Flag</span><span class="tag tag--hot">原型辨析</span></div>
+          <div class="callout--warm callout"><strong>易错点：</strong>“跟随系统”未 matchMedia；账号等级和同步时间是写死文案；window.prompt 不是目录选择器；toggle 缺 aria-pressed；大量 px 字号使全局 font scale 覆盖不完整；滑杆每次 input 都触发存储写入。</div>
+          <div class="evidence"><code>Settings/index.vue:44-186</code>、<code>settings.ts:175-300</code></div>
+        </div></details>
+      </section>
+
+      <section id="assistant" class="chapter searchable">
+        <div class="chapter-head"><span class="chapter-no">10</span><div><h2>AI 助手：流式聊天如何安全联动播放器</h2><p>这一模块同时涉及上下文裁剪、SSE、取消、降级、结构化输出和受控执行。</p></div></div>
+
+        <div class="flow">
+          <div class="flow-step"><strong>CommandBar</strong><small>打开面板</small></div>
+          <div class="flow-step"><strong>构建上下文</strong><small>路由/歌曲/队列</small></div>
+          <div class="flow-step"><strong>SSE 请求</strong><small>text-delta</small></div>
+          <div class="flow-step"><strong>消息增量</strong><small>streaming UI</small></div>
+          <div class="flow-step"><strong>结构化 result</strong><small>intent + songs</small></div>
+          <div class="flow-step"><strong>Player Store</strong><small>白名单动作</small></div>
+        </div>
+
+        <details class="module searchable" open><summary><span class="module-title">数据契约：自然语言之外必须有结构 <span class="source">types/ai.ts</span></span></summary><div class="module-body">
+          <p><code>AssistantIntent</code> 只允许 <code>reply_only | search_song | play_song | enqueue_song | play_next</code>。最终响应同时包含 reply、action、diagnostics、source 和 usedModel。前端不从自然语言里猜“播放下一首”，而是只执行校验过的 intent。</p>
+          <div class="grid-2">
+            <div><h4>发送给模型</h4><ul><li>最近 8 条有效 user/assistant 消息。</li><li>当前 route 的 name/path/title。</li><li>当前歌曲少量字段。</li><li>队列前 6 首。</li></ul></div>
+            <div><h4>返回给前端</h4><ul><li>最终展示 reply。</li><li>有限 intent。</li><li>最多若干歌曲结果和 selectedIndex。</li><li>模型/降级 diagnostics。</li></ul></div>
+          </div>
+          <div class="callout"><strong>安全原则：</strong>LLM 输出被当作不可信外部数据。Store 的 normalize 会校验 intent、歌曲、消息、状态和 diagnostics；执行层只映射有限 action，不 eval、不执行任意代码。</div>
+          <div class="evidence"><code>types/ai.ts:1-75</code>、<code>assistant.ts:116-320,492-518</code></div>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">SSE 增量解析：字节、字符、事件三层边界 <span class="source">api/ai.ts</span></span></summary><div class="module-body">
+          <ol><li>fetch 携带 JSON body、Cookie 与 AbortSignal。</li><li><code>response.body.getReader()</code> 每次返回 Uint8Array。</li><li>TextDecoder 以 stream 模式处理可能跨 chunk 的 UTF-8 字符。</li><li>字符串累积到 buffer，再按空行拆事件块；最后一段留待下次。</li><li>每个 data JSON 派发 text-delta、result 或 error。</li><li>流结束后 flush decoder 并处理残余 buffer。</li></ol>
+          <div class="callout--warm callout"><strong>协议边界：</strong>当前实现主要适配 <code>\n\n</code> 和每行单独 JSON。完整 SSE 还可能使用 <code>\r\n\r\n</code>，多行 data 应按规范拼接。流失败后普通请求降级可能造成二次模型调用。</div>
+          <div class="evidence"><code>api/ai.ts:11-85,99-157</code></div>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">AiAssistantPanel：抽屉、消息与结果动作 <span class="source">components/assistant/AiAssistantPanel.vue</span></span></summary><div class="module-body">
+          <ul><li>固定右侧抽屉，MainLayout 单独放遮罩；960px 下改为底部浮层。</li><li>标题区展示当前路由、当前歌曲和队列前两首，让用户知道上下文。</li><li>空状态提供快速提示词，并根据 smart recommend 开关禁用相关项。</li><li>消息按 user/assistant/error/streaming 设置 class 与状态文案。</li><li>diagnostics 区分模型成功、缺配置、模型错误和本地兜底。</li><li>每条结果先展示三首，可播放某首、整组播放、插入下一首、重跑已解析动作或打开搜索页。</li><li>textarea 提交、停止按钮、发送 loading 和清历史均有独立交互。</li><li>消息数量、面板状态和发送态变化后 nextTick 滚到底部。</li></ul>
+          <div class="tags"><span class="tag">Drawer</span><span class="tag">Streaming State</span><span class="tag">Context UI</span><span class="tag">Structured Actions</span><span class="tag">Abort</span><span class="tag">Diagnostics</span></div>
+          <div class="callout--warm callout"><strong>易错点：</strong>watch 未监听单条 streaming 文本长度，长回复可能不持续跟底；Panel role=dialog 但缺 aria-modal/Escape/focus trap；关闭面板不停止响应；clearMessages 也不 abort，最终 action 仍可能执行；纯文本渲染安全但不支持 Markdown。</div>
+          <div class="evidence"><code>AiAssistantPanel.vue:24-252,279-497</code></div>
+        </div></details>
+
+        <div class="grid-2">
+          <article class="card"><h3>AiCommandBar</h3><p>读取 enabled/open/sending，整体禁用使用原生 disabled；根据状态改变 title/aria-label；sending 用脉冲动画提示。它只负责入口，不承载对话。</p><div class="evidence"><code>AiCommandBar.vue:1-33</code></div></article>
+          <article class="card"><h3>AiSparkIcon</h3><p>内联 SVG 视觉组件。多个实例复用同样的 gradient/filter id，严格来说 ID 属于文档级，最好生成唯一 ID 或改 currentColor。</p><div class="evidence"><code>AiSparkIcon.vue:1-43</code></div></article>
+        </div>
+
+        <div class="callout--danger callout"><strong>产品决策点：</strong>当前收到 final action 后会立即播放/插播。对音乐播放风险较低；若未来 AI 能删除歌单、购买或发送内容，应改为“模型提出动作 → UI 明示影响 → 用户确认 → 执行”。</div>
+      </section>
+
+      <section id="ui-css" class="chapter searchable">
+        <div class="chapter-head"><span class="chapter-no">11</span><div><h2>UI、CSS、响应式与可访问性</h2><p>江南视觉不是一张背景图，而是全局 token、布局、组件主题覆盖和交互语义共同形成。</p></div></div>
+
+        <details class="module searchable" open><summary><span class="module-title">MainLayout：桌面应用外壳与移动端模式切换 <span class="source">layout/MainLayout.vue</span></span></summary><div class="module-body">
+          <p>桌面使用两列 CSS Grid：260px 侧栏 + minmax(0,1fr) 主区；主区内部 flex，再由独立滚动容器承载 RouterView。底部 PlayerBar fixed，侧栏/主区用 padding-bottom 预留高度。</p>
+          <ul><li><code>min-width:0</code> 和 <code>minmax(0,1fr)</code> 防长标题撑破 Grid。</li><li><code>height:100dvh</code> 并保留 min-height:100vh，兼容移动浏览器动态地址栏。</li><li><code>overscroll-behavior:contain</code> 限制滚动链；<code>scrollbar-gutter:stable</code> 避免滚动条出现时横向抖动。</li><li><code>isolation:isolate</code> 建立可控层叠上下文，多层背景与浮层不外溢。</li><li>960px 下改为单列、自然文档滚动，顶部搜索 sticky，播放器仍 fixed。</li></ul>
+          <div class="callout--warm callout"><strong>易错点：</strong>返回按钮 left=324px 与侧栏宽度强耦合；history.length 可能回到站外；移动 Grid 声明 player area 但播放器仍 fixed；多层 blur/gradient 可能增加 GPU 压力。</div>
+          <div class="evidence"><code>MainLayout.vue:37-90,93-181,291-375,466-549</code></div>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">全局设计 Token 与主题级联 <span class="source">style.css / settings.ts</span></span></summary><div class="module-body">
+          <div class="table-wrap"><table>
+            <thead><tr><th>Token 类别</th><th>例子</th><th>用途</th></tr></thead>
+            <tbody>
+              <tr><td>颜色/表面</td><td><code>--app-bg-color</code>、<code>--app-surface-1</code></td><td>页面、卡片、播放器基础材质</td></tr>
+              <tr><td>文字/语义</td><td><code>--app-ink</code>、<code>--app-danger</code></td><td>正文、次要文字、成功与错误</td></tr>
+              <tr><td>层级</td><td><code>--app-shadow-sm/md/lg</code></td><td>玻璃卡片与浮层深度</td></tr>
+              <tr><td>形状</td><td><code>--app-radius-sm…xl</code></td><td>控件、面板统一圆角</td></tr>
+              <tr><td>运行时</td><td><code>--app-font-scale</code>、<code>--app-glass-blur</code></td><td>Settings Store 实时修改</td></tr>
+            </tbody>
+          </table></div>
+          <p>主题通过 <code>html[data-music-theme]</code> 覆盖变量；组件 scoped SCSS 用 <code>:global(html[...] .component)</code> 响应根属性。动态背景开关也通过 data 属性隐藏 aurora，而不是逐组件传 prop。</p>
+          <div class="tags"><span class="tag">Design Tokens</span><span class="tag">CSS Cascade</span><span class="tag">Scoped + :global</span><span class="tag">data-* State</span><span class="tag">color-scheme</span></div>
+          <div class="callout--warm callout"><strong>主题债务：</strong>夜航极光与跟随系统共用规则；跟随系统未读取 prefers-color-scheme；部分大页面仍硬编码 rgba/紫色而未用 token；RecentTrackRow 等大量 !important 说明 specificity 已变复杂。</div>
+          <div class="evidence"><code>style.css:2-183</code>、<code>settings.ts:218-230</code></div>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">GlobalSearchDock：Combobox 键盘模型与异步建议 <span class="source">components/GlobalSearchDock.vue</span></span></summary><div class="module-body">
+          <p>它组合 AI 入口、搜索框、建议面板和登录入口，是全局交互密度最高的普通组件之一。</p>
+          <ul><li>220ms timer 防抖，输入变化后加载远端建议。</li><li>request token 防旧关键词结果覆盖。</li><li>本地下载集合 computed 过滤最多四条，与远端分组拼接。</li><li>ArrowUp/Down 环形移动，Enter 选择，Escape 关闭并 blur。</li><li>blur 检查 relatedTarget，并延迟 120ms；建议项 <code>@mousedown.prevent</code> 避免 click 前失焦。</li><li>local 建队列播放；artist/album/playlist 进详情；其他进搜索。</li></ul>
+          <h4>WAI-ARIA 结构</h4>
+          <p>input 使用 <code>role=combobox</code>、aria-autocomplete、aria-expanded、aria-controls、aria-activedescendant；面板用 listbox，项目用 option + aria-selected，且每项有稳定 ID。</p>
+          <div class="callout--warm callout"><strong>易错点：</strong>旧建议网络未 abort；本地/远端同曲不去重；Assistant 来源搜索故意清空输入是产品规则；大小写转换对特殊 locale 可能有边界。</div>
+          <div class="evidence"><code>GlobalSearchDock.vue:14-321,324-375</code></div>
+        </div></details>
+
+        <div class="grid-2">
+          <article class="card"><h3>SearchSuggestionPanel</h3><p>无内部业务状态。跨分组计算扁平索引，生成 option ID；把匹配文字拆为 before/match/after 并用 <code>&lt;mark&gt;</code>，不使用 v-html。Grid 在移动端从分类+内容双列变单列。</p><div class="evidence"><code>SearchSuggestionPanel.vue:5-110</code></div></article>
+          <article class="card"><h3>SideMenu</h3><p>菜单用配置数组和动态 <code>&lt;component :is&gt;</code> 渲染图标，RouterLink 导航；桌面 sticky，960px 变顶部三列。严格 path 相等导致详情页无高亮，且设置路由未列入菜单。</p><div class="evidence"><code>SideMenu.vue:13-82</code></div></article>
+          <article class="card"><h3>SongRowActions</h3><p>强类型 props/emits 的无状态操作条；所有按钮 <code>@click.stop</code>。全局 CSS 在 hover 时显示次要动作，并在 <code>@media(hover:none)</code> 强制可见，避免触屏没有 hover。</p><div class="evidence"><code>SongRowActions.vue:4-79</code>、<code>style.css:252-413</code></div></article>
+          <article class="card"><h3>GlassCard</h3><p>withDefaults 控制 padding，默认 slot 投影内容，是最小 slot 示例；但当前全仓未引用且固定深色，属于样例/遗留而不是现有 UI 基础设施。</p><div class="evidence"><code>GlassCard.vue:1-26</code></div></article>
+        </div>
+
+        <h3 style="margin-top:28px">项目中实际使用的 CSS 知识点</h3>
+        <div class="grid-3">
+          <article class="card"><h3>布局</h3><ul><li>Grid / Flex 组合</li><li><code>minmax()</code>、auto-fill</li><li><code>aspect-ratio</code></li><li>sticky / fixed / absolute</li><li>内部滚动与自然滚动切换</li></ul></article>
+          <article class="card"><h3>视觉</h3><ul><li>多层 gradient</li><li>backdrop-filter</li><li>mix-blend-mode</li><li>mask-image</li><li>伪元素绘图</li><li>box-shadow 层级</li></ul></article>
+          <article class="card"><h3>响应式</h3><ul><li>clamp / min / max / calc</li><li>100dvh</li><li>按断点逐列隐藏</li><li><code>@media(hover:none)</code></li><li>仅入口页有 reduced-motion</li></ul></article>
+        </div>
+
+        <h3 style="margin-top:28px">可访问性审计：做得好的与待补齐的</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>维度</th><th>已做</th><th>待补齐</th></tr></thead>
+          <tbody>
+            <tr><td>语义控件</td><td>大量交互使用真实 button/RouterLink；行也支持 Enter/Space</td><td>少数 role=button 可直接改 button，减少手工键盘逻辑</td></tr>
+            <tr><td>名称与状态</td><td>按钮 aria-label、aria-selected、aria-expanded、aria-disabled 较多</td><td>range 缺 label；toggle 缺 aria-pressed；部分文案中英混用</td></tr>
+            <tr><td>复合控件</td><td>搜索实现 combobox/listbox/activedescendant</td><td>Tab 尚缺方向键、aria-controls 与 roving tabindex</td></tr>
+            <tr><td>模态</td><td>role=dialog、aria-modal、Escape、滚动锁定、Teleport</td><td>普遍缺 focus trap、初始焦点、关闭后恢复焦点</td></tr>
+            <tr><td>动态与动画</td><td>入口页支持 prefers-reduced-motion；loading/empty/error 有文案</td><td>全局 equalizer、黑胶、skeleton、AI 脉冲缺统一 reduced-motion</td></tr>
+            <tr><td>图片</td><td>多数有 alt、lazy、async decoding、fallback 和 no-referrer</td><td>部分头像无 fallback；远端图与本地装饰图语义有错配</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="typescript" class="chapter searchable">
+        <div class="chapter-head"><span class="chapter-no">12</span><div><h2>TypeScript、浏览器 API 与通用算法</h2><p>类型不只是“给变量标注”，而是在模块边界表达合法状态并收口不可信数据。</p></div></div>
+
+        <div class="table-wrap"><table>
+          <thead><tr><th>TypeScript 能力</th><th>项目例子</th><th>解决的问题</th></tr></thead>
+          <tbody>
+            <tr><td>字面量联合</td><td>SearchCategory、PlayerPlayMode、AssistantIntent、DiscoverSection</td><td>非法状态不能随便写成任意字符串</td></tr>
+            <tr><td>判别联合</td><td><code>SearchResultState</code> 的 type + items</td><td>按 type 自动缩窄结果数组类型</td></tr>
+            <tr><td><code>as const</code> + indexed access</td><td>Settings 选项数组推导联合</td><td>运行时选项与编译期类型单一来源</td></tr>
+            <tr><td>泛型</td><td><code>request&lt;T&gt;</code>、<code>FilterOption&lt;T&gt;</code>、debounce/throttle</td><td>复用逻辑又保留调用方具体类型</td></tr>
+            <tr><td>Utility Types</td><td>Omit、Pick、Partial、Record、Parameters、ReturnType</td><td>从已有类型构造适合当前边界的子类型</td></tr>
+            <tr><td>类型守卫</td><td>isPlainObject、isPlayerTrack、API envelope 判断</td><td>把 unknown 安全缩窄后再使用</td></tr>
+            <tr><td>DOM 类型</td><td>HTMLInputElement、HTMLAudioElement、HTMLVideoElement、HTMLElement</td><td>安全读取 value/currentTime/scroll 等浏览器属性</td></tr>
+            <tr><td>模块类型导入</td><td><code>import type</code></td><td>配合 verbatimModuleSyntax，避免类型进入运行时 bundle</td></tr>
+          </tbody>
+        </table></div>
+
+        <details class="module searchable" open><summary><span class="module-title">运行时校验：TypeScript 管不到 localStorage 和网络 <span class="source">stores/* normalize</span></span></summary><div class="module-body">
+          <p>localStorage 的 JSON 即使写成 <code>as T</code> 也不会变安全。项目在 Settings、Player、Library、Assistant 中都从 <code>unknown</code> 开始，逐字段检查字符串、数字、数组、枚举和对象形状，并补默认值、去重、限长。</p>
+          <pre><code>// 编译期断言：不会检查真实数据
+const unsafe = JSON.parse(raw) as StoredState
+
+// 防御式边界：先 unknown，再 normalize
+const safe = normalizePayload(JSON.parse(raw) as unknown)</code></pre>
+          <p>API 层目前主要靠泛型，只提供编译期提示，未做响应运行时 schema。下一步可使用 Zod/Valibot、OpenAPI 客户端或契约测试。</p>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">debounce 与 throttle：不是同一个性能技巧 <span class="source">utils/timing.ts</span></span></summary><div class="module-body">
+          <div class="grid-2">
+            <div><h4>debounce</h4><p>连续触发只在停止一段时间后执行最后一次。适合 action hint 自动清除、搜索输入等待。项目实现保留 this/args/result，并提供 cancel 和 flush。</p></div>
+            <div><h4>throttle</h4><p>固定时间窗最多执行一次，同时保留尾调用。适合进度/音量拖动的持久化：UI 每次 input 更新，localStorage 最多每 200ms 写一次。</p></div>
+          </div>
+          <div class="evidence"><code>utils/timing.ts:1-143</code>、<code>player.ts:194-198</code></div>
+        </div></details>
+
+        <details class="module searchable"><summary><span class="module-title">页面数据适配器：为什么不直接复用 API 对象 <span class="source">utils/playerTrack.ts</span></span></summary><div class="module-body">
+          <p>页面 API 常给 <code>name / artistNames[] / durationMs / albumName</code>，播放器希望 <code>title / artist / duration / album</code>，且还需要结构化 artists 与原始毫秒。<code>buildPlayerTrack</code> 在边界统一转换并给默认值。</p>
+          <p>好处是播放器只处理一个模型；代价是调用方必须记得通过 Adapter。项目中 Local/Favorite/MiniPlayer 仍各自写了一份相似转换，可进一步统一。</p>
+          <div class="evidence"><code>utils/playerTrack.ts:4-99</code>、<code>types/music.ts:1-9</code></div>
+        </div></details>
+
+        <details class="module searchable"><summary><span class="module-title">歌词解析：正则与近线性匹配 <span class="source">utils/lyrics.ts</span></span></summary><div class="module-body">
+          <ol><li>正则找到一个原始行里的所有时间戳。</li><li>解析分钟、秒、毫秒并应用全局 offset。</li><li>去掉时间标签、规范空白、忽略空行和负时间。</li><li>排序得到时间序列。</li><li>原文逐行移动 translationIndex，只比较前后候选，0.6 秒内选最近译文。</li></ol>
+          <div class="callout"><strong>算法意识：</strong>若每条原文都扫描全部翻译是 O(n²)；利用两个有序序列的移动索引，可把实际工作量压到接近 O(n+m)。</div>
+        </div></details>
+
+        <h3 style="margin-top:28px">浏览器 API 使用地图</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>浏览器能力</th><th>用途</th><th>代表文件</th><th>注意事项</th></tr></thead>
+          <tbody>
+            <tr><td>HTMLAudioElement</td><td>全局音频播放、进度、缓冲、模式切换</td><td><code>stores/player.ts</code></td><td>play 返回 Promise；src 规范化；事件是事实来源</td></tr>
+            <tr><td>HTMLVideoElement</td><td>MV 播放、seekable、清晰度</td><td><code>MvPlayerDialog.vue</code></td><td>自定义 controls 后要自己补可访问性与全部能力</td></tr>
+            <tr><td>localStorage</td><td>播放现场、设置、音乐库、AI、隐藏历史</td><td><code>stores/*</code></td><td>配额/隐私模式会失败；数据必须 normalize 和版本化</td></tr>
+            <tr><td>IntersectionObserver</td><td>发现页无限滚动</td><td><code>HomeDiscover/index.vue</code></td><td>需要 fallback、断开观察、正确 root</td></tr>
+            <tr><td>ReadableStream/TextDecoder</td><td>AI SSE 增量文本</td><td><code>api/ai.ts</code></td><td>网络 chunk 不等于字符或事件边界</td></tr>
+            <tr><td>AbortController</td><td>停止 AI 响应</td><td><code>assistant.ts</code></td><td>页面普通请求多数仅 token 未真正 abort</td></tr>
+            <tr><td>Clipboard</td><td>分享详情 URL</td><td>Playlist/Album/Artist</td><td>需要安全上下文和用户授权</td></tr>
+            <tr><td>History / Location</td><td>返回、路由、复制当前 URL</td><td>Router / MainLayout</td><td>history.length 不代表站内历史</td></tr>
+            <tr><td>DOM Dataset / CSSStyleDeclaration</td><td>主题、fallback 标记、CSS 变量</td><td>Settings / 图片组件</td><td>适合跨组件低耦合状态</td></tr>
+            <tr><td>Timers</td><td>轮播、验证码、QR 轮询、debounce</td><td>Banner/Auth/timing</td><td>必须防重入并在结束/卸载时清理</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="callout--warm callout"><strong>类型层次可优化：</strong><code>api/player.ts</code> 从 Store types 导入；audioQuality util 从 Settings Store 导入类型；artistRoute util 又依赖 Search view 的工具，说明共享领域类型和路由 helper 可上移到 <code>src/types</code>、<code>src/domain</code>、<code>src/router/helpers</code>。</div>
+      </section>
+
+      <section id="flows" class="chapter searchable">
+        <div class="chapter-head"><span class="chapter-no">13</span><div><h2>六条端到端流程：把零散知识连起来</h2><p>真正理解项目，要能从一次用户动作追踪到网络、Store、浏览器和 UI。</p></div></div>
+
+        <details class="module searchable" open><summary><span class="module-title">流程 A · 搜索一首歌并播放</span></summary><div class="module-body">
+          <ol>
+            <li>用户在 GlobalSearchDock 输入；v-model 更新 keywordInput。</li>
+            <li>220ms 后请求 suggestions；本地 computed 建议与远端建议合并。</li>
+            <li>用户按 Enter；buildSearchRoute 生成 <code>/search?q=...&amp;type=song</code>。</li>
+            <li>Search composable 的 route watch 触发 loadSearch，API 结果归一化成判别联合。</li>
+            <li>SearchSongTable emit select-track；composable 把当前页可播歌曲全部 buildPlayerTrack。</li>
+            <li>Player Store 设队列、解析音质和音源、给 Audio 设置 src 并 play。</li>
+            <li>Audio 事件回写 Store；MainLayout 中常驻的 PlayerBar 与详情自动刷新。</li>
+          </ol>
+          <div class="evidence"><code>GlobalSearchDock.vue → Search/utils.ts → useSearchPage.ts → playerTrack.ts → player.ts → PlayerBar.vue</code></div>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">流程 B · 进入收藏页但尚未登录</span></summary><div class="module-body">
+          <ol>
+            <li>Router 看到 meta.requiresAuth。</li>
+            <li>Auth Store initialize 复用或发起会话请求；Cookie 自动随 request 携带。</li>
+            <li>未登录：守卫打开 QR Dialog，并 replace 到 <code>/home?redirect=/favorite-music</code>。</li>
+            <li>Auth Store 获取 key、生成 QR，用递归 setTimeout 轮询。</li>
+            <li>手机确认后轮询停止；最多五次强制同步 session，等待 Cookie 与资料稳定。</li>
+            <li>登录成功关闭弹层，redirectAfterLogin 检查目标并 router.replace。</li>
+            <li>Music Library 的 currentUserKey 从 guest 变 user:id，合并访客数据并加载账号快照。</li>
+          </ol>
+          <div class="callout"><strong>一次流程同时包含：</strong>异步导航守卫、Promise 去重、Cookie 会话、轮询、最终一致性重试、重定向和跨 Store 用户隔离。</div>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">流程 C · 收藏与下载同一首歌</span></summary><div class="module-body">
+          <ol>
+            <li>SongRowActions 只 emit favorite/download，父层提供当前歌曲。</li>
+            <li>页面用 Adapter 生成 PlayerTrack。</li>
+            <li>toggleFavorite upsert 到当前用户的 favoriteTracks，并持久化。</li>
+            <li>downloadLocalTrack 用 Set 防重复，任务进入 queued。</li>
+            <li>调度器读取下载并发，启动 runDownloadTask；状态变 downloading。</li>
+            <li>请求体带目录、音质、歌词、命名格式；后端下载文件并返回路径。</li>
+            <li>Store 把结果加入 downloadedTracks；computed 用 Map 合并收藏与下载维度。</li>
+            <li>LocalMusic/FavoriteMusic 同时看到这首歌，但各自页面语义不同。</li>
+          </ol>
+          <div class="callout--warm callout"><strong>边界：</strong>浏览器只管理元数据和任务 UI，文件写在后端机器；前端 remove 不等于删除磁盘文件。</div>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">流程 D · 打开全屏详情并同步歌词</span></summary><div class="module-body">
+          <ol>
+            <li>点击 PlayerBar 封面，Player Store 将 isDetailVisible 设 true。</li>
+            <li>MainLayout 隐藏底栏，PlayerDetailDialog Teleport 到 body 并锁滚动。</li>
+            <li>watch 当前 track id，请求歌词；request token 使旧歌歌词失效。</li>
+            <li>parseLyricText 解析时间戳与 offset；mergeLyrics 对齐译文。</li>
+            <li>Audio timeupdate 更新 currentTimeSeconds；activeLyricIndex computed 更新。</li>
+            <li>nextTick 后活动歌词 scrollIntoView 到中央。</li>
+            <li>用户点歌词调用 seekToSeconds，Audio.currentTime 与 Store 继续同步。</li>
+          </ol>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">流程 E · AI 说“播放适合夜晚的歌”</span></summary><div class="module-body">
+          <ol>
+            <li>Panel 收集输入和当前 route context。</li>
+            <li>Assistant Store 取最近 8 条对话、当前歌曲和队列前 6 首。</li>
+            <li>立即插入 user 与 streaming assistant 消息，UI 有反馈。</li>
+            <li>Fetch SSE，TextDecoder 增量解析 text-delta，逐步更新消息。</li>
+            <li>final result 给出 reply 与 <code>play_song</code> action。</li>
+            <li>Store 验证并映射歌曲为 PlayerTrack，调用 playerStore.playQueue。</li>
+            <li>若 SSE 失败，普通 chat 接口兜底；若用户停止，AbortController 中止。</li>
+          </ol>
+        </div></details>
+
+        <details class="module searchable" open><summary><span class="module-title">流程 F · 切换主题和字号</span></summary><div class="module-body">
+          <ol>
+            <li>Settings 页面 v-model 直接修改 storeToRefs 得到的 theme/fontSize。</li>
+            <li>computed snapshot 变化，deep watch 写版本化 localStorage。</li>
+            <li>外观 watch 同步 <code>documentElement.dataset</code> 与 CSS 变量。</li>
+            <li>全局 :root token 被主题选择器覆盖。</li>
+            <li>各 scoped 组件中的 :global 主题规则命中，整站即时改变。</li>
+            <li>下次加载 App.vue 实例化 Store，immediate watch 重新应用偏好。</li>
+          </ol>
+          <div class="callout"><strong>核心思想：</strong>用 CSS 级联传播外观状态，比把 theme prop 从 App 一层层传到几十个组件更低耦合。</div>
+        </div></details>
+      </section>
+
+      <section id="roadmap" class="chapter searchable">
+        <div class="chapter-head"><span class="chapter-no">14</span><div><h2>工程风险、重构方向与学习路线</h2><p>下面区分“已实现亮点”“源码可见问题”和“适合练习的改造”。</p></div></div>
+
+        <h3>最值得学习的 12 个实现</h3>
+        <div class="grid-3">
+          <article class="card"><h3>URL 单一状态源</h3><p>搜索页的关键词、类型和页码可刷新、分享、前进后退。</p></article>
+          <article class="card"><h3>领域 Adapter</h3><p>多种歌曲 DTO 统一进 PlayerTrack，播放器不认识页面细节。</p></article>
+          <article class="card"><h3>Audio 事件状态机</h3><p>加载、缓冲、播放、暂停、结束和错误由真实媒体事件驱动。</p></article>
+          <article class="card"><h3>持久化防御</h3><p>localStorage 数据版本化、normalize、限长、去重和按用户隔离。</p></article>
+          <article class="card"><h3>异步竞态意识</h3><p>搜索、详情、歌词、MV、建议普遍使用 request token。</p></article>
+          <article class="card"><h3>Observer 无限滚动</h3><p>自定义滚动根、预加载 margin、nextTick 与 disconnect 完整配套。</p></article>
+          <article class="card"><h3>并发下载队列</h3><p>队列、去重 Set、active 计数和设置驱动的并发上限。</p></article>
+          <article class="card"><h3>流式 AI</h3><p>ReadableStream、TextDecoder、buffer、Abort 与普通请求降级。</p></article>
+          <article class="card"><h3>结构化 AI 动作</h3><p>白名单 Intent 由前端执行，不解析自然语言做任意动作。</p></article>
+          <article class="card"><h3>模态生命周期</h3><p>Teleport、v-model、Escape、滚动锁、请求失效和媒体暂停。</p></article>
+          <article class="card"><h3>主题 Token</h3><p>Settings → dataset/CSS vars → 全站级联，不做多层 prop drilling。</p></article>
+          <article class="card"><h3>渐进式降级</h3><p>静态 Pages、首页 mock、MV seed→detail→source、云历史→队列回退。</p></article>
+        </div>
+
+        <h3 style="margin-top:30px">源码中值得优先验证的问题</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>优先</th><th>问题</th><th>影响</th><th>学习型修复方向</th></tr></thead>
+          <tbody>
+            <tr><td>高</td><td><code>audio.src</code> 绝对 URL 与相对 <code>/api</code> 比较</td><td>相同音源可能被误判不同、重复加载</td><td>用 <code>new URL(url, location.origin).href</code> 规范化，或比较 currentSrc</td></tr>
+            <tr><td>高</td><td>顺序模式自动播到末尾会回第 0 首，但 hasNext 显示 false</td><td>UI 语义和自动行为不一致</td><td>明确 sequential 与 list-loop 的产品规则并写单元测试</td></tr>
+            <tr><td>高</td><td>所有 Dialog/Drawer 基本没有焦点圈定与恢复</td><td>键盘和屏幕阅读器用户可能离开模态</td><td>封装 useModalFocus 或引入经过验证的 headless dialog</td></tr>
+            <tr><td>中</td><td>多数页面只用 token，不真正 abort 请求</td><td>浪费网络；旧工作仍在服务端进行</td><td>watch cleanup + AbortController，统一可取消请求助手</td></tr>
+            <tr><td>中</td><td>详情页 like/follow 是本地 ref 且切实体不重置</td><td>视觉状态可能串到下一实体</td><td>进入 watch 时重置，或接真实 API / 持久化 Store</td></tr>
+            <tr><td>中</td><td>大 SFC、歌曲操作和 formatter 重复</td><td>修一处漏多处，样式漂移</td><td>拆 composable、结果面板、共享 formatter 和页面壳</td></tr>
+            <tr><td>中</td><td>分类、榜单选择、Artist tab 不进入 URL</td><td>刷新/分享不能恢复现场</td><td>把可导航状态写 query，临时 UI 仍留 ref</td></tr>
+            <tr><td>中</td><td>“跟随系统”未 matchMedia，动画缺 reduced-motion</td><td>设置名不副实，动效可访问性不足</td><td>监听 media query；全局 token 控制 motion duration</td></tr>
+            <tr><td>低</td><td>HomeSearchBar、AuthEntry、GlassCard、部分 MiniPlayer 配置未引用</td><td>增加认知和维护成本</td><td>确认产品计划后接入、删除或移到 examples</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="callout--danger callout"><strong>跨前后端安全边界：</strong>当前“下载目录”和“本地文件 path”来自浏览器并被后端用于文件系统操作。部署前必须由服务端限制安全根目录、验证最终路径仍在根内，并用不可猜的 file ID 代替客户端绝对路径。前端类型不能替代服务端权限校验。</div>
+
+        <h3 style="margin-top:30px">四阶段学习路线</h3>
+        <div class="grid-4">
+          <article class="card"><h3>阶段 1 · Vue 基础</h3><ol><li>main/App</li><li>Home 轻组件</li><li>Props / Emits</li><li>RouterLink</li><li>Grid 响应式</li></ol><p><strong>产出：</strong>独立写一个歌单卡片区。</p></article>
+          <article class="card"><h3>阶段 2 · 页面状态</h3><ol><li>Search composable</li><li>路由 query</li><li>判别联合</li><li>分页与错误态</li><li>request 层</li></ol><p><strong>产出：</strong>给筛选加 URL 同步和可取消请求。</p></article>
+          <article class="card"><h3>阶段 3 · 领域状态</h3><ol><li>Settings Store</li><li>Auth Promise/轮询</li><li>Player 状态机</li><li>Library 迁移</li><li>持久化校验</li></ol><p><strong>产出：</strong>为播放模式和存储 normalize 写测试。</p></article>
+          <article class="card"><h3>阶段 4 · 高级交互</h3><ol><li>Observer</li><li>Teleport 焦点</li><li>Audio/Video</li><li>LRC 算法</li><li>SSE/Abort/AI action</li></ol><p><strong>产出：</strong>补无障碍 Dialog 和可靠 SSE parser。</p></article>
+        </div>
+
+        <h3 style="margin-top:30px">建议练习题（由易到难）</h3>
+        <ol class="checklist">
+          <li>让首页 Banner 根据 targetType/targetId 真正导航，并为空数组加状态。</li>
+          <li>让 SearchPlaylistGrid 整卡进入歌单详情，并补键盘和 aria-label。</li>
+          <li>把 formatPlayCount 提成共享 formatter，替换所有重复实现。</li>
+          <li>实现真正的“跟随系统”，监听 prefers-color-scheme change 并清理监听。</li>
+          <li>把 Artist tab、Rankings activeId、MV category/page 同步到 URL。</li>
+          <li>为 HomeDiscover 增加 Observer 不可用时的“加载更多”按钮。</li>
+          <li>用 AbortController 改造搜索/详情 watch，并区分 abort 与真实错误。</li>
+          <li>修正 Player 顺序模式和 URL 比较，写覆盖末尾、暂停恢复、换音质的测试。</li>
+          <li>封装支持初始焦点、Tab 循环、Escape、焦点恢复和嵌套的 Dialog 基础设施。</li>
+          <li>让 MV 切清晰度保留 currentTime 和播放/暂停状态，并 catch play Promise。</li>
+          <li>把 HomeDiscover 拆成 composable、FilterPanel 和三个结果组件。</li>
+          <li>为 API 响应引入运行时 schema，并展示类型错误如何转成友好错误。</li>
+        </ol>
+
+        <div class="callout"><strong>判断是否真正学会：</strong>不要只问“ref 怎么写”，而要能回答：这个状态属于页面、Store、URL 还是浏览器？它是否需要持久化？异步返回过期怎么办？组件卸载要清什么？键盘用户怎么完成同一动作？</div>
+      </section>
+
+      <section id="index" class="chapter searchable">
+        <div class="chapter-head"><span class="chapter-no">15</span><div><h2>源码学习索引</h2><p>按目标快速定位最值得阅读的文件。</p></div></div>
+
+        <div class="table-wrap"><table>
+          <thead><tr><th>学习目标</th><th>首选文件</th><th>继续阅读</th></tr></thead>
+          <tbody>
+            <tr><td>应用启动与插件顺序</td><td><code>src/main.ts</code>、<code>src/App.vue</code></td><td><code>vite.config.ts</code>、<code>tsconfig.json</code></td></tr>
+            <tr><td>嵌套路由与守卫</td><td><code>src/router/index.ts</code></td><td><code>src/layout/MainLayout.vue</code>、<code>stores/auth.ts</code></td></tr>
+            <tr><td>Vue 基础组件</td><td><code>views/home/components/RecomendSongs.vue</code></td><td><code>Hotsinger.vue</code>、<code>BannerList.vue</code></td></tr>
+            <tr><td>组件通信</td><td><code>components/SongRowActions.vue</code></td><td><code>SearchToolbar.vue</code>、<code>CommentsPanel.vue</code></td></tr>
+            <tr><td>Composable 页面分层</td><td><code>views/Search/useSearchPage.ts</code></td><td><code>Search/index.vue</code>、<code>types.ts</code>、<code>utils.ts</code></td></tr>
+            <tr><td>URL 状态</td><td><code>views/Search/utils.ts</code></td><td><code>GlobalSearchDock.vue</code></td></tr>
+            <tr><td>无限滚动</td><td><code>views/HomeDiscover/index.vue</code></td><td><code>api/home.ts</code></td></tr>
+            <tr><td>统一请求封装</td><td><code>utils/request.ts</code></td><td><code>src/api/*.ts</code></td></tr>
+            <tr><td>简单 Pinia + 主题</td><td><code>stores/settings.ts</code></td><td><code>views/Settings/index.vue</code>、<code>style.css</code></td></tr>
+            <tr><td>异步轮询与会话</td><td><code>stores/auth.ts</code></td><td><code>components/AuthDialog.vue</code>、<code>api/auth.ts</code></td></tr>
+            <tr><td>音频状态机</td><td><code>stores/player.ts</code></td><td><code>stores/player/*</code>、<code>PlayerBar.vue</code></td></tr>
+            <tr><td>歌词算法</td><td><code>utils/lyrics.ts</code></td><td><code>PlayerDetailDialog.vue</code></td></tr>
+            <tr><td>持久化与迁移</td><td><code>stores/musicLibrary.ts</code></td><td><code>LocalMusic</code>、<code>FavoriteMusic</code></td></tr>
+            <tr><td>并发任务队列</td><td><code>stores/musicLibrary.ts:594+</code></td><td><code>api/player.ts</code></td></tr>
+            <tr><td>Video 与媒体弹层</td><td><code>Mv/components/MvPlayerDialog.vue</code></td><td><code>api/mv.ts</code>、<code>Mv/index.vue</code></td></tr>
+            <tr><td>流式 SSE</td><td><code>api/ai.ts</code></td><td><code>stores/assistant.ts</code>、<code>AiAssistantPanel.vue</code></td></tr>
+            <tr><td>可访问搜索建议</td><td><code>GlobalSearchDock.vue</code></td><td><code>SearchSuggestionPanel.vue</code></td></tr>
+            <tr><td>复杂 CSS 视觉</td><td><code>MainLayout.vue</code>、<code>PlayerDetailDialog.vue</code></td><td><code>PlayerEntry/index.vue</code>、<code>style.css</code></td></tr>
+          </tbody>
+        </table></div>
+
+        <h3 style="margin-top:28px">页面模块总览</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>页面</th><th>入口路由</th><th>核心知识点</th></tr></thead>
+          <tbody>
+            <tr><td>PlayerEntry</td><td><code>/</code></td><td>品牌入口、跨路由 Store、复杂视觉、reduced motion</td></tr>
+            <tr><td>Home</td><td><code>/home</code></td><td>聚合首屏、父子 props、轮播、静态降级</td></tr>
+            <tr><td>HomeDiscover</td><td><code>/discover/:section</code></td><td>筛选、泛型、分页去重、IntersectionObserver</td></tr>
+            <tr><td>Search</td><td><code>/search</code></td><td>URL 状态、Composable、判别联合、分页</td></tr>
+            <tr><td>Rankings</td><td><code>/rankings</code></td><td>Master–Detail、渐进合并、sticky 内滚动</td></tr>
+            <tr><td>Playlist</td><td><code>/playlist/:id</code></td><td>动态详情、Fisher–Yates、评论 target、Clipboard</td></tr>
+            <tr><td>Album</td><td><code>/album/:id</code></td><td>日期/歌手模型、队列、响应式表格</td></tr>
+            <tr><td>Artist</td><td><code>/artist/:id</code></td><td>联合 tab、多内容面板、MV/专辑复用</td></tr>
+            <tr><td>MV</td><td><code>/mv</code></td><td>分类分页、渐进弹层、Video、清晰度、评论</td></tr>
+            <tr><td>MiniPlayer</td><td><code>/mini-player</code></td><td>云历史/队列回退、续播、隐藏墓碑</td></tr>
+            <tr><td>LocalMusic</td><td><code>/local-music</code></td><td>下载集合、账号隔离、本地代理播放</td></tr>
+            <tr><td>FavoriteMusic</td><td><code>/favorite-music</code></td><td>鉴权路由、收藏集合、登录后回跳</td></tr>
+            <tr><td>Settings</td><td><code>/settings</code></td><td>配置驱动表单、Store v-model、主题 token</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <footer class="footnote">
+        本文基于 2026-07-13 的 <code>D:\your-music</code> 当前工作区源码生成。行号会随代码修改而变化；路径和机制比绝对行号更值得长期记忆。
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const themeButton = document.getElementById('theme-toggle');
+    const readSavedTheme = () => {
+      try { return localStorage.getItem('frontend-guide-theme'); }
+      catch { return null; }
+    };
+    const saveTheme = (theme) => {
+      try { localStorage.setItem('frontend-guide-theme', theme); }
+      catch { /* file:// 或隐私模式可能拒绝存储，但不应影响文档使用。 */ }
+    };
+    const syncThemeButton = () => {
+      const isDark = root.dataset.theme === 'dark';
+      themeButton.setAttribute('aria-pressed', String(isDark));
+      themeButton.textContent = isDark ? '切换浅色' : '切换深色';
+    };
+    const savedTheme = readSavedTheme();
+    if (savedTheme === 'dark') root.dataset.theme = 'dark';
+    syncThemeButton();
+
+    themeButton.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      saveTheme(root.dataset.theme);
+      syncThemeButton();
+    });
+
+    const progress = document.getElementById('reading-progress');
+    const updateProgress = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      progress.style.width = `${max > 0 ? (scrollY / max) * 100 : 0}%`;
+    };
+    addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    const tocLinks = [...document.querySelectorAll('.toc a')];
+    const sections = tocLinks.map((link) => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+    if ('IntersectionObserver' in window) {
+      const activeObserver = new IntersectionObserver((entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        tocLinks.forEach((link) => link.classList.toggle('is-active', link.getAttribute('href') === `#${visible.target.id}`));
+      }, { rootMargin: '-18% 0px -70% 0px', threshold: [0, 0.2, 0.6] });
+      sections.forEach((section) => activeObserver.observe(section));
+    } else if (tocLinks[0]) {
+      tocLinks[0].classList.add('is-active');
+    }
+
+    const searchInput = document.getElementById('doc-search');
+    const searchStatus = document.getElementById('doc-search-status');
+    const modules = [...document.querySelectorAll('.module')];
+    const searchableChapters = [...document.querySelectorAll('.chapter.searchable')];
+    searchInput.addEventListener('input', () => {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      modules.forEach((module) => {
+        const hit = !query || module.textContent.toLocaleLowerCase().includes(query);
+        module.hidden = !hit;
+        if (query && hit) module.open = true;
+      });
+      searchableChapters.forEach((chapter) => {
+        const ownCards = [...chapter.querySelectorAll(':scope > .card, :scope > .grid-2 > .card, :scope > .grid-3 > .card, :scope > .grid-4 > .card')];
+        ownCards.forEach((card) => { card.hidden = Boolean(query) && !card.textContent.toLocaleLowerCase().includes(query); });
+        const hasHit = !query || chapter.textContent.toLocaleLowerCase().includes(query) || [...chapter.querySelectorAll('.module')].some((item) => !item.hidden);
+        chapter.hidden = !hasHit;
+      });
+      const visibleChapterCount = searchableChapters.filter((chapter) => !chapter.hidden).length;
+      const visibleModuleCount = modules.filter((module) => !module.hidden).length;
+      searchStatus.textContent = query
+        ? `${visibleChapterCount} 个章节 · ${visibleModuleCount} 个模块匹配“${searchInput.value.trim()}”`
+        : `${searchableChapters.length} 个章节 · ${modules.length} 个折叠知识模块`;
+    });
+  </script>
+</body>
+</html>

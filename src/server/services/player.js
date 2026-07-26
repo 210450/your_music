@@ -60,9 +60,12 @@ async function fetchBrowserSongUrl(id, cookie) {
 
 export async function resolveSongSource(id, level, options = {}) {
   const cookie = String(options.cookie ?? '').trim()
-  const attempts = cookie
-    ? [() => fetchSongUrl(id, level, cookie), () => fetchBrowserSongUrl(id, cookie)]
-    : [() => fetchBrowserSongUrl(id), () => fetchSongUrl(id, level)]
+  const preferBrowser = options.preferBrowser === true
+  const qualitySource = () => fetchSongUrl(id, level, cookie)
+  const browserSource = () => fetchBrowserSongUrl(id, cookie)
+  const attempts = preferBrowser
+    ? [browserSource, qualitySource]
+    : [qualitySource, browserSource]
   let song = null
   let sourceMode = ''
 

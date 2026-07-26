@@ -27,6 +27,7 @@ function handleOpen() {
     @click="handleOpen"
   >
     <AiSparkIcon class="assistant-entry__icon" />
+    <span class="assistant-entry__label">问小江</span>
     <span class="assistant-entry__tooltip" role="tooltip">
       {{ isAssistantEnabled ? 'AI 点歌' : 'AI 已关闭' }}
     </span>
@@ -39,8 +40,10 @@ function handleOpen() {
   width: 44px;
   height: 44px;
   padding: 0;
-  display: inline-grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   border: 1px solid rgba(226, 210, 166, 0.09);
   border-radius: var(--app-radius-lg);
   background:
@@ -89,6 +92,13 @@ function handleOpen() {
   height: 19px;
 }
 
+.assistant-entry__label {
+  color: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
 .assistant-entry__tooltip {
   position: absolute;
   top: calc(100% + 8px);
@@ -109,6 +119,36 @@ function handleOpen() {
   transition:
     opacity 180ms ease,
     transform 180ms ease;
+}
+
+:global(html[data-music-theme='浅色'] .assistant-entry) {
+  border-color: rgba(255, 255, 255, 0.64);
+  background:
+    linear-gradient(180deg, rgba(252, 254, 253, 0.62), rgba(232, 244, 241, 0.42)),
+    rgba(252, 254, 253, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.68),
+    0 10px 22px rgba(52, 86, 81, 0.08);
+  color: #3d746f;
+  backdrop-filter: none;
+}
+
+:global(html[data-music-theme='浅色'] .assistant-entry:hover),
+:global(html[data-music-theme='浅色'] .assistant-entry:focus-visible),
+:global(html[data-music-theme='浅色'] .assistant-entry--active) {
+  background:
+    linear-gradient(180deg, rgba(252, 254, 253, 0.78), rgba(232, 244, 241, 0.54)),
+    rgba(95, 153, 148, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.76),
+    0 14px 28px rgba(52, 86, 81, 0.12);
+}
+
+:global(html[data-music-theme='浅色'] .assistant-entry__tooltip) {
+  border-color: rgba(255, 255, 255, 0.62);
+  background: rgba(249, 253, 252, 0.86);
+  color: rgba(38, 63, 61, 0.74);
+  box-shadow: 0 10px 20px rgba(52, 86, 81, 0.10);
 }
 
 .assistant-entry:hover .assistant-entry__tooltip,

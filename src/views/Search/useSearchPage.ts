@@ -12,6 +12,11 @@ import { usePlayerStore } from '@/stores/player'
 import type { ArtistRef } from '@/types/music'
 import { resolveAlbumRoute } from '@/utils/albumRoute'
 import { buildPlayerTrack } from '@/utils/playerTrack'
+import {
+  FRIENDLY_CONTENT_ERROR_DESCRIPTION,
+  FRIENDLY_CONTENT_ERROR_TITLE,
+  logFriendlyContentError,
+} from '@/utils/friendlyError'
 import { getPageSize, getSearchTypeLabel } from './constants'
 import type { SearchResultState } from './types'
 import {
@@ -36,6 +41,7 @@ export function useSearchPage() {
 
   const loading = ref(false)
   const error = ref('')
+  const errorDescription = ref('')
   const searchResult = ref<SearchResultState | null>(null)
   let searchRequestToken = 0
 
@@ -95,6 +101,7 @@ export function useSearchPage() {
 
     loading.value = true
     error.value = ''
+    errorDescription.value = ''
 
     try {
       let nextState: SearchResultState
@@ -127,7 +134,9 @@ export function useSearchPage() {
       }
 
       searchResult.value = null
-      error.value = err instanceof Error ? err.message : '搜索失败，请稍后再试'
+      logFriendlyContentError('search-page', err)
+      error.value = FRIENDLY_CONTENT_ERROR_TITLE
+      errorDescription.value = FRIENDLY_CONTENT_ERROR_DESCRIPTION
     } finally {
       if (requestToken === searchRequestToken) {
         loading.value = false
@@ -158,6 +167,20 @@ export function useSearchPage() {
 
     const keyword = getRouteKeyword(route.query)
     await router.push(buildSearchRoute(keyword, type, 1, routeSourceOptions.value))
+  }
+
+  async function retrySearch() {
+    const keyword = getRouteKeyword(route.query)
+
+    if (!keyword) {
+      return
+    }
+
+    await loadSearch(keyword, activeType.value, currentPage.value)
+  }
+
+  async function goToDiscover() {
+    await router.push({ name: 'home' })
   }
 
   function toPlayerTrack(song: SearchSong) {
@@ -247,6 +270,7 @@ export function useSearchPage() {
         searchRequestToken += 1
         loading.value = false
         error.value = ''
+        errorDescription.value = ''
         searchResult.value = null
         return
       }
@@ -264,7 +288,9 @@ export function useSearchPage() {
     currentPage,
     currentTrackId,
     error,
+    errorDescription,
     formattedTotalCount,
+    goToDiscover,
     handleTrackSelect,
     hasKeyword,
     hasNextPage,
@@ -282,6 +308,7 @@ export function useSearchPage() {
     startIndex,
     switchSearchType,
     totalPages,
+    retrySearch,
     visibleItemCount,
   }
 }

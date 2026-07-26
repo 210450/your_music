@@ -112,17 +112,19 @@ function scheduleSuggestions() {
     window.clearTimeout(suggestionTimer)
   }
 
+  // 输入一变化就清掉旧联想，避免用户快速回车时误选上一次查询的结果。
+  // 同时让已经发出的旧请求失效，防止它晚到后重新写回过期数据。
+  suggestionRequestToken += 1
+  suggestions.value = []
+  suggestionsError.value = ''
+  activeSuggestionIndex.value = -1
+
   if (!trimmedKeyword.value) {
-    suggestions.value = []
-    suggestionsError.value = ''
     suggestionsLoading.value = false
-    activeSuggestionIndex.value = -1
-    suggestionRequestToken += 1
     return
   }
 
   suggestionsLoading.value = true
-  suggestionsError.value = ''
   suggestionTimer = window.setTimeout(() => {
     void loadSuggestions(trimmedKeyword.value)
   }, 220)
@@ -265,13 +267,10 @@ function handleInputKeydown(event: KeyboardEvent) {
     return
   }
 
-  if (event.key === 'Enter' && activeSuggestionIndex.value >= 0 && shouldShowSuggestions.value) {
-    const targetItem = flatSuggestions.value[activeSuggestionIndex.value]
-
-    if (targetItem) {
-      event.preventDefault()
-      void selectSuggestion(targetItem)
-    }
+  if (event.key === 'Enter') {
+    // 回车始终搜索输入框中的文字；联想项仍可通过鼠标或触摸直接选择。
+    event.preventDefault()
+    void submitSearch()
     return
   }
 
@@ -323,8 +322,6 @@ onBeforeUnmount(() => {
 
 <template>
   <section class="global-search" aria-label="全局搜索">
-    <AiCommandBar class="global-search__assistant" />
-
     <form ref="searchFormRef" class="global-search__form" @submit.prevent="submitSearch" @focusout="handleBlur">
       <div class="global-search__field">
         <Search class="global-search__field-icon" :stroke-width="1.9" />
@@ -371,6 +368,7 @@ onBeforeUnmount(() => {
       />
     </form>
 
+    <AiCommandBar class="global-search__assistant" />
     <AuthQuickAction class="global-search__auth" />
   </section>
 </template>
@@ -380,11 +378,11 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 14px;
-  width: min(100%, 940px);
+  gap: 12px;
+  width: min(100%, 980px);
   min-height: 0;
   margin-left: auto;
-  padding: 6px 0 0 64px;
+  padding: 8px 0 0 66px;
 }
 
 .global-search__assistant {
@@ -393,9 +391,9 @@ onBeforeUnmount(() => {
 
 .global-search__form {
   position: relative;
-  width: min(100%, 420px);
+  width: auto;
   max-width: 100%;
-  flex: 1 1 420px;
+  flex: 1 1 620px;
 }
 
 .global-search__field {
@@ -492,6 +490,72 @@ onBeforeUnmount(() => {
 
 .global-search__input::placeholder {
   color: rgba(177, 190, 174, 0.72);
+}
+
+:global(html[data-music-theme='浅色'] .global-search__field) {
+  height: 50px;
+  border-color: rgba(255, 255, 255, 0.62);
+  border-radius: 16px;
+  background: rgba(247, 251, 249, 0.88);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.76),
+    0 6px 16px rgba(54, 93, 88, 0.06);
+  backdrop-filter: none;
+}
+
+:global(html[data-music-theme='浅色'] .global-search__assistant.assistant-entry) {
+  width: auto;
+  min-width: 94px;
+  height: 50px;
+  border-radius: 14px;
+  background: rgba(239, 247, 244, 0.90);
+  border-color: rgba(255, 255, 255, 0.64);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.84),
+    0 10px 24px rgba(54, 93, 88, 0.08);
+}
+
+:global(html[data-music-theme='浅色'] .global-search__auth .auth-quick__button) {
+  min-width: 116px;
+  height: 50px;
+  border-radius: 14px;
+  background: rgba(239, 247, 244, 0.90);
+  border-color: rgba(255, 255, 255, 0.64);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.84),
+    0 10px 24px rgba(54, 93, 88, 0.08);
+}
+
+:global(html[data-music-theme='浅色'] .global-search__field:focus-within) {
+  border-color: rgba(95, 153, 148, 0.42);
+  background: rgba(235, 246, 242, 0.64);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 0 0 3px rgba(95, 153, 148, 0.14),
+    0 9px 20px rgba(54, 93, 88, 0.08);
+}
+
+:global(html[data-music-theme='浅色'] .global-search__field-icon) {
+  color: rgba(70, 127, 122, 0.58);
+}
+
+:global(html[data-music-theme='浅色'] .global-search__input) {
+  color: #263f3d;
+}
+
+:global(html[data-music-theme='浅色'] .global-search__input::placeholder) {
+  color: rgba(75, 102, 98, 0.52);
+}
+
+:global(html[data-music-theme='浅色'] .global-search__clear) {
+  background: rgba(95, 153, 148, 0.10);
+  color: rgba(70, 127, 122, 0.62);
+}
+
+:global(html[data-music-theme='浅色'] .global-search__clear:hover),
+:global(html[data-music-theme='浅色'] .global-search__clear:focus-visible) {
+  background: rgba(95, 153, 148, 0.18);
+  color: #315f5a;
 }
 
 .global-search__suggestions {

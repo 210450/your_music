@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { ChevronLeft, ChevronRight, Play, Video } from 'lucide-vue-next'
+import { ChevronLeft, ChevronRight, Compass, Play, RefreshCw, Video } from 'lucide-vue-next'
 import { computed, nextTick, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import {
   getFeaturedMvs,
   type MvFeaturedCategory,
@@ -10,6 +11,13 @@ import {
 } from '@/api/mv'
 import MvFeaturedCard from './components/MvFeaturedCard.vue'
 import MvPlayerDialog from './components/MvPlayerDialog.vue'
+import {
+  FRIENDLY_CONTENT_DISCOVER_LABEL,
+  FRIENDLY_CONTENT_ERROR_DESCRIPTION,
+  FRIENDLY_CONTENT_ERROR_TITLE,
+  FRIENDLY_CONTENT_RETRY_LABEL,
+  logFriendlyContentError,
+} from '@/utils/friendlyError'
 import { formatDurationMs } from '@/utils/playerTrack'
 
 // 这一组默认分类有两个作用：
@@ -52,6 +60,7 @@ const activeCollection = ref<MvFeaturedCollection>('all')
 const items = ref<MvFeaturedItem[]>([])
 const loading = ref(true)
 const error = ref('')
+const errorDescription = ref('')
 const activeMv = ref<MvFeaturedItem | null>(null)
 const playerVisible = ref(false)
 const currentPage = ref(1)
@@ -60,6 +69,7 @@ const gridBodyRef = ref<HTMLElement | null>(null)
 
 const PAGE_SIZE = 20
 const FALLBACK_MV_COVER_URL = '/jiangnan/jiangnan-banner-2.png'
+const router = useRouter()
 
 const featuredMv = computed(() => items.value[0] ?? null)
 const latestMvs = computed(() => items.value.slice(1, 5))
@@ -84,6 +94,7 @@ async function loadFeaturedPage(collection: MvFeaturedCollection, page: number) 
 
   loading.value = true
   error.value = ''
+  errorDescription.value = ''
 
   try {
     const data = await getFeaturedMvs(collection, {
@@ -108,7 +119,9 @@ async function loadFeaturedPage(collection: MvFeaturedCollection, page: number) 
       return
     }
 
-    error.value = err instanceof Error ? err.message : 'MV 页面加载失败'
+    logFriendlyContentError('mv-page', err)
+    error.value = FRIENDLY_CONTENT_ERROR_TITLE
+    errorDescription.value = FRIENDLY_CONTENT_ERROR_DESCRIPTION
     hasMore.value = false
   } finally {
     if (token === requestToken) {
@@ -143,6 +156,14 @@ function goToNextPage() {
   }
 
   void loadFeaturedPage(activeCollection.value, currentPage.value + 1)
+}
+
+function reloadCurrentCollection() {
+  void loadFeaturedPage(activeCollection.value, currentPage.value)
+}
+
+function goDiscover() {
+  void router.push({ name: 'home' })
 }
 
 function formatPlayCount(value?: number) {
@@ -221,7 +242,20 @@ onMounted(() => {
       </header>
 
       <div ref="gridBodyRef" class="mv-stage__body">
-        <div v-if="error" class="mv-stage__state mv-stage__state--error">{{ error }}</div>
+        <div v-if="error" class="mv-stage__state mv-stage__state--error">
+          <strong>{{ error }}</strong>
+          <span>{{ errorDescription }}</span>
+          <div class="mv-stage__state-actions">
+            <button class="mv-stage__state-button mv-stage__state-button--primary" type="button" @click="reloadCurrentCollection">
+              <RefreshCw :size="14" :stroke-width="2" />
+              <span>{{ FRIENDLY_CONTENT_RETRY_LABEL }}</span>
+            </button>
+            <button class="mv-stage__state-button" type="button" @click="goDiscover">
+              <Compass :size="14" :stroke-width="2" />
+              <span>{{ FRIENDLY_CONTENT_DISCOVER_LABEL }}</span>
+            </button>
+          </div>
+        </div>
 
         <div v-else-if="loading && items.length === 0" class="mv-grid mv-grid--skeleton" aria-hidden="true">
           <div v-for="item in 10" :key="item" class="mv-skeleton">
@@ -889,6 +923,7 @@ onMounted(() => {
 .mv-stage__state {
   display: grid;
   place-items: center;
+  gap: 8px;
   min-height: 320px;
   padding: 26px;
   border: 1px solid var(--mv-border);
@@ -900,6 +935,51 @@ onMounted(() => {
 
 .mv-stage__state--error {
   color: #ffd0d8;
+}
+
+.mv-stage__state strong,
+.mv-stage__state span {
+  display: block;
+}
+
+.mv-stage__state strong {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.mv-stage__state span {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mv-stage__state-actions {
+  margin-top: 8px;
+  display: inline-flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mv-stage__state-button {
+  min-height: 34px;
+  padding: 0 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid rgba(229, 213, 171, 0.12);
+  border-radius: 999px;
+  background: rgba(239, 229, 193, 0.06);
+  color: var(--mv-rice-soft);
+  cursor: pointer;
+}
+
+.mv-stage__state-button--primary {
+  border-color: rgba(249, 224, 159, 0.2);
+  background:
+    linear-gradient(90deg, rgba(232, 194, 111, 0.95), rgba(155, 175, 117, 0.92)),
+    rgba(26, 67, 52, 0.78);
+  color: #10221c;
 }
 
 .mv-stage__loading-note {
@@ -960,6 +1040,168 @@ onMounted(() => {
 .mv-stage__pager-icon {
   width: 14px;
   height: 14px;
+}
+
+:global(html[data-music-theme='浅色'] .mv-stage){
+  --mv-rice: #263f3d;
+  --mv-rice-soft: rgba(38, 63, 61, 0.70);
+  --mv-muted: rgba(75, 102, 98, 0.56);
+  --mv-gold: #b7924d;
+  --mv-gold-soft: rgba(183, 146, 77, 0.14);
+  --mv-green: #5f9994;
+  --mv-border: rgba(255, 255, 255, 0.58);
+  --mv-glass: rgba(252, 254, 253, 0.52);
+  --mv-deep: rgba(232, 244, 241, 0.40);
+  --mv-accent-1: rgba(95, 153, 148, 0.12);
+  --mv-accent-2: rgba(145, 187, 181, 0.12);
+  --mv-accent-strong: #5f9994;
+  background:
+    linear-gradient(90deg, rgba(252, 254, 253, 0.64), rgba(232, 244, 241, 0.48)),
+    radial-gradient(circle at 28% 0%, rgba(255, 255, 255, 0.42), transparent 30%),
+    url('/jiangnan/jiangnan-banner-2.png') center 56% / cover no-repeat,
+    rgba(232, 244, 241, 0.40);
+  background-blend-mode: normal, normal, soft-light, normal;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.68),
+    0 18px 44px rgba(52, 86, 81, 0.10);
+  backdrop-filter: blur(16px) saturate(0.94);
+}
+
+:global(html[data-music-theme='浅色'] .mv-stage__aurora){
+  opacity: 0.56;
+}
+
+:global(html[data-music-theme='浅色'] .mv-stage__light){
+  opacity: 0.14;
+  mix-blend-mode: multiply;
+}
+
+:global(html[data-music-theme='浅色'] .mv-stage__hero){
+  border-bottom-color: rgba(95, 153, 148, 0.12);
+}
+
+:global(html[data-music-theme='浅色'] .mv-stage__body::-webkit-scrollbar-thumb){
+  background: rgba(95, 153, 148, 0.24);
+  background-clip: padding-box;
+}
+
+:global(html[data-music-theme='浅色'] .mv-stage__eyebrow),
+:global(html[data-music-theme='浅色'] .mv-showcase__stamp),
+:global(html[data-music-theme='浅色'] .mv-stage__pager),
+:global(html[data-music-theme='浅色'] .mv-stage__pager-button){
+  border-color: rgba(95, 153, 148, 0.14);
+  background: rgba(252, 254, 253, 0.52);
+  color: rgba(38, 63, 61, 0.68);
+}
+
+:global(html[data-music-theme='浅色'] .mv-stage__title),
+:global(html[data-music-theme='浅色'] .mv-showcase__copy h2),
+:global(html[data-music-theme='浅色'] .mv-showcase__latest-head),
+:global(html[data-music-theme='浅色'] .mv-stage__section-head),
+:global(html[data-music-theme='浅色'] .mv-showcase__latest-copy strong){
+  color: #263f3d;
+}
+
+:global(html[data-music-theme='浅色'] .mv-stage__desc),
+:global(html[data-music-theme='浅色'] .mv-showcase__copy p),
+:global(html[data-music-theme='浅色'] .mv-showcase__stats),
+:global(html[data-music-theme='浅色'] .mv-showcase__latest-copy span),
+:global(html[data-music-theme='浅色'] .mv-showcase__latest-duration),
+:global(html[data-music-theme='浅色'] .mv-stage__section-head span),
+:global(html[data-music-theme='浅色'] .mv-stage__loading-note),
+:global(html[data-music-theme='浅色'] .mv-stage__pager-label){
+  color: rgba(75, 102, 98, 0.58);
+}
+
+:global(html[data-music-theme='浅色'] .mv-stage__filter),
+:global(html[data-music-theme='浅色'] .mv-stage__pager-button),
+:global(html[data-music-theme='浅色'] .mv-stage__state-button){
+  border-color: rgba(95, 153, 148, 0.14);
+  background: rgba(252, 254, 253, 0.56);
+  color: rgba(38, 63, 61, 0.68);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.66);
+}
+
+:global(html[data-music-theme='浅色'] .mv-stage__filter:hover),
+:global(html[data-music-theme='浅色'] .mv-stage__filter:focus-visible),
+:global(html[data-music-theme='浅色'] .mv-stage__pager-button:hover:not(:disabled)){
+  border-color: rgba(95, 153, 148, 0.22);
+  background: rgba(95, 153, 148, 0.10);
+  color: #2f6f6a;
+}
+
+:global(html[data-music-theme='浅色'] .mv-stage__filter--active),
+:global(html[data-music-theme='浅色'] .mv-stage__state-button--primary){
+  border-color: rgba(95, 153, 148, 0.24);
+  background: linear-gradient(135deg, rgba(95, 153, 148, 0.94), rgba(145, 187, 181, 0.84));
+  color: #f7fbfa;
+  box-shadow: 0 10px 22px rgba(95, 153, 148, 0.18);
+}
+
+:global(html[data-music-theme='浅色'] .mv-showcase__poster),
+:global(html[data-music-theme='浅色'] .mv-showcase__latest),
+:global(html[data-music-theme='浅色'] .mv-stage__section),
+:global(html[data-music-theme='浅色'] .mv-showcase__copy),
+:global(html[data-music-theme='浅色'] .mv-skeleton),
+:global(html[data-music-theme='浅色'] .mv-stage__state){
+  border-color: rgba(255, 255, 255, 0.58);
+  background:
+    radial-gradient(circle at 16% 12%, rgba(255, 255, 255, 0.38), transparent 28%),
+    linear-gradient(180deg, rgba(252, 254, 253, 0.50), rgba(232, 244, 241, 0.30));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    0 14px 34px rgba(52, 86, 81, 0.10);
+}
+
+:global(html[data-music-theme='浅色'] .mv-showcase__poster::before){
+  border-color: rgba(255, 255, 255, 0.26);
+  box-shadow:
+    inset 0 0 0 1px rgba(5, 18, 16, 0.16),
+    inset 0 -60px 90px rgba(5, 18, 16, 0.30);
+}
+
+:global(html[data-music-theme='浅色'] .mv-showcase__image),
+:global(html[data-music-theme='浅色'] .mv-showcase__latest-cover){
+  filter: saturate(0.78) brightness(1.04) contrast(0.94);
+}
+
+:global(html[data-music-theme='浅色'] .mv-showcase__play){
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(5, 18, 16, 0.48);
+  color: rgba(255, 255, 255, 0.96);
+}
+
+:global(html[data-music-theme='浅色'] .mv-showcase__duration){
+  background: rgba(5, 18, 16, 0.56);
+  color: rgba(255, 255, 255, 0.94);
+}
+
+:global(html[data-music-theme='浅色'] .mv-showcase__latest-item){
+  background: transparent;
+}
+
+:global(html[data-music-theme='浅色'] .mv-showcase__latest-item:hover),
+:global(html[data-music-theme='浅色'] .mv-showcase__latest-item:focus-visible){
+  border-color: rgba(95, 153, 148, 0.16);
+  background: rgba(95, 153, 148, 0.09);
+}
+
+:global(html[data-music-theme='浅色'] .mv-skeleton__media){
+  background:
+    radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.32), transparent 28%),
+    linear-gradient(135deg, rgba(232, 244, 241, 0.82), rgba(217, 233, 229, 0.78));
+}
+
+:global(html[data-music-theme='浅色'] .mv-skeleton__line){
+  background: rgba(95, 153, 148, 0.12);
+}
+
+:global(html[data-music-theme='浅色'] .mv-stage__state--error){
+  color: #a85f59;
+}
+
+:global(html[data-music-theme='浅色'] .mv-stage__state strong){
+  color: #263f3d;
 }
 
 @keyframes mv-skeleton-shine {

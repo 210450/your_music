@@ -8,6 +8,7 @@
     "dev:web": "vite",
     "pretest": "npm run build",
     "test": "node --test scripts/project-health.test.mjs",
+    "audit:pages": "node scripts/page-route-audit.mjs",
     "build": "tsc && vite build --configLoader native",
     "build:github-pages": "tsc && vite build --mode github-pages --configLoader native && node scripts/github-pages-postbuild.mjs",
     "preview": "vite preview",

@@ -18,6 +18,13 @@ import { usePlayerStore } from '@/stores/player'
 import type { ArtistRef } from '@/types/music'
 import { resolveAlbumRoute } from '@/utils/albumRoute'
 import { buildArtistRoute } from '@/utils/artistRoute'
+import {
+  FRIENDLY_CONTENT_DISCOVER_LABEL,
+  FRIENDLY_CONTENT_ERROR_DESCRIPTION,
+  FRIENDLY_CONTENT_ERROR_TITLE,
+  FRIENDLY_CONTENT_RETRY_LABEL,
+  logFriendlyContentError,
+} from '@/utils/friendlyError'
 import { buildPlayerTrack, formatDurationMs } from '@/utils/playerTrack'
 
 const FALLBACK_COVER_URL = '/jiangnan/jiangnan-cover-bridge.png'
@@ -34,7 +41,9 @@ const activeRankingId = ref('')
 const rankingsLoading = ref(true)
 const detailLoading = ref(false)
 const rankingsError = ref('')
+const rankingsErrorDescription = ref('')
 const detailError = ref('')
+const detailErrorDescription = ref('')
 const activeSong = ref<SongCommentSeed | null>(null)
 const songCommentsVisible = ref(false)
 
@@ -44,6 +53,11 @@ const activeSummary = computed(() =>
   rankings.value.find((item) => item.id === activeRankingId.value) ?? rankings.value[0] ?? null,
 )
 const activeRanking = computed<RankingDetail | RankingSummary | null>(() => rankingDetail.value ?? activeSummary.value)
+const activeRankingIndex = computed(() => {
+  const index = rankings.value.findIndex((item) => item.id === activeRankingId.value)
+
+  return index >= 0 ? index : 0
+})
 const activeTracks = computed(() => rankingDetail.value?.tracks ?? [])
 const activeDescription = computed(() => {
   const description = activeRanking.value?.description?.trim()
@@ -87,6 +101,19 @@ function formatPlayCount(value?: number) {
 
 function formatRank(index: number) {
   return String(index + 1).padStart(2, '0')
+}
+
+const rankingToneClasses = [
+  'ranking-tone--mist',
+  'ranking-tone--leaf',
+  'ranking-tone--ink',
+  'ranking-tone--warm',
+  'ranking-tone--celadon',
+  'ranking-tone--rain',
+] as const
+
+function rankingToneClass(index: number) {
+  return rankingToneClasses[index % rankingToneClasses.length]
 }
 
 function handleCoverError(event: Event) {
@@ -223,9 +250,14 @@ async function handleOpenAlbum(song: Pick<RankingTrack, 'id' | 'albumId' | 'albu
   await router.push(targetRoute)
 }
 
+function goDiscover() {
+  void router.push({ name: 'home' })
+}
+
 async function loadRankings() {
   rankingsLoading.value = true
   rankingsError.value = ''
+  rankingsErrorDescription.value = ''
 
   try {
     const data = await getRankings()
@@ -235,7 +267,9 @@ async function loadRankings() {
   } catch (error) {
     rankings.value = []
     activeRankingId.value = ''
-    rankingsError.value = error instanceof Error ? error.message : '排行榜加载失败'
+    logFriendlyContentError('rankings-page', error)
+    rankingsError.value = FRIENDLY_CONTENT_ERROR_TITLE
+    rankingsErrorDescription.value = FRIENDLY_CONTENT_ERROR_DESCRIPTION
   } finally {
     rankingsLoading.value = false
   }
@@ -247,6 +281,7 @@ async function loadRankingDetail(id: string) {
   rankingDetail.value = null
   detailLoading.value = true
   detailError.value = ''
+  detailErrorDescription.value = ''
 
   try {
     const data = await getRankingDetail(id, DETAIL_TRACK_LIMIT)
@@ -267,7 +302,9 @@ async function loadRankingDetail(id: string) {
     }
   } catch (error) {
     if (token === detailRequestToken) {
-      detailError.value = error instanceof Error ? error.message : '榜单歌曲加载失败'
+      logFriendlyContentError('ranking-detail', error)
+      detailError.value = FRIENDLY_CONTENT_ERROR_TITLE
+      detailErrorDescription.value = FRIENDLY_CONTENT_ERROR_DESCRIPTION
     }
   } finally {
     if (token === detailRequestToken) {
@@ -280,6 +317,7 @@ watch(activeRankingId, (id) => {
   if (!id) {
     rankingDetail.value = null
     detailError.value = ''
+    detailErrorDescription.value = ''
     detailLoading.value = false
     return
   }
@@ -296,11 +334,19 @@ onMounted(() => {
   <section class="rankings-page">
     <div v-if="rankingsLoading" class="rankings-state">排行榜加载中...</div>
     <div v-else-if="rankingsError" class="rankings-state rankings-state--error">
-      <span>{{ rankingsError }}</span>
-      <button class="rankings-state__action" type="button" @click="loadRankings">
-        <RefreshCw :size="14" :stroke-width="2" />
-        <span>重新加载</span>
-      </button>
+      <div class="rankings-state__copy">
+        <strong>{{ rankingsError }}</strong>
+        <span>{{ rankingsErrorDescription }}</span>
+      </div>
+      <div class="rankings-state__actions">
+        <button class="rankings-state__action rankings-state__action--primary" type="button" @click="loadRankings">
+          <RefreshCw :size="14" :stroke-width="2" />
+          <span>{{ FRIENDLY_CONTENT_RETRY_LABEL }}</span>
+        </button>
+        <button class="rankings-state__action" type="button" @click="goDiscover">
+          <span>{{ FRIENDLY_CONTENT_DISCOVER_LABEL }}</span>
+        </button>
+      </div>
     </div>
     <div v-else-if="rankings.length === 0" class="rankings-state">暂时没有可用榜单。</div>
 
@@ -325,15 +371,14 @@ onMounted(() => {
             type="button"
             @click="selectRanking(ranking.id)"
           >
-            <img
+            <div
               class="ranking-nav__cover"
-              :src="ranking.coverUrl || FALLBACK_COVER_URL"
-              :alt="ranking.name"
-              loading="lazy"
-              decoding="async"
-              referrerpolicy="no-referrer"
-              @error="handleCoverError"
-            />
+              :class="rankingToneClass(index)"
+              aria-hidden="true"
+            >
+              <Crown v-if="index === 0" :size="16" :stroke-width="2" />
+              <span v-else>{{ formatRank(index) }}</span>
+            </div>
             <div class="ranking-nav__copy">
               <div class="ranking-nav__name">
                 <Crown v-if="index === 0" class="ranking-nav__crown" :stroke-width="2" />
@@ -350,13 +395,14 @@ onMounted(() => {
 
       <section class="ranking-main">
         <header class="ranking-hero">
-          <img
-            class="ranking-hero__cover"
-            :src="activeRanking?.coverUrl || FALLBACK_COVER_URL"
-            :alt="activeRanking?.name || '排行榜'"
-            referrerpolicy="no-referrer"
-            @error="handleCoverError"
-          />
+          <div
+            class="ranking-hero__cover ranking-hero__cover--motif"
+            :class="rankingToneClass(activeRankingIndex)"
+            aria-hidden="true"
+          >
+            <TrendingUp :size="32" :stroke-width="1.8" />
+            <span>{{ activeRanking?.name?.slice(0, 2) || '榜单' }}</span>
+          </div>
 
           <div class="ranking-hero__content">
             <div class="ranking-hero__badges">
@@ -397,10 +443,11 @@ onMounted(() => {
             正在加载榜单歌曲...
           </div>
           <div v-else-if="detailError && activeTracks.length === 0" class="ranking-table__state ranking-table__state--error">
-            <span>{{ detailError }}</span>
-            <button class="ranking-table__reload" type="button" @click="loadRankingDetail(activeRankingId)">
+            <strong>{{ detailError }}</strong>
+            <span>{{ detailErrorDescription }}</span>
+            <button class="ranking-table__reload ranking-table__reload--primary" type="button" @click="loadRankingDetail(activeRankingId)">
               <RefreshCw :size="14" :stroke-width="2" />
-              <span>重试</span>
+              <span>{{ FRIENDLY_CONTENT_RETRY_LABEL }}</span>
             </button>
           </div>
           <div v-else-if="activeTracks.length === 0" class="ranking-table__state">这个榜单暂时没有歌曲。</div>
@@ -563,6 +610,30 @@ onMounted(() => {
   color: #ffd0d8;
 }
 
+.rankings-state__copy {
+  display: grid;
+  gap: 6px;
+}
+
+.rankings-state__copy strong,
+.ranking-table__state strong {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.rankings-state__copy span,
+.ranking-table__state span {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.rankings-state__actions {
+  display: inline-flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .rankings-state__action,
 .ranking-table__reload {
   min-height: 34px;
@@ -575,6 +646,15 @@ onMounted(() => {
   background: rgba(230, 214, 174, 0.08);
   color: var(--ranking-rice);
   cursor: pointer;
+}
+
+.rankings-state__action--primary,
+.ranking-table__reload--primary {
+  border-color: rgba(249, 224, 159, 0.2);
+  background:
+    linear-gradient(90deg, rgba(232, 194, 111, 0.95), rgba(155, 175, 117, 0.92)),
+    rgba(26, 67, 52, 0.78);
+  color: #10221c;
 }
 
 .ranking-nav,
@@ -712,12 +792,83 @@ onMounted(() => {
 }
 
 .ranking-nav__cover {
+  position: relative;
   width: 42px;
   height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
   border-radius: 10px;
-  object-fit: cover;
-  background: rgba(239, 229, 193, 0.08);
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.26), transparent 34%),
+    linear-gradient(135deg, var(--ranking-tone-start, #314c5d), var(--ranking-tone-end, #183b36));
+  color: rgba(248, 245, 231, 0.90);
+  font-size: 12px;
+  font-weight: 800;
   box-shadow: 0 8px 18px rgba(1, 10, 8, 0.28);
+}
+
+.ranking-nav__cover::before,
+.ranking-hero__cover::before {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 22% 72%, rgba(255, 255, 255, 0.22), transparent 24%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px 13px);
+  opacity: 0.38;
+  transform: rotate(-8deg);
+}
+
+.ranking-nav__cover::after,
+.ranking-hero__cover::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.ranking-nav__cover svg,
+.ranking-nav__cover span,
+.ranking-hero__cover svg,
+.ranking-hero__cover span {
+  position: relative;
+  z-index: 1;
+}
+
+.ranking-tone--mist {
+  --ranking-tone-start: #a0abc2;
+  --ranking-tone-end: #7784a4;
+}
+
+.ranking-tone--leaf {
+  --ranking-tone-start: #9bc8b3;
+  --ranking-tone-end: #6fa88d;
+}
+
+.ranking-tone--ink {
+  --ranking-tone-start: #9fc3c9;
+  --ranking-tone-end: #6895a0;
+}
+
+.ranking-tone--warm {
+  --ranking-tone-start: #cfaaa0;
+  --ranking-tone-end: #b87c72;
+}
+
+.ranking-tone--celadon {
+  --ranking-tone-start: #91bbb5;
+  --ranking-tone-end: #5f9994;
+}
+
+.ranking-tone--rain {
+  --ranking-tone-start: #a7c8a0;
+  --ranking-tone-end: #79aa75;
 }
 
 .ranking-nav__copy {
@@ -814,15 +965,33 @@ onMounted(() => {
 }
 
 .ranking-hero__cover {
+  position: relative;
   width: 128px;
   aspect-ratio: 1;
-  object-fit: cover;
+  flex: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow: hidden;
   border-radius: 18px;
   border: 1px solid rgba(239, 229, 193, 0.18);
-  background: rgba(239, 229, 193, 0.08);
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.30), transparent 34%),
+    linear-gradient(135deg, var(--ranking-tone-start, #314c5d), var(--ranking-tone-end, #183b36));
+  color: rgba(248, 245, 231, 0.94);
   box-shadow:
     0 18px 36px rgba(1, 10, 8, 0.38),
     0 0 0 8px rgba(239, 229, 193, 0.035);
+}
+
+.ranking-hero__cover span {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
 .ranking-hero__content {
@@ -1157,6 +1326,268 @@ onMounted(() => {
 .ranking-table__equalizer--paused span {
   height: 10px;
   animation: none;
+}
+
+:global(html[data-music-theme='浅色'] .rankings-page){
+  --ranking-rice: #263f3d;
+  --ranking-rice-soft: rgba(38, 63, 61, 0.70);
+  --ranking-muted: rgba(75, 102, 98, 0.56);
+  --ranking-gold: #b7924d;
+  --ranking-gold-soft: rgba(183, 146, 77, 0.16);
+  --ranking-green: #5f9994;
+  --ranking-glow: rgba(95, 153, 148, 0.12);
+  --ranking-glass: rgba(252, 254, 253, 0.52);
+  --ranking-glass-deep: rgba(232, 244, 241, 0.42);
+  --ranking-border: rgba(255, 255, 255, 0.58);
+  color: #263f3d;
+}
+
+:global(html[data-music-theme='浅色'] .rankings-state){
+  border-color: rgba(255, 255, 255, 0.60);
+  background:
+    radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.46), transparent 28%),
+    radial-gradient(circle at 78% 82%, rgba(95, 153, 148, 0.12), transparent 30%),
+    linear-gradient(180deg, rgba(252, 254, 253, 0.56), rgba(232, 244, 241, 0.34));
+  color: rgba(38, 63, 61, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.66),
+    0 18px 44px rgba(52, 86, 81, 0.10);
+}
+
+:global(html[data-music-theme='浅色'] .rankings-state--error),
+:global(html[data-music-theme='浅色'] .ranking-table__state--error){
+  color: #a85f59;
+}
+
+:global(html[data-music-theme='浅色'] .rankings-state__copy strong),
+:global(html[data-music-theme='浅色'] .ranking-table__state strong){
+  color: #263f3d;
+}
+
+:global(html[data-music-theme='浅色'] .rankings-state__action),
+:global(html[data-music-theme='浅色'] .ranking-table__reload){
+  border-color: rgba(95, 153, 148, 0.16);
+  background: rgba(252, 254, 253, 0.58);
+  color: rgba(38, 63, 61, 0.76);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.66);
+}
+
+:global(html[data-music-theme='浅色'] .rankings-state__action--primary),
+:global(html[data-music-theme='浅色'] .ranking-table__reload--primary),
+:global(html[data-music-theme='浅色'] .ranking-hero__play){
+  border-color: rgba(95, 153, 148, 0.24);
+  background: linear-gradient(135deg, rgba(95, 153, 148, 0.94), rgba(145, 187, 181, 0.84));
+  color: #f7fbfa;
+  box-shadow: 0 10px 22px rgba(95, 153, 148, 0.18);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-nav),
+:global(html[data-music-theme='浅色'] .ranking-main){
+  color: #263f3d;
+}
+
+:global(html[data-music-theme='浅色'] .ranking-nav){
+  border-color: rgba(255, 255, 255, 0.62);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.46), transparent 28%),
+    radial-gradient(circle at 86% 88%, rgba(95, 153, 148, 0.14), transparent 32%),
+    linear-gradient(180deg, rgba(252, 254, 253, 0.56), rgba(232, 244, 241, 0.36)),
+    url('/jiangnan/jiangnan-banner-3.png') 42% 74% / cover no-repeat;
+  background-blend-mode: normal, normal, normal, soft-light;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.66),
+    0 16px 38px rgba(52, 86, 81, 0.11);
+  backdrop-filter: blur(16px) saturate(0.92);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-nav::before){
+  background:
+    linear-gradient(180deg, rgba(252, 254, 253, 0.42), rgba(232, 244, 241, 0.56)),
+    radial-gradient(circle at 88% 82%, rgba(95, 153, 148, 0.12), transparent 24%);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-nav__head){
+  border-bottom-color: rgba(95, 153, 148, 0.12);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-nav__icon){
+  border-color: rgba(95, 153, 148, 0.18);
+  background:
+    radial-gradient(circle at 45% 30%, rgba(255, 255, 255, 0.50), transparent 48%),
+    rgba(225, 241, 238, 0.62);
+  color: #467f7a;
+  box-shadow: 0 8px 18px rgba(52, 86, 81, 0.10);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-nav__head h1),
+:global(html[data-music-theme='浅色'] .ranking-nav__name),
+:global(html[data-music-theme='浅色'] .ranking-hero h2),
+:global(html[data-music-theme='浅色'] .ranking-table__title){
+  color: #263f3d;
+}
+
+:global(html[data-music-theme='浅色'] .ranking-nav__head p),
+:global(html[data-music-theme='浅色'] .ranking-nav__meta),
+:global(html[data-music-theme='浅色'] .ranking-nav__preview),
+:global(html[data-music-theme='浅色'] .ranking-hero p),
+:global(html[data-music-theme='浅色'] .ranking-hero__stats),
+:global(html[data-music-theme='浅色'] .ranking-table__cell--artist),
+:global(html[data-music-theme='浅色'] .ranking-table__cell--album),
+:global(html[data-music-theme='浅色'] .ranking-table__cell--rank),
+:global(html[data-music-theme='浅色'] .ranking-table__cell--time),
+:global(html[data-music-theme='浅色'] .ranking-table__mobile-artists){
+  color: rgba(75, 102, 98, 0.58);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-nav__crown),
+:global(html[data-music-theme='浅色'] .ranking-table__top-rank){
+  color: #b7924d;
+}
+
+:global(html[data-music-theme='浅色'] .ranking-nav__item){
+  background: transparent;
+}
+
+:global(html[data-music-theme='浅色'] .ranking-nav__item:hover),
+:global(html[data-music-theme='浅色'] .ranking-nav__item:focus-visible),
+:global(html[data-music-theme='浅色'] .ranking-nav__item--active){
+  border-color: rgba(95, 153, 148, 0.16);
+  background:
+    linear-gradient(90deg, rgba(95, 153, 148, 0.14), rgba(255, 255, 255, 0.28)),
+    rgba(232, 244, 241, 0.42);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-nav__item--active){
+  box-shadow:
+    inset 3px 0 0 rgba(95, 153, 148, 0.56),
+    0 8px 18px rgba(52, 86, 81, 0.08);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-nav__cover),
+:global(html[data-music-theme='浅色'] .ranking-hero__cover){
+  border-color: rgba(255, 255, 255, 0.66);
+  background:
+    radial-gradient(circle at 28% 18%, rgba(255, 255, 255, 0.42), transparent 34%),
+    linear-gradient(135deg, var(--ranking-tone-start), var(--ranking-tone-end));
+  color: rgba(255, 255, 255, 0.94);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.46),
+    0 10px 24px rgba(52, 86, 81, 0.12);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-table__cover){
+  border-color: rgba(255, 255, 255, 0.60);
+  background: rgba(252, 254, 253, 0.62);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.52),
+    0 10px 24px rgba(52, 86, 81, 0.12);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-hero){
+  border-color: rgba(255, 255, 255, 0.60);
+  background:
+    linear-gradient(90deg, rgba(252, 254, 253, 0.62), rgba(232, 244, 241, 0.46)),
+    radial-gradient(circle at 78% 18%, rgba(95, 153, 148, 0.14), transparent 26%),
+    url('/jiangnan/jiangnan-banner-1.png') center 58% / cover no-repeat;
+  background-blend-mode: normal, normal, soft-light;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.66),
+    0 18px 44px rgba(52, 86, 81, 0.12);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-hero::before){
+  background:
+    linear-gradient(90deg, rgba(252, 254, 253, 0.70), rgba(252, 254, 253, 0.30) 58%, rgba(232, 244, 241, 0.56)),
+    radial-gradient(circle at 12% 82%, rgba(183, 146, 77, 0.10), transparent 18%);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-hero::after){
+  opacity: 0.16;
+}
+
+:global(html[data-music-theme='浅色'] .ranking-hero__badge){
+  border-color: rgba(95, 153, 148, 0.14);
+  background: rgba(252, 254, 253, 0.52);
+  color: rgba(38, 63, 61, 0.70);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-hero__badge--accent){
+  background: rgba(95, 153, 148, 0.14);
+  color: #2f6f6a;
+}
+
+:global(html[data-music-theme='浅色'] .ranking-table){
+  border-color: rgba(255, 255, 255, 0.58);
+  background:
+    radial-gradient(circle at 94% 0%, rgba(255, 255, 255, 0.36), transparent 24%),
+    radial-gradient(circle at 16% 100%, rgba(95, 153, 148, 0.10), transparent 30%),
+    linear-gradient(180deg, rgba(252, 254, 253, 0.50), rgba(232, 244, 241, 0.32));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    0 16px 38px rgba(52, 86, 81, 0.10);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-table__row--head){
+  color: rgba(75, 102, 98, 0.54);
+  background:
+    linear-gradient(180deg, rgba(252, 254, 253, 0.78), rgba(232, 244, 241, 0.50));
+  border-bottom-color: rgba(95, 153, 148, 0.12);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-table__row--song){
+  border-bottom-color: rgba(95, 153, 148, 0.09);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-table__row--song:hover),
+:global(html[data-music-theme='浅色'] .ranking-table__row--song:focus-visible){
+  background: rgba(95, 153, 148, 0.10);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-table__row--active){
+  background:
+    linear-gradient(90deg, rgba(95, 153, 148, 0.16), rgba(255, 255, 255, 0.28)),
+    rgba(232, 244, 241, 0.42);
+  box-shadow: inset 3px 0 0 rgba(95, 153, 148, 0.56);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-table__artist-link:hover),
+:global(html[data-music-theme='浅色'] .ranking-table__artist-link:focus-visible),
+:global(html[data-music-theme='浅色'] .ranking-table__album-link:hover),
+:global(html[data-music-theme='浅色'] .ranking-table__album-link:focus-visible){
+  color: #2f6f6a;
+}
+
+:global(html[data-music-theme='浅色'] .ranking-table__artist-separator){
+  color: rgba(75, 102, 98, 0.30);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-table__action){
+  border-color: rgba(95, 153, 148, 0.12);
+  background: rgba(252, 254, 253, 0.52);
+  color: rgba(38, 63, 61, 0.66);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-table__action:hover){
+  background: rgba(95, 153, 148, 0.12);
+  color: #2f6f6a;
+}
+
+:global(html[data-music-theme='浅色'] .ranking-table__action--favorite){
+  color: #a85f59;
+}
+
+:global(html[data-music-theme='浅色'] .ranking-table__state){
+  color: rgba(75, 102, 98, 0.62);
+}
+
+:global(html[data-music-theme='浅色'] .ranking-table__equalizer){
+  color: #5f9994;
+}
+
+:global(html[data-music-theme='浅色'] .ranking-nav__list::-webkit-scrollbar-thumb),
+:global(html[data-music-theme='浅色'] .ranking-table__body::-webkit-scrollbar-thumb){
+  background: rgba(95, 153, 148, 0.24);
+  background-clip: padding-box;
 }
 
 @keyframes equalizer {

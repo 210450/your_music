@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
-import { MessageSquareMore, Pause, Play, Share2, X } from 'lucide-vue-next'
+import { MessageSquareMore, Pause, Play, RefreshCw, Share2, X } from 'lucide-vue-next'
 import { getMvComments, type CommentItem } from '@/api/comment'
 import CommentsPanel from '@/components/comments/CommentsPanel.vue'
 import {
@@ -10,6 +10,12 @@ import {
   type MvPlaybackSeed,
   type MvPlaybackSource,
 } from '@/api/mv'
+import {
+  FRIENDLY_CONTENT_ERROR_DESCRIPTION,
+  FRIENDLY_CONTENT_ERROR_TITLE,
+  FRIENDLY_CONTENT_RETRY_LABEL,
+  logFriendlyContentError,
+} from '@/utils/friendlyError'
 import { formatDurationMs } from '@/utils/playerTrack'
 
 // 这个弹层只依赖“最小可播放 MV 数据”：
@@ -30,6 +36,7 @@ const source = ref<MvPlaybackSource | null>(null)
 const loading = ref(false)
 const sourceLoading = ref(false)
 const error = ref('')
+const errorDescription = ref('')
 const selectedResolution = ref<number | null>(null)
 const videoElement = ref<HTMLVideoElement | null>(null)
 const actualDurationMs = ref<number | null>(null)
@@ -154,6 +161,16 @@ function resetCommentsState() {
   commentsNextOffset.value = 0
 }
 
+async function retryDialogData() {
+  const mvId = props.mv?.id
+
+  if (!mvId || loading.value || sourceLoading.value) {
+    return
+  }
+
+  await loadDialogData(mvId)
+}
+
 async function toggleCommentsPanel() {
   const mvId = props.mv?.id
 
@@ -275,7 +292,8 @@ async function loadComments(mvId: string, offset: number, append: boolean, token
       return
     }
 
-    commentsError.value = err instanceof Error ? err.message : 'MV 评论加载失败'
+    logFriendlyContentError('mv-comments', err)
+    commentsError.value = FRIENDLY_CONTENT_ERROR_DESCRIPTION
   } finally {
     if (token === requestToken) {
       targetLoading.value = false
@@ -320,13 +338,16 @@ async function loadSource(mvId: string, resolution?: number, token = requestToke
     source.value = nextSource
     selectedResolution.value = nextSource.resolution
     error.value = ''
+    errorDescription.value = ''
     resetVideoTiming()
   } catch (err) {
     if (token !== requestToken) {
       return
     }
 
-    error.value = err instanceof Error ? err.message : 'MV 视频地址加载失败'
+    logFriendlyContentError('mv-source', err)
+    error.value = FRIENDLY_CONTENT_ERROR_TITLE
+    errorDescription.value = FRIENDLY_CONTENT_ERROR_DESCRIPTION
   } finally {
     if (token === requestToken) {
       sourceLoading.value = false
@@ -344,6 +365,7 @@ async function loadDialogData(mvId: string) {
   loading.value = true
   sourceLoading.value = false
   error.value = ''
+  errorDescription.value = ''
   detail.value = null
   source.value = null
   selectedResolution.value = null
@@ -366,7 +388,9 @@ async function loadDialogData(mvId: string) {
       return
     }
 
-    error.value = err instanceof Error ? err.message : 'MV 详情加载失败'
+    logFriendlyContentError('mv-detail', err)
+    error.value = FRIENDLY_CONTENT_ERROR_TITLE
+    errorDescription.value = FRIENDLY_CONTENT_ERROR_DESCRIPTION
   } finally {
     if (token === requestToken) {
       loading.value = false
@@ -530,7 +554,12 @@ onBeforeUnmount(() => {
           </template>
 
           <div v-else class="mv-dialog__error">
-            {{ error }}
+            <strong>{{ error }}</strong>
+            <span>{{ errorDescription }}</span>
+            <button class="mv-dialog__error-action" type="button" @click="retryDialogData">
+              <RefreshCw :size="14" :stroke-width="2" />
+              <span>{{ FRIENDLY_CONTENT_RETRY_LABEL }}</span>
+            </button>
           </div>
         </div>
 
@@ -789,6 +818,43 @@ onBeforeUnmount(() => {
 
 .mv-dialog__error {
   color: #ffd0d8;
+  gap: 8px;
+}
+
+.mv-dialog__error > strong,
+.mv-dialog__error > span {
+  position: relative;
+  z-index: 1;
+  display: block;
+}
+
+.mv-dialog__error > strong {
+  color: rgba(248, 238, 211, 0.96);
+  font-size: 15px;
+}
+
+.mv-dialog__error > span {
+  color: rgba(232, 221, 191, 0.72);
+  font-size: 13px;
+}
+
+.mv-dialog__error-action {
+  position: relative;
+  z-index: 1;
+  min-height: 34px;
+  margin-top: 6px;
+  padding: 0 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid rgba(249, 224, 159, 0.2);
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, rgba(232, 194, 111, 0.95), rgba(155, 175, 117, 0.92)),
+    rgba(26, 67, 52, 0.78);
+  color: #10221c;
+  cursor: pointer;
 }
 
 .mv-dialog__timeline {
@@ -873,7 +939,12 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  padding: 12px 10px 6px 2px;
+  padding: 14px;
+  border: 1px solid rgba(229, 213, 171, 0.1);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 78% 10%, rgba(216, 179, 108, 0.10), transparent 28%),
+    rgba(5, 23, 20, 0.44);
 }
 
 .mv-dialog__eyebrow {
@@ -943,6 +1014,10 @@ onBeforeUnmount(() => {
 .mv-dialog__section {
   display: grid;
   gap: 10px;
+  padding: 12px;
+  border: 1px solid rgba(229, 213, 171, 0.08);
+  border-radius: 12px;
+  background: rgba(239, 229, 193, 0.045);
 }
 
 .mv-dialog__section-title {

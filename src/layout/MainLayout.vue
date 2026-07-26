@@ -24,9 +24,6 @@ if (!IS_STATIC_PREVIEW) {
   void authStore.initialize()
 }
 
-const staticPreviewMessage =
-  'GitHub Pages 当前为静态演示模式：首页使用示例数据，登录、搜索、播放和评论等功能需要单独部署 API 服务。'
-
 function goBack() {
   if (typeof window !== 'undefined' && window.history.length > 1) {
     router.back()
@@ -67,9 +64,6 @@ function goBack() {
 
       <div class="layout__view">
         <div class="layout__view-scroll">
-          <div v-if="IS_STATIC_PREVIEW" class="layout__notice">
-            {{ staticPreviewMessage }}
-          </div>
           <RouterView />
         </div>
       </div>
@@ -97,32 +91,32 @@ function goBack() {
 
 <style scoped lang="scss">
 .layout {
-  --layout-scene-image: url('/jiangnan/jiangnan-banner-1.png');
-  --layout-player-height: 76px;
+  --layout-scene-image: url('/jiangnan/jiangnan-moon-white-watercolor.png');
+  --layout-player-height: 82px;
   --layout-player-bottom: 0px;
   position: relative;
   height: 100dvh;
   min-height: 100vh;
-  padding: 14px 20px 20px 16px;
+  padding: 18px 22px 0;
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
+  grid-template-columns: 208px minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   grid-template-areas: 'aside main';
-  column-gap: 20px;
+  column-gap: 22px;
   row-gap: 0;
   align-items: stretch;
   overflow: hidden;
   isolation: isolate;
-  background: #04120f;
+  background: var(--app-bg-color);
 }
 
 .layout__back-button {
   position: absolute;
-  top: 24px;
-  left: 276px;
+  top: 30px;
+  left: 252px;
   z-index: 8;
-  width: 34px;
-  height: 34px;
+  width: 54px;
+  height: 54px;
   padding: 0;
   display: inline-flex;
   align-items: center;
@@ -150,8 +144,8 @@ function goBack() {
 }
 
 .layout__back-icon {
-  width: 16px;
-  height: 16px;
+  width: 20px;
+  height: 20px;
 }
 
 .layout::before {
@@ -312,14 +306,14 @@ function goBack() {
   grid-area: main;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 21px;
   min-width: 0;
   min-height: 0;
-  width: min(1480px, 100%);
+  width: min(1320px, 100%);
   justify-self: start;
-  padding-bottom: calc(var(--layout-player-height) + var(--layout-player-bottom) + 12px);
+  padding-bottom: calc(var(--layout-player-height) + var(--layout-player-bottom) + 10px);
   padding-top: 0;
-  padding-right: 8px;
+  padding-right: 0;
   overflow: hidden;
 }
 
@@ -334,8 +328,8 @@ function goBack() {
 
 .layout__player {
   position: fixed;
-  left: 16px;
-  right: 20px;
+  left: 22px;
+  right: 22px;
   bottom: var(--layout-player-bottom);
   z-index: 3;
 }
@@ -363,7 +357,7 @@ function goBack() {
   height: 100%;
   min-width: 0;
   min-height: 0;
-  padding-right: 6px;
+  padding-right: 8px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
@@ -394,10 +388,86 @@ function goBack() {
   box-shadow: 0 10px 24px rgba(0, 10, 7, 0.18);
 }
 
-@media (max-width: 960px) {
+:global(html[data-music-theme='浅色'] .layout) {
+  background: var(--app-bg-outer);
+}
+
+:global(html[data-music-theme='浅色'] .layout::before) {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(238, 247, 244, 0.08) 0%,
+      rgba(238, 247, 244, 0.01) 34%,
+      transparent 66%,
+      rgba(221, 237, 232, 0.06) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.04) 0%,
+      transparent 42%,
+      rgba(204, 226, 220, 0.05) 100%
+    ),
+    var(--layout-scene-image) right center / cover no-repeat;
+  opacity: 0.29;
+  filter: saturate(0.78) brightness(0.98) contrast(0.92);
+  transform: scale(1.004);
+}
+
+:global(html[data-music-theme='浅色'] .layout::after) {
+  background:
+    radial-gradient(ellipse at 74% 10%, rgba(255, 255, 255, 0.06), transparent 32%),
+    radial-gradient(ellipse at 8% 82%, rgba(224, 239, 235, 0.08), transparent 30%),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.01) 0%,
+      transparent 44%,
+      rgba(188, 216, 209, 0.06) 100%
+    );
+  opacity: 0.30;
+  filter: none;
+}
+
+/* 浅色主题不再叠加极光，避免整页继续泛白、发灰。 */
+:global(html[data-music-theme='浅色'] .layout__aurora) {
+  display: none;
+}
+
+:global(html[data-music-theme='浅色'] .layout__back-button) {
+  border-color: var(--app-glass-border);
+  background: rgba(236, 246, 243, 0.72);
+  color: var(--app-ink-soft);
+  box-shadow: var(--app-shadow-sm);
+}
+
+:global(html[data-music-theme='浅色'] .layout__back-button:hover),
+:global(html[data-music-theme='浅色'] .layout__back-button:focus-visible) {
+  background: var(--app-panel-bg-strong);
+  color: var(--app-accent-strong);
+}
+
+:global(html[data-music-theme='浅色'] .layout__notice) {
+  border-color: var(--app-glass-border);
+  background: rgba(232, 244, 240, 0.72);
+  color: var(--app-ink-soft);
+  box-shadow: var(--app-shadow-sm);
+  backdrop-filter: blur(var(--jn-blur-sm));
+}
+
+:global(html[data-music-theme='浅色'] .layout__assistant-backdrop) {
+  background: rgba(44, 72, 68, 0.12);
+  backdrop-filter: blur(3px);
+}
+
+:global(html[data-music-theme='浅色'] .layout__view-scroll::-webkit-scrollbar-thumb) {
+  background: rgba(81, 128, 121, 0.20);
+  background-clip: padding-box;
+}
+
+@media (max-width: 760px) {
   .layout {
     --layout-player-bottom: 0px;
     height: auto;
+    padding-bottom: calc(var(--layout-player-height) + 24px);
     overflow-x: hidden;
     overflow-y: visible;
     grid-template-columns: 1fr;
@@ -406,7 +476,7 @@ function goBack() {
       'aside'
       'main'
       'player';
-    row-gap: 16px;
+    row-gap: 12px;
     padding: 14px 12px 18px;
   }
 
@@ -435,7 +505,7 @@ function goBack() {
   .layout__dock {
     position: sticky;
     top: 0;
-    padding: 0 0 12px;
+    padding: 0 0 8px;
   }
 
   .layout__view {
@@ -456,14 +526,15 @@ function goBack() {
 
   .layout__aside {
     padding-bottom: 0;
-    padding-top: 44px;
+    padding-top: 0;
   }
 
   .layout__player {
-    position: relative;
-    left: auto;
-    right: auto;
-    bottom: auto;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 0;
+    z-index: 5;
   }
 }
 

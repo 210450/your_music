@@ -302,6 +302,49 @@ onBeforeUnmount(() => {
   background: rgba(214, 168, 102, 0.18);
 }
 
+:global(html[data-music-theme='浅色'] .auth-quick__button) {
+  border-color: rgba(255, 255, 255, 0.64);
+  background: rgba(231, 243, 239, 0.46);
+  color: #244f4a;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 8px 20px rgba(46, 87, 81, 0.08);
+  backdrop-filter: none;
+}
+
+:global(html[data-music-theme='浅色'] .auth-quick__button:hover) {
+  border-color: rgba(70, 127, 122, 0.26);
+  background: rgba(218, 237, 232, 0.68);
+}
+
+:global(html[data-music-theme='浅色'] .auth-quick__label--muted),
+:global(html[data-music-theme='浅色'] .auth-quick__suffix) {
+  color: rgba(39, 78, 73, 0.74);
+}
+
+:global(html[data-music-theme='浅色'] .auth-quick__menu) {
+  border-color: rgba(255, 255, 255, 0.70);
+  background:
+    radial-gradient(circle at top right, rgba(78, 143, 136, 0.12), transparent 32%),
+    linear-gradient(180deg, rgba(237, 247, 244, 0.94), rgba(211, 232, 227, 0.94));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 20px 42px rgba(46, 87, 81, 0.16);
+}
+
+:global(html[data-music-theme='浅色'] .auth-quick__menu-name),
+:global(html[data-music-theme='浅色'] .auth-quick__menu-action) {
+  color: #244f4a;
+}
+
+:global(html[data-music-theme='浅色'] .auth-quick__menu-subtitle) {
+  color: rgba(39, 78, 73, 0.68);
+}
+
+:global(html[data-music-theme='浅色'] .auth-quick__menu-action) {
+  background: rgba(73, 137, 130, 0.10);
+}
+
 .auth-quick__menu-action-icon {
   width: 14px;
   height: 14px;

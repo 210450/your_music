@@ -224,6 +224,55 @@ function getItemMeta(item: SearchSuggestionItem) {
   color: #ffd7e4;
 }
 
+:global(html[data-music-theme='浅色'] .search-suggest) {
+  border-color: rgba(255, 255, 255, 0.78);
+  background:
+    radial-gradient(circle at top right, rgba(255, 255, 255, 0.52), transparent 30%),
+    radial-gradient(circle at bottom left, rgba(95, 153, 148, 0.10), transparent 34%),
+    rgba(252, 254, 253, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.86),
+    0 18px 38px rgba(54, 93, 88, 0.14);
+  color: #263f3d;
+  backdrop-filter: blur(20px);
+}
+
+:global(html[data-music-theme='浅色'] .search-suggest::-webkit-scrollbar-thumb) {
+  background: rgba(81, 128, 121, 0.18);
+  background-clip: padding-box;
+}
+
+:global(html[data-music-theme='浅色'] .search-suggest__group + .search-suggest__group) {
+  border-top-color: rgba(62, 104, 98, 0.08);
+}
+
+:global(html[data-music-theme='浅色'] .search-suggest__label) {
+  color: rgba(75, 102, 98, 0.52);
+}
+
+:global(html[data-music-theme='浅色'] .search-suggest__item) {
+  color: rgba(38, 63, 61, 0.82);
+}
+
+:global(html[data-music-theme='浅色'] .search-suggest__item:hover),
+:global(html[data-music-theme='浅色'] .search-suggest__item--active) {
+  background: rgba(95, 153, 148, 0.13);
+  color: #244f4a;
+}
+
+:global(html[data-music-theme='浅色'] .search-suggest__title mark) {
+  color: #315f5a;
+}
+
+:global(html[data-music-theme='浅色'] .search-suggest__meta),
+:global(html[data-music-theme='浅色'] .search-suggest__state) {
+  color: rgba(75, 102, 98, 0.58);
+}
+
+:global(html[data-music-theme='浅色'] .search-suggest__state--error) {
+  color: #a85f59;
+}
+
 @media (max-width: 560px) {
   .search-suggest {
     width: calc(100vw - 28px);

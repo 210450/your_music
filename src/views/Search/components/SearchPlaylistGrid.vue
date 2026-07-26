@@ -152,6 +152,48 @@ defineProps<{
   flex: none;
 }
 
+:global(html[data-music-theme='浅色'] .search-playlist-card__media){
+  border: 1px solid rgba(255, 255, 255, 0.58) !important;
+  background: rgba(252, 254, 253, 0.50) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.66),
+    0 12px 26px rgba(52, 86, 81, 0.12) !important;
+}
+
+:global(html[data-music-theme='浅色'] .search-playlist-card:hover .search-playlist-card__media){
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.76),
+    0 18px 34px rgba(52, 86, 81, 0.15) !important;
+  filter: saturate(0.9) brightness(1.03);
+}
+
+:global(html[data-music-theme='浅色'] .search-playlist-card__cover){
+  filter: saturate(0.76) brightness(1.04) contrast(0.94);
+}
+
+:global(html[data-music-theme='浅色'] .search-playlist-card__shade){
+  background:
+    linear-gradient(180deg, rgba(8, 20, 18, 0.02) 0%, rgba(8, 20, 18, 0.10) 40%, rgba(5, 16, 14, 0.66) 100%) !important;
+}
+
+:global(html[data-music-theme='浅色'] .search-playlist-card__title){
+  color: rgba(255, 255, 255, 0.98) !important;
+}
+
+:global(html[data-music-theme='浅色'] .search-playlist-card__meta){
+  color: rgba(238, 248, 246, 0.76) !important;
+}
+
+:global(html[data-music-theme='浅色'] .search-playlist-card__creator){
+  color: rgba(75, 102, 98, 0.60) !important;
+}
+
+:global(html[data-music-theme='浅色'] .search-card-badge){
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  background: rgba(5, 18, 16, 0.50) !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+
 @media (max-width: 960px) {
   .search-playlist-grid {
     grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));

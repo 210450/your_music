@@ -44,10 +44,10 @@ function createAvatar(name: string, colors: ColorSet) {
 
 const imageBase = '/jiangnan'
 const generatedCovers = [
-  `${imageBase}/jiangnan-cover-boat.png`,
-  `${imageBase}/jiangnan-cover-lotus.png`,
-  `${imageBase}/jiangnan-cover-alley.png`,
-  `${imageBase}/jiangnan-cover-bridge.png`,
+  `${imageBase}/jiangnan-cover-bridge-v2.png`,
+  `${imageBase}/jiangnan-cover-boat-v2.png`,
+  `${imageBase}/jiangnan-cover-alley-v2.png`,
+  `${imageBase}/jiangnan-cover-lotus-v2.png`,
 ]
 
 const cardColors = [
@@ -61,28 +61,28 @@ const cardColors = [
 
 const banners = [
   {
-    badge: '江南烟雨',
+    badge: '月白江南',
     id: 'jiangnan-banner-1',
-    imageUrl: `${imageBase}/jiangnan-banner-1.png`,
-    subtitle: '一曲烟雨一江南，聆听诗意的温柔',
+    imageUrl: `${imageBase}/jiangnan-home-banner-v2.png`,
+    subtitle: '雾白水面与远桥，留一处安静给音乐',
     targetType: 'playlist' as const,
-    title: '江南烟雨',
+    title: '月白江南',
   },
   {
-    badge: '垂柳河湖',
+    badge: '柳影轻舟',
     id: 'jiangnan-banner-2',
-    imageUrl: `${imageBase}/jiangnan-banner-2.png`,
-    subtitle: '灯火入水，柳影随声，适合夜晚慢慢循环',
+    imageUrl: `${imageBase}/jiangnan-home-banner-v2.png`,
+    subtitle: '淡墨远山与清浅水色，慢慢听一首歌',
     targetType: 'playlist' as const,
-    title: '烟雨行舟',
+    title: '柳影轻舟',
   },
   {
-    badge: '月夜古巷',
+    badge: '桥畔听雨',
     id: 'jiangnan-banner-3',
-    imageUrl: `${imageBase}/jiangnan-banner-3.png`,
-    subtitle: '月照白墙黛瓦，古巷里有一盏温柔的灯',
+    imageUrl: `${imageBase}/jiangnan-home-banner-v2.png`,
+    subtitle: '白墙、垂柳和一叶小舟，轻轻落在水面',
     targetType: 'playlist' as const,
-    title: '夜泊枫桥',
+    title: '桥畔听雨',
   },
 ]
 

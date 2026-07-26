@@ -1182,8 +1182,7 @@ watch(
   background:
     radial-gradient(circle at 78% 6%, rgba(216, 168, 102, 0.08), transparent 30%),
     radial-gradient(circle at 18% 90%, rgba(126, 154, 130, 0.1), transparent 34%),
-    linear-gradient(180deg, rgba(9, 35, 30, 0.56), rgba(5, 20, 17, 0.62)),
-    url('/jiangnan/jiangnan-banner-3.png') center / cover;
+    linear-gradient(180deg, rgba(9, 35, 30, 0.58), rgba(5, 20, 17, 0.66));
   box-shadow:
     inset 0 1px 0 rgba(248, 238, 211, 0.045),
     -18px 22px 54px rgba(0, 10, 7, 0.2);
@@ -1419,6 +1418,163 @@ watch(
 
 .assistant-panel__body::-webkit-scrollbar-thumb {
   background: rgba(216, 168, 102, 0.22);
+  background-clip: padding-box;
+}
+
+:global(html[data-music-theme='浅色'] .assistant-panel) {
+  border-color: rgba(255, 255, 255, 0.68);
+  background:
+    radial-gradient(circle at 82% 8%, rgba(255, 255, 255, 0.42), transparent 28%),
+    radial-gradient(circle at 18% 92%, rgba(95, 153, 148, 0.12), transparent 34%),
+    linear-gradient(180deg, rgba(250, 254, 253, 0.74), rgba(229, 242, 239, 0.60));
+  color: #263f3d;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.76),
+    -18px 22px 46px rgba(52, 86, 81, 0.14);
+  backdrop-filter: blur(18px) saturate(0.94);
+}
+
+:global(html[data-music-theme='浅色'] .assistant-panel::before) {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.18), transparent 22%, transparent 78%, rgba(255, 255, 255, 0.12)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 42%);
+  opacity: 0.62;
+}
+
+:global(html[data-music-theme='浅色'] .assistant-panel::after) {
+  background:
+    linear-gradient(180deg, transparent, rgba(216, 235, 231, 0.18)),
+    linear-gradient(90deg, transparent, rgba(95, 153, 148, 0.06) 68%, transparent);
+}
+
+:global(html[data-music-theme='浅色'] .assistant-panel__title),
+:global(html[data-music-theme='浅色'] .assistant-panel__context-value),
+:global(html[data-music-theme='浅色'] .assistant-panel__empty-title),
+:global(html[data-music-theme='浅色'] .assistant-panel__spotlight-title),
+:global(html[data-music-theme='浅色'] .assistant-panel__song-name),
+:global(html[data-music-theme='浅色'] .assistant-panel__text) {
+  color: #263f3d;
+}
+
+:global(html[data-music-theme='浅色'] .assistant-panel__subtitle),
+:global(html[data-music-theme='浅色'] .assistant-panel__empty-copy),
+:global(html[data-music-theme='浅色'] .assistant-panel__status),
+:global(html[data-music-theme='浅色'] .assistant-panel__spotlight-meta),
+:global(html[data-music-theme='浅色'] .assistant-panel__song-meta),
+:global(html[data-music-theme='浅色'] .assistant-panel__context-card),
+:global(html[data-music-theme='浅色'] .assistant-panel__prompt),
+:global(html[data-music-theme='浅色'] .assistant-panel__route-pill),
+:global(html[data-music-theme='浅色'] .assistant-panel__mini-action),
+:global(html[data-music-theme='浅色'] .assistant-panel__live),
+:global(html[data-music-theme='浅色'] .assistant-panel__bubble-badge) {
+  color: rgba(75, 102, 98, 0.64);
+}
+
+:global(html[data-music-theme='浅色'] .assistant-panel__context-label),
+:global(html[data-music-theme='浅色'] .assistant-panel__hero-eyebrow),
+:global(html[data-music-theme='浅色'] .assistant-panel__spotlight-label),
+:global(html[data-music-theme='浅色'] .assistant-panel__bubble-label),
+:global(html[data-music-theme='浅色'] .assistant-panel__song-rank),
+:global(html[data-music-theme='浅色'] .assistant-panel__song-submeta) {
+  color: rgba(75, 102, 98, 0.48);
+}
+
+:global(html[data-music-theme='浅色'] .assistant-panel__live),
+:global(html[data-music-theme='浅色'] .assistant-panel__route-pill),
+:global(html[data-music-theme='浅色'] .assistant-panel__mini-action),
+:global(html[data-music-theme='浅色'] .assistant-panel__context-card),
+:global(html[data-music-theme='浅色'] .assistant-panel__hero),
+:global(html[data-music-theme='浅色'] .assistant-panel__spotlight),
+:global(html[data-music-theme='浅色'] .assistant-panel__prompt),
+:global(html[data-music-theme='浅色'] .assistant-panel__bubble),
+:global(html[data-music-theme='浅色'] .assistant-panel__song-card),
+:global(html[data-music-theme='浅色'] .assistant-panel__composer-field) {
+  border-color: rgba(255, 255, 255, 0.58);
+  background:
+    linear-gradient(180deg, rgba(252, 254, 253, 0.52), rgba(232, 244, 241, 0.32)),
+    rgba(252, 254, 253, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.66),
+    0 10px 24px rgba(52, 86, 81, 0.07);
+}
+
+:global(html[data-music-theme='浅色'] .assistant-panel__context-icon),
+:global(html[data-music-theme='浅色'] .assistant-panel__hero-core) {
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.38), transparent 42%),
+    linear-gradient(135deg, rgba(95, 153, 148, 0.26), rgba(145, 187, 181, 0.20));
+  color: #2f6f6a;
+}
+
+:global(html[data-music-theme='浅色'] .assistant-panel__close) {
+  border-color: rgba(255, 255, 255, 0.54);
+  background: rgba(252, 254, 253, 0.46);
+  color: rgba(38, 63, 61, 0.72);
+}
+
+:global(html[data-music-theme='浅色'] .assistant-panel__prompt:hover) {
+  background:
+    linear-gradient(180deg, rgba(252, 254, 253, 0.68), rgba(232, 244, 241, 0.44)),
+    rgba(95, 153, 148, 0.08);
+}
+
+:global(html[data-music-theme='浅色'] .assistant-panel__prompt-icon),
+:global(html[data-music-theme='浅色'] .assistant-panel__prompt-arrow),
+:global(html[data-music-theme='浅色'] .assistant-panel__chip-icon) {
+  color: #5f9994;
+}
+
+:global(html[data-music-theme='浅色'] .assistant-panel__message:not(.assistant-panel__message--assistant) .assistant-panel__bubble) {
+  max-width: 86%;
+  border-color: rgba(95, 153, 148, 0.20);
+  background:
+    linear-gradient(180deg, rgba(191, 222, 217, 0.62), rgba(220, 239, 235, 0.48)),
+    rgba(95, 153, 148, 0.12);
+}
+
+:global(html[data-music-theme='浅色'] .assistant-panel__message--assistant .assistant-panel__bubble) {
+  background:
+    linear-gradient(180deg, rgba(252, 254, 253, 0.66), rgba(232, 244, 241, 0.42)),
+    rgba(252, 254, 253, 0.30);
+}
+
+:global(html[data-music-theme='浅色'] .assistant-panel__message--error .assistant-panel__bubble) {
+  background: rgba(168, 95, 89, 0.10);
+  border-color: rgba(168, 95, 89, 0.22);
+}
+
+:global(html[data-music-theme='浅色'] .assistant-panel__status--error) {
+  color: #a85f59;
+}
+
+:global(html[data-music-theme='浅色'] .assistant-panel__song-button),
+:global(html[data-music-theme='浅色'] .assistant-panel__footer-button),
+:global(html[data-music-theme='浅色'] .assistant-panel__composer-button) {
+  background:
+    radial-gradient(circle at 24% 16%, rgba(255, 255, 255, 0.22), transparent 34%),
+    linear-gradient(135deg, rgba(95, 153, 148, 0.94), rgba(145, 187, 181, 0.82));
+  color: #f7fbfa;
+  box-shadow: 0 10px 22px rgba(95, 153, 148, 0.16);
+}
+
+:global(html[data-music-theme='浅色'] .assistant-panel__song-button--ghost),
+:global(html[data-music-theme='浅色'] .assistant-panel__footer-button--ghost),
+:global(html[data-music-theme='浅色'] .assistant-panel__composer-button--ghost),
+:global(html[data-music-theme='浅色'] .assistant-panel__mini-action--ghost) {
+  background: rgba(252, 254, 253, 0.48);
+  color: rgba(38, 63, 61, 0.68);
+}
+
+:global(html[data-music-theme='浅色'] .assistant-panel__composer-input) {
+  color: #263f3d;
+}
+
+:global(html[data-music-theme='浅色'] .assistant-panel__composer-input::placeholder) {
+  color: rgba(75, 102, 98, 0.48);
+}
+
+:global(html[data-music-theme='浅色'] .assistant-panel__body::-webkit-scrollbar-thumb) {
+  background: rgba(95, 153, 148, 0.22);
   background-clip: padding-box;
 }
 

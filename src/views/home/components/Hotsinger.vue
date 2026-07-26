@@ -131,6 +131,40 @@ function openDiscoverPage() {
   line-height: 1.4;
 }
 
+:global(html[data-music-theme='浅色'] .artist-card) {
+  border-color: rgba(255, 255, 255, 0.66);
+  background:
+    radial-gradient(circle at 52% 0%, rgba(255, 255, 255, 0.34), transparent 34%),
+    linear-gradient(180deg, rgba(252, 254, 253, 0.44), rgba(238, 247, 245, 0.36));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.68),
+    0 10px 24px rgba(54, 93, 88, 0.07);
+}
+
+:global(html[data-music-theme='浅色'] .artist-card:hover),
+:global(html[data-music-theme='浅色'] .artist-card:focus-visible) {
+  transform: translateY(-4px);
+  border-color: rgba(95, 153, 148, 0.20);
+  background:
+    radial-gradient(circle at 52% 0%, rgba(255, 255, 255, 0.46), transparent 34%),
+    linear-gradient(180deg, rgba(252, 254, 253, 0.62), rgba(238, 247, 245, 0.48));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    0 14px 28px rgba(54, 93, 88, 0.11);
+}
+
+:global(html[data-music-theme='浅色'] .artist-card__avatar) {
+  border-color: rgba(255, 255, 255, 0.76);
+  filter: saturate(0.84) brightness(1.04) contrast(0.96);
+  box-shadow:
+    0 0 0 6px rgba(95, 153, 148, 0.08),
+    0 10px 20px rgba(54, 93, 88, 0.12);
+}
+
+:global(html[data-music-theme='浅色'] .artist-card__name) {
+  color: #263f3d;
+}
+
 @media (max-width: 1180px) {
   .artist-row {
     grid-template-columns: repeat(5, minmax(0, 1fr));

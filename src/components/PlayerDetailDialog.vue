@@ -28,7 +28,7 @@ import { mergeLyrics, type ParsedLyricLine } from '@/utils/lyrics'
 import { getPlayerTrackArtists } from '@/utils/playerArtists'
 import { buildSearchRoute } from '@/views/Search/utils'
 
-const FALLBACK_COVER_URL = '/jiangnan/jiangnan-cover-boat.png'
+const FALLBACK_COVER_URL = '/jiangnan/jiangnan-cover-bridge-v2.png'
 const ACTIVE_LYRIC_LEAD_SECONDS = 0.38
 const ENGLISH_LYRIC_PATTERN = /[A-Za-z]/
 const CJK_CHARACTER_PATTERN = /[\u3400-\u9fff]/
@@ -58,12 +58,30 @@ const lyricsLoading = ref(false)
 const lyricsError = ref('')
 const showTranslatedLyrics = ref(false)
 const activeLineElement = ref<HTMLElement | null>(null)
+const detailPanelRef = ref<HTMLElement | null>(null)
+const lyricsScrollRef = ref<HTMLElement | null>(null)
 const commentsVisible = ref(false)
 
 let requestToken = 0
 let previousBodyOverflow = ''
 
-const displayCover = computed(() => currentTrack.value?.coverUrl || FALLBACK_COVER_URL)
+const jiangnanCoverUpgrades: Record<string, string> = {
+  '/jiangnan/jiangnan-cover-bridge.png': '/jiangnan/jiangnan-cover-bridge-v2.png',
+  '/jiangnan/jiangnan-cover-boat.png': '/jiangnan/jiangnan-cover-boat-v2.png',
+  '/jiangnan/jiangnan-cover-alley.png': '/jiangnan/jiangnan-cover-alley-v2.png',
+  '/jiangnan/jiangnan-cover-lotus.png': '/jiangnan/jiangnan-cover-lotus-v2.png',
+}
+const displayCover = computed(() => {
+  const coverUrl = currentTrack.value?.coverUrl
+
+  return (coverUrl && jiangnanCoverUpgrades[coverUrl]) || coverUrl || FALLBACK_COVER_URL
+})
+const coverPoetryText = computed(() => {
+  const title = currentTrack.value?.title || ''
+  const cjkCharacters = title.match(/[\u3400-\u9fff]/g)?.join('') || title.replace(/\s+/g, '')
+
+  return cjkCharacters.slice(0, 4) || '江南听雨'
+})
 const displayAlbum = computed(() => currentTrack.value?.album?.trim() || '单曲收藏')
 const currentArtists = computed(() => getPlayerTrackArtists(currentTrack.value))
 const displayArtist = computed(() => currentArtists.value.map((artist) => artist.name).join(' / ') || '未知歌手')
@@ -87,8 +105,7 @@ const commentSong = computed<SongCommentSeed | null>(() => {
   }
 })
 const detailBackdropStyle = computed(() => ({
-  backgroundImage:
-    "linear-gradient(90deg, rgba(2, 11, 9, 0.42), rgba(2, 13, 11, 0.08) 42%, rgba(2, 11, 9, 0.34)), linear-gradient(180deg, rgba(2, 11, 9, 0.22), rgba(2, 11, 9, 0.04) 46%, rgba(2, 11, 9, 0.46)), url('/jiangnan/jiangnan-banner-3.png')",
+  '--player-detail-scene': "url('/jiangnan/jiangnan-moon-white-watercolor.png')",
 }))
 const activeLyricIndex = computed(() => {
   if (lyricLines.value.length === 0) {
@@ -298,6 +315,9 @@ watch(
     }
 
     if (isOpen && currentTrack.value?.id) {
+      void nextTick(() => {
+        detailPanelRef.value?.scrollTo({ top: 0 })
+      })
       void loadLyrics(currentTrack.value.id)
     }
 
@@ -327,8 +347,16 @@ watch(hasManualTranslation, (hasTranslation) => {
 
 watch(activeLyricIndex, async () => {
   await nextTick()
-  activeLineElement.value?.scrollIntoView({
-    block: 'center',
+  const container = lyricsScrollRef.value
+  const activeLine = activeLineElement.value
+
+  if (!container || !activeLine) {
+    return
+  }
+
+  const targetTop = activeLine.offsetTop - container.clientHeight / 2 + activeLine.offsetHeight / 2
+  container.scrollTo({
+    top: Math.max(0, targetTop),
     behavior: 'auto',
   })
 })
@@ -354,7 +382,13 @@ onBeforeUnmount(() => {
       <div v-if="isDetailVisible && currentTrack" class="player-detail">
         <div class="player-detail__backdrop" :style="detailBackdropStyle" @click="closeDialog"></div>
 
-        <section class="player-detail__panel" role="dialog" aria-modal="true" :aria-label="panelLabel">
+        <section
+          ref="detailPanelRef"
+          class="player-detail__panel"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="panelLabel"
+        >
           <button class="player-detail__collapse" type="button" aria-label="收起播放详情" @click="closeDialog">
             <ChevronDown class="player-detail__collapse-icon" :stroke-width="2.2" />
           </button>
@@ -384,6 +418,7 @@ onBeforeUnmount(() => {
                     referrerpolicy="no-referrer"
                     @error="handleCoverError"
                   />
+                  <span class="player-detail__cover-poetry" aria-hidden="true">{{ coverPoetryText }}</span>
                 </div>
               </div>
             </div>
@@ -535,7 +570,7 @@ onBeforeUnmount(() => {
               </div>
             </div>
 
-            <div class="player-detail__lyrics-scroll">
+            <div ref="lyricsScrollRef" class="player-detail__lyrics-scroll">
               <div v-if="lyricsStateText" class="player-detail__lyrics-state">
                 {{ lyricsStateText }}
               </div>
@@ -594,7 +629,7 @@ onBeforeUnmount(() => {
   background-image:
     linear-gradient(90deg, rgba(2, 11, 9, 0.42), rgba(2, 13, 11, 0.08) 42%, rgba(2, 11, 9, 0.34)),
     linear-gradient(180deg, rgba(2, 11, 9, 0.22), rgba(2, 11, 9, 0.04) 46%, rgba(2, 11, 9, 0.46)),
-    url('/jiangnan/jiangnan-banner-3.png');
+    var(--player-detail-scene, url('/jiangnan/jiangnan-banner-3.png'));
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -1451,6 +1486,345 @@ onBeforeUnmount(() => {
   transform: translateY(calc(100dvh - 140px));
 }
 
+:global(html[data-music-theme='浅色'] .player-detail__panel) {
+  background:
+    radial-gradient(circle at 28% 40%, rgba(255, 255, 255, 0.16), transparent 25%),
+    radial-gradient(circle at 82% 72%, rgba(95, 153, 148, 0.05), transparent 32%),
+    linear-gradient(90deg, rgba(246, 251, 250, 0.22), rgba(252, 254, 253, 0.08) 54%, rgba(236, 247, 244, 0.18));
+  color: #263f3d;
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__backdrop) {
+  background-image:
+    linear-gradient(90deg, rgba(250, 253, 252, 0.24), rgba(250, 253, 252, 0.03) 43%, rgba(244, 250, 248, 0.20)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(246, 251, 250, 0.02) 46%, rgba(224, 239, 235, 0.14)),
+    var(--player-detail-scene);
+  filter: saturate(0.88) brightness(0.98) contrast(0.96);
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__panel::before) {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.22), transparent 28%, transparent 74%, rgba(255, 255, 255, 0.16)),
+    radial-gradient(ellipse at 30% 84%, rgba(95, 153, 148, 0.10), transparent 34%);
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__backdrop::before) {
+  background:
+    radial-gradient(circle at 24% 42%, rgba(255, 255, 255, 0.08), transparent 28%),
+    radial-gradient(circle at 82% 70%, rgba(95, 153, 148, 0.08), transparent 26%);
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__backdrop::after) {
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03), transparent 22%, transparent 78%, rgba(255, 255, 255, 0.05)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(219, 237, 233, 0.08));
+  opacity: 0.38;
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__collapse) {
+  background: rgba(252, 254, 253, 0.38);
+  color: rgba(38, 63, 61, 0.72);
+  text-shadow: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    0 12px 28px rgba(52, 86, 81, 0.12);
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__title) {
+  color: #263f3d;
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__artist-list),
+:global(html[data-music-theme='浅色'] .player-detail__status),
+:global(html[data-music-theme='浅色'] .player-detail__album-name),
+:global(html[data-music-theme='浅色'] .player-detail__timeline-labels),
+:global(html[data-music-theme='浅色'] .player-detail__utility-row),
+:global(html[data-music-theme='浅色'] .player-detail__lyrics-head),
+:global(html[data-music-theme='浅色'] .player-detail__lyrics-state),
+:global(html[data-music-theme='浅色'] .player-detail__lyric-translation) {
+  color: rgba(75, 102, 98, 0.58);
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__eyebrow),
+:global(html[data-music-theme='浅色'] .player-detail__translation-toggle) {
+  border-color: rgba(95, 153, 148, 0.16);
+  background: rgba(252, 254, 253, 0.42);
+  color: rgba(38, 63, 61, 0.64);
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__artist-link:hover),
+:global(html[data-music-theme='浅色'] .player-detail__artist-link:focus-visible),
+:global(html[data-music-theme='浅色'] .player-detail__album-name--interactive:hover),
+:global(html[data-music-theme='浅色'] .player-detail__album-name--interactive:focus-visible),
+:global(html[data-music-theme='浅色'] .player-detail__comment-pill:hover),
+:global(html[data-music-theme='浅色'] .player-detail__comment-pill:focus-visible),
+:global(html[data-music-theme='浅色'] .player-detail__translation-toggle:hover),
+:global(html[data-music-theme='浅色'] .player-detail__translation-toggle:focus-visible) {
+  color: #2f6f6a;
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__icon-button),
+:global(html[data-music-theme='浅色'] .player-detail__mode-button),
+:global(html[data-music-theme='浅色'] .player-detail__utility-icon) {
+  color: rgba(38, 63, 61, 0.68);
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__mode-button--active) {
+  color: #2f6f6a;
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__play),
+:global(html[data-music-theme='浅色'] .player-detail__translation-toggle--active) {
+  color: #f7fbfa;
+  background:
+    radial-gradient(circle at 34% 24%, rgba(255, 255, 255, 0.32), transparent 36%),
+    linear-gradient(135deg, rgba(95, 153, 148, 0.94), rgba(145, 187, 181, 0.84));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.54),
+    0 14px 30px rgba(95, 153, 148, 0.18);
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__range) {
+  background:
+    linear-gradient(90deg, #5f9994 0%, #5f9994 var(--player-detail-progress), rgba(76, 120, 114, 0.16) var(--player-detail-progress), rgba(76, 120, 114, 0.16) 100%);
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__volume-track) {
+  background: rgba(76, 120, 114, 0.16);
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__volume-fill) {
+  background: linear-gradient(90deg, #5f9994, #91bbb5);
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__lyrics) {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, 0.38), transparent 42%),
+    linear-gradient(90deg, rgba(253, 255, 254, 0.48), rgba(236, 247, 244, 0.30) 48%, rgba(253, 255, 254, 0.44));
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 26px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    0 22px 48px rgba(54, 93, 88, 0.12);
+  backdrop-filter: blur(14px) saturate(0.90);
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__record-cover) {
+  opacity: 0.94;
+  filter: saturate(0.86) brightness(0.99) contrast(0.96);
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__cover-poetry) {
+  position: absolute;
+  z-index: 2;
+  top: 12%;
+  left: 14%;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-height: 64%;
+  overflow: hidden;
+  color: rgba(27, 59, 55, 0.92);
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.15vw, 38px);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.1;
+  text-orientation: upright;
+  writing-mode: vertical-rl;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.68);
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__cover-poetry::after) {
+  content: '印';
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(171, 77, 67, 0.74);
+  color: rgba(171, 77, 67, 0.84);
+  font-family: sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__record) {
+  background:
+    radial-gradient(circle at 38% 30%, rgba(255, 255, 255, 0.30), transparent 28%),
+    linear-gradient(180deg, rgba(239, 249, 246, 0.56), rgba(74, 113, 107, 0.52));
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.52),
+    inset 0 0 0 6px rgba(42, 74, 70, 0.20),
+    0 18px 44px rgba(54, 93, 88, 0.22);
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__record-shell::before) {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+    inset 18px 0 24px rgba(255, 255, 255, 0.06),
+    18px 22px 42px rgba(54, 93, 88, 0.24);
+}
+
+@media (min-width: 981px) {
+  :global(html[data-music-theme='浅色'] .player-detail__panel) {
+    grid-template-columns: 641px 710px;
+    gap: 100px;
+    justify-content: start;
+    padding: 42px clamp(42px, 5vw, 88px) 34px;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__album) {
+    width: min(470px, 100%);
+    gap: 18px;
+    justify-self: end;
+    transform: translate(-28px, 30px);
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__vinyl-stage) {
+    width: min(540px, 100%);
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__tonearm) {
+    display: none;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__record-shell) {
+    --record-offset: 0px;
+    width: clamp(480px, 32vw, 540px);
+    aspect-ratio: 1.18;
+    border-radius: 28px;
+    transform: none;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__record-shell::before) {
+    right: 0;
+    width: 64%;
+    border-radius: 999px;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.10),
+      inset 18px 0 24px rgba(255, 255, 255, 0.06),
+      20px 24px 44px rgba(54, 93, 88, 0.26);
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__record-shell::after) {
+    right: 28%;
+    opacity: 0.58;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__record) {
+    left: 0;
+    top: 0;
+    width: 82%;
+    height: 100%;
+    padding: 5px;
+    border-radius: 28px;
+    transform: none;
+    background:
+      radial-gradient(circle at 36% 20%, rgba(255, 255, 255, 0.68), transparent 30%),
+      linear-gradient(180deg, rgba(247, 252, 251, 0.96), rgba(213, 232, 227, 0.70));
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.92),
+      0 18px 42px rgba(54, 93, 88, 0.22);
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__record::after) {
+    display: none;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__record-cover) {
+    border-radius: 23px;
+    opacity: 1;
+    filter: saturate(0.86) brightness(0.99) contrast(0.96);
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__song-copy) {
+    width: min(360px, 100%);
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__title) {
+    margin-top: 24px;
+    font-size: 28px;
+    letter-spacing: 0.08em;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__timeline-shell),
+  :global(html[data-music-theme='浅色'] .player-detail__mini-controls),
+  :global(html[data-music-theme='浅色'] .player-detail__utility-row) {
+    width: min(360px, 100%);
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__lyrics) {
+    align-self: center;
+    height: min(820px, calc(100dvh - 108px));
+    padding: 24px clamp(18px, 2vw, 34px) 12px;
+    border-radius: 32px;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__lyrics-scroll) {
+    height: calc(min(820px, 100dvh - 108px) - 68px);
+    min-height: calc(min(820px, 100dvh - 108px) - 68px);
+    padding: 23vh 20px;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__lyric-text) {
+    font-size: clamp(17px, 1.55vw, 22px);
+  }
+}
+
+@media (min-width: 981px) and (max-width: 1439px) {
+  :global(html[data-music-theme='浅色'] .player-detail__panel) {
+    grid-template-columns: minmax(410px, 0.88fr) minmax(560px, 1.22fr);
+    gap: clamp(56px, 6vw, 96px);
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__album) {
+    justify-self: center;
+    transform: none;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__record-shell) {
+    width: clamp(330px, 29vw, 450px);
+    aspect-ratio: 1;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__record-shell::before) {
+    width: 72%;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__record) {
+    width: 76%;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__title) {
+    margin-top: 10px;
+  }
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__lyric-line) {
+  color: rgba(75, 102, 98, 0.42);
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__lyric-line:hover),
+:global(html[data-music-theme='浅色'] .player-detail__lyric-line:focus-visible) {
+  color: rgba(38, 63, 61, 0.76);
+  background: rgba(95, 153, 148, 0.08);
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__lyric-line--active) {
+  color: #263f3d;
+  background:
+    linear-gradient(90deg, transparent, rgba(95, 153, 148, 0.10), transparent);
+  text-shadow: none;
+}
+
+:global(html[data-music-theme='浅色'] .player-detail__lyrics-scroll::-webkit-scrollbar-thumb) {
+  background: rgba(95, 153, 148, 0.24);
+  background-clip: padding-box;
+}
+
 @keyframes recordFloat {
   0%,
   100% {
@@ -1572,6 +1946,190 @@ onBeforeUnmount(() => {
     height: min(360px, calc(100vh - 364px));
     min-height: min(360px, calc(100dvh - 364px));
     padding: 128px 6px;
+  }
+}
+
+/* 月白雾青播放页：让专辑封面、黑胶与歌词面板在常见桌面首屏中完整共存。 */
+@media (min-width: 981px) {
+  :global(html[data-music-theme='浅色'] .player-detail__panel) {
+    grid-template-columns: minmax(390px, 0.88fr) minmax(500px, 1.22fr);
+    gap: clamp(30px, 4.2vw, 72px);
+    justify-content: stretch;
+    padding: 36px clamp(42px, 5vw, 78px) 30px;
+    background:
+      radial-gradient(circle at 24% 38%, rgba(255, 255, 255, 0.44), transparent 28%),
+      radial-gradient(circle at 82% 72%, rgba(85, 148, 141, 0.08), transparent 32%),
+      linear-gradient(90deg, rgba(246, 251, 250, 0.44), rgba(252, 254, 253, 0.16) 54%, rgba(230, 242, 239, 0.28));
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__backdrop) {
+    background-position: center;
+    filter: saturate(0.90) brightness(0.97) contrast(0.98);
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__album) {
+    width: min(440px, 100%);
+    justify-self: center;
+    gap: 12px;
+    padding: 8px 0;
+    transform: none;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__vinyl-stage) {
+    width: min(440px, 100%);
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__record-shell) {
+    width: clamp(340px, 29vw, 440px);
+    aspect-ratio: 1.18;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__record-shell::before) {
+    right: 0;
+    width: 64%;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__record) {
+    left: 0;
+    top: 0;
+    width: 82%;
+    height: 100%;
+    border-radius: 28px;
+    transform: none;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__record-cover) {
+    border-radius: 23px;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__song-copy) {
+    width: min(370px, 100%);
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__title) {
+    margin-top: 12px;
+    font-size: clamp(23px, 2vw, 29px);
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__timeline-shell),
+  :global(html[data-music-theme='浅色'] .player-detail__mini-controls),
+  :global(html[data-music-theme='浅色'] .player-detail__utility-row) {
+    width: min(370px, 100%);
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__lyrics) {
+    width: 100%;
+    max-width: 730px;
+    height: min(820px, calc(100dvh - 72px));
+    justify-self: center;
+    padding: 24px clamp(20px, 2.2vw, 36px) 14px;
+    border: 1px solid rgba(255, 255, 255, 0.90);
+    background:
+      radial-gradient(ellipse at 50% 34%, rgba(255, 255, 255, 0.68), transparent 48%),
+      linear-gradient(180deg, rgba(253, 255, 254, 0.72), rgba(231, 243, 240, 0.56));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.96),
+      0 24px 58px rgba(48, 86, 81, 0.14);
+    backdrop-filter: blur(18px) saturate(0.92);
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__lyrics-scroll) {
+    height: calc(min(820px, 100dvh - 72px) - 70px);
+    min-height: calc(min(820px, 100dvh - 72px) - 70px);
+    padding: 22vh 20px;
+  }
+}
+
+@media (min-width: 981px) and (max-height: 800px) {
+  :global(html[data-music-theme='浅色'] .player-detail__panel) {
+    grid-template-columns: minmax(360px, 0.86fr) minmax(500px, 1.24fr);
+    gap: clamp(26px, 3.8vw, 54px);
+    padding: 22px clamp(34px, 4.2vw, 58px) 20px;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__collapse) {
+    top: 18px;
+    left: 24px;
+    width: 48px;
+    height: 48px;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__collapse-icon) {
+    width: 34px;
+    height: 34px;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__album) {
+    width: min(380px, 100%);
+    gap: 8px;
+    padding: 0;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__vinyl-stage) {
+    width: min(350px, 100%);
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__record-shell) {
+    width: clamp(300px, 26vw, 350px);
+    aspect-ratio: 1.18;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__song-copy) {
+    width: min(340px, 100%);
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__eyebrow) {
+    min-height: 22px;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__title) {
+    margin: 7px 0 2px;
+    font-size: 23px;
+    line-height: 1.12;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__timeline-shell),
+  :global(html[data-music-theme='浅色'] .player-detail__mini-controls),
+  :global(html[data-music-theme='浅色'] .player-detail__utility-row) {
+    width: min(340px, 100%);
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__timeline-labels) {
+    margin-top: 4px;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__mini-controls) {
+    grid-template-columns: minmax(0, 1fr) 32px 48px 32px minmax(0, 1fr);
+    gap: 11px;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__play) {
+    width: 48px;
+    height: 48px;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__utility-row) {
+    min-height: 16px;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__status) {
+    min-height: 14px;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__lyrics) {
+    height: calc(100dvh - 44px);
+    padding: 18px clamp(18px, 2vw, 30px) 10px;
+    border-radius: 28px;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__lyrics-scroll) {
+    height: calc(100dvh - 106px);
+    min-height: calc(100dvh - 106px);
+    padding: 20vh 16px;
+  }
+
+  :global(html[data-music-theme='浅色'] .player-detail__lyric-line) {
+    padding: 9px 12px;
   }
 }
 </style>

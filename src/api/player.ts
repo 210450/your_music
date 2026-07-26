@@ -17,6 +17,8 @@ export interface SongPlaybackSource {
   type?: string
 }
 
+export type SongSourceStrategy = 'preferred' | 'browser'
+
 export interface SongLyricPayload {
   id: string
   lyric?: string
@@ -63,11 +65,16 @@ export interface DownloadSongPayload {
   type: string
 }
 
-export function getSongPlaybackSource(id: string, level = 'standard') {
+export function getSongPlaybackSource(
+  id: string,
+  level = 'standard',
+  strategy: SongSourceStrategy = 'preferred',
+) {
   return request<SongPlaybackSource>('/api/player/song-url', {
     params: {
       id,
       level,
+      strategy,
     },
   })
 }
