@@ -1,2 +1,0 @@
-Set-Location 'D:\your-music'
-& 'C:\nvm4w\nodejs\npm.cmd' 'run' 'dev' '--' '--host' '127.0.0.1' '--port' '5173' '--strictPort' *>> 'D:\your-music\.codex-runtime\vite.ps.log'
