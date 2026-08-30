@@ -13,6 +13,9 @@ dist-ssr
 *.local
 .history/
 .codex/
+.codex-runtime/
+.playwright-cli/
+.agents/
 tmp-*
 output/
 chrouter-imagegen/
@@ -30,3 +33,7 @@ chrouter-imagegen/
 
 dev-log.txt
 jiangnan-yuefu-miniapp/
+
+# 知识文档 HTML 不入库
+/音乐播放核心-*.html
+docs/*.html
