@@ -36,7 +36,6 @@
 ```bash
 git clone --recurse-submodules https://github.com/songruide/your_music.git
 cd your_music
-npm install
 ```
 
 如果已经克隆过仓库，但缺少 `api-enhanced` 目录内容：
@@ -45,9 +44,21 @@ npm install
 git submodule update --init --recursive
 ```
 
-启动开发环境：
+安装依赖（**根目录和子模块都要装**，缺一不可）：
 
 ```bash
+npm install
+cd api-enhanced && npm install && cd ..
+```
+
+启动开发环境需要**同时运行两个服务**：
+
+```bash
+# 终端 1：启动网易云接口代理（监听 http://127.0.0.1:3000）
+cd api-enhanced
+npm start
+
+# 终端 2：启动主应用（前端 + 本地 Express API）
 npm run dev
 ```
 
@@ -58,6 +69,8 @@ http://127.0.0.1:5173/
 ```
 
 Vite 会自动挂载 `src/server` 下的 Express API，中间层接口路径为 `/api/...`。
+
+> 注意：`/api` 里的网易云数据（歌曲、歌单、搜索、播放地址等）由 `api-enhanced` 代理服务提供（对应环境变量 `NCM_API_BASE_URL`，默认 `http://127.0.0.1:3000`）。如果只启动 `npm run dev` 而不启动 `api-enhanced`，页面能打开但加载不出任何音乐数据。
 
 ## 环境变量
 
